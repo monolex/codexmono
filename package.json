@@ -1,6 +1,6 @@
 {
   "name": "@monolex/codexmono",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Professional monospace variable font family for multilingual development with CJK, Nerd, and Hermes emoji support",
   "main": "index.js",
   "bin": {

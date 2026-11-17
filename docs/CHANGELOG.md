@@ -8,6 +8,26 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-11-17
+
+### Fixed
+- Reconciled mapped advances with the Unicode 17 terminal-width policy: one cell is 600 units and two cells are 1200, including variable-weight metrics. Earlier imports retained 1200/1800-unit advances for narrow characters and proportional advances in EA/Traditional.
+- Restored core character coverage missing from regional variants and added the full Braille and encoded sextant ranges plus selected technical and legacy-computing symbols.
+- Added a solid-circle, one-cell U+23FA text glyph and explicit FE0E/FE0F presentation mappings. Emoji artwork no longer supplies the default text marker; supported emoji presentation variants use two cells in every family.
+- Corrected the U+258D three-eighths boundary and U+259C quadrant edge. Block geometry uses the default 1.35-em cell with measured outer-edge overlap; internal fraction boundaries are preserved.
+- Preserved normal Latin/CJK reference outlines while updating composite references, mark anchors and variation metrics with the width repair.
+
+### Added
+- A digest-checked font build recipe, pinned source data, a production-width-map generator and a release audit under `build/` in the source repository.
+- `docs/UNICODE-CONTRACT.md` and `docs/FONT-BUILD.md` define source provenance, supported presentation forms, checks and spacing limits.
+- Attribution for the selected Noto Sans Symbols 2 v2.008 glyphs and Unicode/width data.
+
+### Verification
+- All 12 TTFs pass mapped-character width checks at all eight weights 100 through 800, standard presentation-sequence checks, contextual accents/Hangul samples, and preservation of the reference Latin/CJK outlines.
+- All 12 WOFF2 outputs match their TTF character/metric/variation data.
+- Chromium and WebKit font probes agree on one-cell text and two-cell emoji record markers. The default-row block raster matrix covers font sizes 8/12/13/16/20, device ratios 1/2 and scale 0.6/0.7/0.85/1.
+- Font proof does not certify an emulator's variation-selector cell handling. Extra line leading or tracking is not promised seamless by a fixed font outline.
+
 ## [1.0.5] - 2026-05-20
 
 ### Added

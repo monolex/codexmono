@@ -46,3 +46,8 @@ tests/
 !*.md
 !*.txt
 !*.json
+
+.niia/
+.monogram/
+build/width-map/target/
+build/output/

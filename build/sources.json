@@ -1,0 +1,27 @@
+{
+  "schema": "codexmono.font-inputs.v1",
+  "baseline_revision": "664c1ade01a7f96c45bdaa25ce0481d2051eaf2d",
+  "baseline_package": "@monolex/codexmono@1.0.5",
+  "baseline": {
+    "hermes/ttf/CodexMono-EA-Hermes.ttf": "b83cbd3e9d2ffdabaab5358b6237bba806c86fab07fa288d08d1a2d7b108754f",
+    "hermes/ttf/CodexMono-Hermes.ttf": "00265126ddc673bd9592960ba27681fe7224ee24a49a26b3cc3e5ddb25cd45f4",
+    "hermes/ttf/CodexMono-KR-Hermes.ttf": "a2c47696d6b7c576bdda814409deda9aa61703872ccdcb309bcb80d76b9c4b21",
+    "hermes/ttf/CodexMono-Traditional-Hermes.ttf": "003f1d68e37e4ae3b7185f61d87bb239b46b4f59d7ca7e1a11aded16b5c54035",
+    "nerd/ttf/CodexMono-EA-Nerd.ttf": "5cb226148535668a5c47816cdde9118a999bb7af7c73a5357e57515838237e75",
+    "nerd/ttf/CodexMono-KR-Nerd.ttf": "b5a7bd9a972417cd261a1932a71af66d168c154bec9687a4e56f7a196e8d1ca5",
+    "nerd/ttf/CodexMono-Nerd.ttf": "264d59fa46c4e8bc8d5c36e3d39884fababb0d2c79b8196efbe2c4c91b210067",
+    "nerd/ttf/CodexMono-Traditional-Nerd.ttf": "9348462f87e4c9e2bf56177c0c27193e2284302bd4b80d626462936d4cc61959",
+    "ttf/CodexMono-EA.ttf": "9b4aaeeef14babdca6a05fdf75bd74a4fa94a24b4ac97ffefc6415c912f7e357",
+    "ttf/CodexMono-KR.ttf": "f8b7f8df4f2ca5dcc83a4c28d2a6983cd1942cb4abacde62a1ee7b2c2fdea7da",
+    "ttf/CodexMono-Traditional.ttf": "6faca46a813c6eeac4aa1404dcd98e70dd952499647b945b1e45a19e89fe5dd3",
+    "ttf/CodexMono.ttf": "5a8410b16d9811593be247cde652e0480b4f2bc6f035856bd892c21f9908716c"
+  },
+  "inputs": {
+    "symbols": {"file": "data/NotoSansSymbols2-Regular.ttf", "sha256": "3ce38effdb615dd929c8b0f52768dfa2cd21f206e3824bc7df61e4074b41ae52", "upstream": "https://github.com/notofonts/symbols/releases/download/NotoSansSymbols2-v2.008/NotoSansSymbols2-v2.008.zip", "archive_sha256": "346c930bbe8eb946701a05c54e9c11a2094dee1d93c387bf1771c0a3e335688f"},
+    "widths": {"file": "data/unicode-width-17.json", "sha256": "5987b7f7c0788544bd6ad70ccd590319069c80509465c5e74c94f3cf559820ec", "upstream": "https://github.com/unicode-rs/unicode-width/tree/v0.2.2", "generator": "width-map"},
+    "emoji_widths": {"file": "data/emoji-widths-17.json", "sha256": "b29a9b67f233934961fbadf72a9260d969cec07b4db5ff03cf4c5eeba6b77cc3", "upstream": "https://github.com/unicode-rs/unicode-width/tree/v0.2.2", "generator": "width-map data/emoji-variation-sequences-17.txt"},
+    "unicode_data": {"file": "data/UnicodeData-17.txt", "sha256": "2e1efc1dcb59c575eedf5ccae60f95229f706ee6d031835247d843c11d96470c", "upstream": "https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt"},
+    "emoji_data": {"file": "data/emoji-data-17.txt", "sha256": "2cb2bb9455cda83e8481541ecf5b6dfda66a3bb89efa3fa7c5297eccf607b72b", "upstream": "https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-data.txt"},
+    "emoji_variations": {"file": "data/emoji-variation-sequences-17.txt", "sha256": "bb3d09ef03f206012c7532dd52dc0a21c9efddba0135ea4cf0d9201b8b9bba7e", "upstream": "https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-variation-sequences.txt"}
+  }
+}

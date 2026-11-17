@@ -1,6 +1,16 @@
 # CodexMono™ Complete Attribution
 
-**Version 1.0.2** | Released 2026-03-09
+**Version 1.0.6** | Updated 2026-11-17
+
+## 1.0.6 source additions and correction
+
+The repair uses Noto Sans Symbols 2 v2.008, revision `25b00f0d3f40873a005287514ba2a48558655314`, for selected text symbols, Braille and legacy-computing glyphs. Copyright 2022 The Noto Project Authors; its original notice is included as `licenses/NotoSansSymbols2-LICENSE.txt`.
+
+The existing EA and Hermes 1.0.5 files supply already licensed regional and emoji glyphs. Their source notices remain in this package. Unicode 17 property data and width data derived with `unicode-width` 0.2.2 are identified in `build/sources.json` in the source repository; `licenses/Unicode-LICENSE.txt` and `licenses/UnicodeWidth-MIT.txt` retain their notices.
+
+Input metrics were not uniformly compatible with terminal cell widths. Version 1.0.6 corrects those advances, preserves the original variable-weight axes and distinguishes text/emoji presentation. A variable axis on a family does not mean that every imported glyph has changing outlines. The measured current scope is documented in `UNICODE-CONTRACT.md`; the composition history below describes the earlier source layers and is not a current coverage count or verification certificate.
+
+## Historical source composition
 
 **"This is not a font. This is a brick."**
 

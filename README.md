@@ -2,6 +2,10 @@
 
 **A Philosophy of True Monospace Excellence**
 
+Version 1.0.6 repairs inherited width mismatches, missing terminal symbols and text/emoji presentation mappings in all 12 variants. The core now includes 4,880 mapped characters, including Braille and legacy-computing symbols. Regional variants retain the core repertoire. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
+
+Coverage is explicit: characters outside a selected family's repertoire still need fallback. Every family exposes the weight axis; imported symbol outlines may be static. Text/emoji selectors and combining sequences are checked independently from scalar widths. These statements qualify the historical philosophy examples below.
+
 > "CodexMono" is not just a font name—it's a commitment to strict monospace principles.
 > When you see "XXX CodexMono", you know it follows the law of perfect fixed-width design.
 
@@ -60,7 +64,7 @@ MANAGED: 600 units ONLY - absolute rule
          Consistent methodology
 
 SIMPLE:  Immediately usable True Monospace
-         No Fallback needed
+         No fallback for the declared repertoire
          Perfect alignment automatically guaranteed
 ```
 
@@ -194,7 +198,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ## Font Variants
 
 ### CodexMono-EA (Recommended) ⭐
-**18 MB** | **36,434 glyphs** | **Variable Font 100-800**
+**18.86 MiB** | **39,378 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars
@@ -209,7 +213,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-Traditional
-**17 MB** | **33,720 glyphs** | **Variable Font 100-800**
+**17.68 MiB** | **36,664 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Traditional Chinese:   15,383 chars (繁體字)
@@ -221,7 +225,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-KR (Korean/Japanese)
-**5.8 MB** | **15,132 glyphs** | **Variable Font 100-800**
+**6.19 MiB** | **16,311 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars (premium Pretendard quality)
@@ -234,7 +238,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono (Latin Core)
-**648 KB** | **4,007 glyphs** | **Variable Font 100-800**
+**0.84 MiB** | **4,880 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Latin Extended:      Full ASCII + accents
@@ -251,7 +255,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ## Supplemental Distribution Families
 
 ### CodexMono Nerd
-**2.66 MB** | **14,400 characters** | **Variable Font 100-800**
+**2.87 MiB** | **15,269 mapped characters** | **Variable Font 100-800**
 
 `Nerd` is the compatibility-layer build.
 It exists for environments that want CodexMono plus terminal-symbol coverage, without stepping into the larger Hermes messenger family yet.
@@ -264,7 +268,7 @@ Files:
 - `fonts/nerd/ttf/CodexMono-Traditional-Nerd.ttf`
 
 ### CodexMono Hermes
-**3.46 MB** | **15,860 characters** | **Variable Font 100-800**
+**3.75 MiB** | **16,665 mapped characters** | **Variable Font 100-800**
 
 `Hermes` is the messenger family: `Nerd + Emoji + more Unicode`.
 The name is meant as the bridge between AI and Human, not as the label of one fixed emoji source.
@@ -558,12 +562,10 @@ func main() {
 - **Web**: Use woff2 versions for faster loading
 
 ### Q: Does it support ligatures?
-**A:** No. CodexMono prioritizes clarity over ligatures. Each character is distinct.
-
-Rationale: In terminals and code, `!=` should be two characters, not one glyph.
+**A:** The font retains source shaping features. Monolex disables discretionary ligatures so character cells remain distinct; other consumers can use `font-variant-ligatures: none`. Combining marks and language shaping remain separate from discretionary programming ligatures.
 
 ### Q: Why is EA 18MB?
-**A:** 36,434 glyphs × Variable Font data. But you get:
+**A:** The current EA build covers 39,378 mapped characters plus internal glyphs and variable-font data. You get:
 - All languages (Korean, Japanese, Chinese, Latin)
 - All weights (100-800) in one file
 - Compare: 8 separate font files would be 128MB total
@@ -643,10 +645,10 @@ Arrow characters: AGGRESSIVE_REDUCE strategy
 
 | Version | Size (TTF) | Size (WOFF2) | Glyphs | Variable |
 |---------|------------|--------------|--------|----------|
-| **EA** | 18 MB | 7.39 MB | 36,434 | ✅ 100-800 |
-| **Traditional** | 17 MB | 6.97 MB | 33,720 | ✅ 100-800 |
-| **KR** | 5.8 MB | 1.80 MB | 15,132 | ✅ 100-800 |
-| **Core** | 648 KB | 227 KB | 4,007 | ✅ 100-800 |
+| **EA** | 18.86 MiB | 7.55 MiB | 39,378 | ✅ 100-800 |
+| **Traditional** | 17.68 MiB | 7.12 MiB | 36,664 | ✅ 100-800 |
+| **KR** | 6.19 MiB | 1.91 MiB | 16,311 | ✅ 100-800 |
+| **Core** | 0.84 MiB | 0.30 MiB | 4,880 | ✅ 100-800 |
 
 ---
 
