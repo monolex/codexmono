@@ -2,7 +2,7 @@
 
 **A Philosophy of True Monospace Excellence**
 
-Version 1.0.6 repairs inherited width mismatches, missing terminal symbols and text/emoji presentation mappings in all 12 variants. The core now includes 4,880 mapped characters, including Braille and legacy-computing symbols. Regional variants retain the core repertoire. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
+Version 1.0.7 gives all 12 variants consistent common text-symbol drawings, removes unintended button backplates from their presentation alternates, and expands the core to 5,174 mapped characters. A presentation selector can change the cell advance without enlarging the symbol. The Unicode width, Braille and legacy-computing repairs from 1.0.6 remain. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
 
 Coverage is explicit: characters outside a selected family's repertoire still need fallback. Every family exposes the weight axis; imported symbol outlines may be static. Text/emoji selectors and combining sequences are checked independently from scalar widths. These statements qualify the historical philosophy examples below.
 

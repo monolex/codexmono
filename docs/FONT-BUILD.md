@@ -38,7 +38,9 @@ uv run --with-requirements build/requirements.txt python build/audit_fonts.py \
   --report /owned/build/release/audit.json --require-woff2
 ```
 
-The audit expects all 12 fonts unless an explicit candidate count is supplied. Empty or partial output is a failure. It checks mapped scalar advances at every integer-hundred weight from 100 through 800, contextual accents/Hangul/selector samples, retained repertoire, required terminal coverage, variable axes, unchanged Latin/CJK reference outlines, the text record marker, and decoded TTF/WOFF2 parity. Isolated scalar shaping disables synthetic dotted-circle insertion; real contextual samples use normal shaping.
+The audit expects all 12 fonts unless an explicit candidate count is supplied. Empty or partial output is a failure. It checks mapped scalar advances at every integer-hundred weight from 100 through 800, contextual accents/Hangul/selector samples, retained repertoire, required terminal coverage, variable axes, unchanged Latin/CJK reference outlines, and decoded TTF/WOFF2 parity. Isolated scalar shaping disables synthetic dotted-circle insertion; real contextual samples use normal shaping.
+
+The symbol audit verifies every shared default outline against its pinned source and checks the actual HarfBuzz-selected bare/FE0E/FE0F drawing. A width-correct FE0F record button with the old square artwork must fail. Cross-family drawings must match, and presentation alternates must preserve size with only the expected centering translation. Blank symbols such as U+2800 are valid empty outlines with their declared advance. Source comparison allows three output units for integer-coordinate and gvar quantization after normalization; translated outlines allow one unit. These bounds do not permit a different contour structure or a stretched shape.
 
 Browser measurements are separate from this audit. The repair was exercised with Chromium and WebKit using loaded font bytes, DOM text advances and Canvas font raster data. The images are generated font specimens, not screen captures of an infrastructure host. Report that distinction and do not call it installed-application acceptance.
 

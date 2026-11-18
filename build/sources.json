@@ -17,6 +17,7 @@
     "ttf/CodexMono.ttf": "5a8410b16d9811593be247cde652e0480b4f2bc6f035856bd892c21f9908716c"
   },
   "inputs": {
+    "artwork_policy": {"file": "data/symbol-artwork.json", "sha256": "d7d1dabba2d3885a8859597ca1c99ff48cda5408511d154f082ed17656cbec73", "owner": "CodexMono common text-symbol artwork contract"},
     "symbols": {"file": "data/NotoSansSymbols2-Regular.ttf", "sha256": "3ce38effdb615dd929c8b0f52768dfa2cd21f206e3824bc7df61e4074b41ae52", "upstream": "https://github.com/notofonts/symbols/releases/download/NotoSansSymbols2-v2.008/NotoSansSymbols2-v2.008.zip", "archive_sha256": "346c930bbe8eb946701a05c54e9c11a2094dee1d93c387bf1771c0a3e335688f"},
     "widths": {"file": "data/unicode-width-17.json", "sha256": "5987b7f7c0788544bd6ad70ccd590319069c80509465c5e74c94f3cf559820ec", "upstream": "https://github.com/unicode-rs/unicode-width/tree/v0.2.2", "generator": "width-map"},
     "emoji_widths": {"file": "data/emoji-widths-17.json", "sha256": "b29a9b67f233934961fbadf72a9260d969cec07b4db5ff03cf4c5eeba6b77cc3", "upstream": "https://github.com/unicode-rs/unicode-width/tree/v0.2.2", "generator": "width-map data/emoji-variation-sequences-17.txt"},

@@ -14,6 +14,8 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph, USE_MY_METRICS
 from fontTools.ttLib.tables.ttProgram import Program
 from fontTools.varLib.builder import buildVarIdxMap
 
+from symbol_artwork import shared_symbols
+
 
 IDENTITY = Transform()
 NO_VARIATION = 0xFFFFFFFF
@@ -289,11 +291,28 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
             emoji_originals[cp] = original_cmap[cp]
         if (selected and cp not in family.cmap) or imported_emoji:
             family.cmap[cp] = family.copy_glyph(symbols, name, "symbol.")
+    artwork_sources = {"core": core, "symbols": symbols, "regional": regional}
+    artwork = shared_symbols(args.artwork_policy, artwork_sources, categories, emoji, variations)
+    for cp, (source, name) in artwork.items():
+        prefix = "symbol." if source == "symbols" else f"shared_{source}."
+        family.cmap[cp] = family.copy_glyph(artwork_sources[source], name, prefix)
     uvs = {0xFE0E: [], 0xFE0F: []}
+    centered_alternates = {}
     for cp in sorted(variations):
         if cp not in family.cmap:
             continue
         default = family.cmap[cp]
+        if cp in artwork:
+            for selector in (0xFE0E, 0xFE0F):
+                cells = args.presentation_widths[(cp, selector)]
+                if cells == width_of(cp):
+                    uvs[selector].append((cp, None))
+                    continue
+                alternate = family.clone_glyph(default, f".presentation{selector:04X}")
+                family.explicit_widths[alternate] = cells * 600
+                centered_alternates[alternate] = cp
+                uvs[selector].append((cp, alternate))
+            continue
         if width_of(cp) == 1:
             uvs[0xFE0E].append((cp, None))
             alternate = emoji_originals.get(cp)
@@ -329,6 +348,11 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
             transforms[name] = Transform(1, 0, 0, 1350 / 1320, 0, 360 * (1 - 1350 / 1320))
         elif 0x1FB00 <= cp <= 0x1FB8B and name.startswith("symbol."):
             transforms[name] = Transform(0.6, 0, 0, 1.35, 0, -315 + 161 * 1.35)
+    for alternate, cp in centered_alternates.items():
+        default = family.cmap[cp]
+        transform = transforms[default]
+        offset = (widths[alternate] - widths[default]) / 2
+        transforms[alternate] = Transform(transform.xx, transform.xy, transform.yx, transform.yy, transform.dx + offset, transform.dy)
     changes = [{"glyph": name, "advance_before": font["hmtx"].metrics[name][0], "advance_after": width, "transform": list(transforms[name])} for name, width in widths.items() if width != font["hmtx"].metrics[name][0] or transforms[name] != IDENTITY]
     apply_transforms(family, transforms, widths)
     repair_graphics(family, args.overlap_x, args.overlap_y)
@@ -350,7 +374,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         raise ValueError("Glyph order and glyph data disagree")
     output.parent.mkdir(parents=True, exist_ok=True)
     font.save(output)
-    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
+    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "shared_artwork": [{"cp": cp, "source": source, "source_glyph": name, "glyph": family.cmap[cp]} for cp, (source, name) in artwork.items()], "centered_alternates": len(centered_alternates), "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
     font.close()
     if args.woff2:
         report.update(write_woff2(output))
@@ -368,8 +392,9 @@ def main():
     parser.add_argument("--emoji-data", type=Path)
     parser.add_argument("--emoji-variations", type=Path)
     parser.add_argument("--emoji-widths", type=Path)
+    parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default="1.006")
+    parser.add_argument("--version", default="1.007")
     parser.add_argument("--overlap-x", type=int, default=64)
     parser.add_argument("--overlap-y", type=int, default=128)
     parser.add_argument("--only")

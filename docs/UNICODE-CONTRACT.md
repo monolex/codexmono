@@ -25,9 +25,15 @@ The isolated-code-point audit disables HarfBuzz's synthetic dotted-circle insert
 
 ## Text and emoji presentation
 
-U+23FA by itself and with FE0E is a one-column text record symbol: a solid circle. The imported negative-square button is emoji artwork and must not serve as that text glyph. The family retains a separate two-column emoji variant for explicit FE0F presentation through cmap format 14, using the already licensed Hermes source. This covers presentation sequences for the family's mapped symbols; it does not add the entire Hermes repertoire to the core family.
+U+23FA by itself and with FE0E is a one-column text record symbol: a solid circle. Explicit FE0F selects a two-column advance with the same circle centered in those two columns. The outline is translated by 300 units, not enlarged or replaced with a negative-square button. The mappings live in cmap format 14.
+
+`build/data/symbol-artwork.json` owns the common text-symbol repertoire. It selects mathematical, currency and other symbols in U+2000–23FF and U+25A0–2BFF, plus standard text-presentation bases in U+0080–2E7F. Emoji-default characters are excluded. Each codepoint selects its drawing from the pinned Core, Symbols 2, then EA source in that order, independently of the destination family's existing glyph. The resolved per-codepoint source and source glyph are recorded in the build report. Regional CJK characters, phonetic marks, private-use icons and emoji-default artwork retain their separate owners.
+
+The policy currently resolves 1,312 shared symbols, including 79 standard presentation bases. Every family receives the same source drawing. A supported presentation form changes its advance and horizontal placement while preserving its normalized outline and size. Encoded boxes, hatching and negative symbols keep their semantic elements; no contour is deleted by a generic square-removal rule. Other emoji presentations retain the existing licensed Hermes source.
 
 The browser probe established why this belongs in the font: without an explicit FE0F glyph, Chromium fell back to a 22-unit display advance at 20px, while WebKit retained the 12-unit text advance. The two-column expectation at that size is 24px. Selector handling therefore cannot be left to accidental browser fallback.
+
+This is the pinned Monolex width contract, not universal emulator equivalence. The inspected Ghostty unicode mode agrees on U+23FA's 1/1/2 advances; its legacy mode retains scalar width. Eight FE0E pairs differ from the pinned font policy: U+3030, U+303D, U+3297, U+3299, U+1F202, U+1F21A, U+1F22F and U+1F237. No emulator policy is changed by the artwork repair.
 
 ## Terminal graphics
 

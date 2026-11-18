@@ -9,6 +9,58 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
+from repair_fonts import properties, unicode_categories
+from symbol_artwork import shared_symbols
+
+
+def outline(glyphs, name):
+    pen = DecomposingRecordingPen(glyphs)
+    glyphs[name].draw(pen)
+    bounds = BoundsPen(glyphs)
+    glyphs[name].draw(bounds)
+    return pen.value, bounds.bounds
+
+
+def same_shape(actual, reference):
+    actual_path, actual_box = actual
+    reference_path, reference_box = reference
+    if actual_box is None or reference_box is None:
+        return actual_box == reference_box and actual_path == reference_path
+    actual_span = max(actual_box[2] - actual_box[0], actual_box[3] - actual_box[1])
+    reference_span = max(reference_box[2] - reference_box[0], reference_box[3] - reference_box[1])
+    if not actual_span or not reference_span or len(actual_path) != len(reference_path):
+        return False
+    tolerance = 3 / actual_span
+    for (actual_op, actual_points), (reference_op, reference_points) in zip(actual_path, reference_path):
+        if actual_op != reference_op or len(actual_points) != len(reference_points):
+            return False
+        for actual_point, reference_point in zip(actual_points, reference_points):
+            if actual_point is None or reference_point is None:
+                if actual_point != reference_point:
+                    return False
+                continue
+            for axis in (0, 1):
+                left = (actual_point[axis] - actual_box[axis]) / actual_span
+                right = (reference_point[axis] - reference_box[axis]) / reference_span
+                if abs(left - right) > tolerance:
+                    return False
+    return True
+
+
+def same_translated_outline(actual, reference, offset):
+    if len(actual) != len(reference):
+        return False
+    for (op, points), (ref_op, ref_points) in zip(actual, reference):
+        if op != ref_op or len(points) != len(ref_points):
+            return False
+        for point, ref_point in zip(points, ref_points):
+            if point is None or ref_point is None:
+                if point != ref_point:
+                    return False
+            elif abs(point[0] - ref_point[0] - offset) > 1 or abs(point[1] - ref_point[1]) > 1:
+                return False
+    return True
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -18,6 +70,7 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--expect-fonts", type=int, default=12)
     parser.add_argument("--require-woff2", action="store_true")
+    parser.add_argument("--sources", type=Path, default=Path(__file__).resolve().parent / "sources.json")
     parser.add_argument("--emoji-widths", type=Path, default=Path(__file__).resolve().parent / "data/emoji-widths-17.json")
     args = parser.parse_args()
     if args.expect_fonts < 1:
@@ -26,6 +79,25 @@ def main():
     ranges = data["ranges"]
     starts = [row[0] for row in ranges]
     presentation = json.loads(args.emoji_widths.read_text())
+    source_manifest = json.loads(args.sources.read_text())
+    source_paths = {key: args.sources.parent / entry["file"] for key, entry in source_manifest["inputs"].items()}
+    for key, path in source_paths.items():
+        if hashlib.sha256(path.read_bytes()).hexdigest() != source_manifest["inputs"][key]["sha256"]:
+            raise ValueError(f"Audit input digest mismatch: {key}")
+    for relative, expected in source_manifest["baseline"].items():
+        if hashlib.sha256((args.baseline / relative).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Audit baseline digest mismatch: {relative}")
+    sources = {"core": TTFont(args.baseline / "ttf/CodexMono.ttf"),
+               "regional": TTFont(args.baseline / "ttf/CodexMono-EA.ttf"),
+               "symbols": TTFont(source_paths["symbols"])}
+    categories = unicode_categories(source_paths["unicode_data"])
+    emoji = properties(source_paths["emoji_data"])
+    variations = {cp for cp, _, _ in presentation}
+    artwork = shared_symbols(source_paths["artwork_policy"], sources, categories, emoji, variations)
+    source_glyphs = {(key, weight): font.getGlyphSet(location={"wght": weight}) for key, font in sources.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
+    approved = {(cp, weight): outline(source_glyphs[(source, weight)], name) for cp, (source, name) in artwork.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
+    family_artwork = {}
+    presentation_widths = {(cp, selector): cells * 600 for cp, selector, cells in presentation}
     def width_of(cp):
         return ranges[bisect.bisect_right(starts, cp) - 1][2]
     reports = []
@@ -49,6 +121,7 @@ def main():
         if axis != baseline_axis:
             failures.append({"axis_before": baseline_axis, "axis_after": axis})
         preserved_shapes = 0
+        checked_artwork = 0
         for weight in (100, 200, 300, 400, 500, 600, 700, 800):
             shaped = hb.Font(face)
             shaped.scale = (face.upem, face.upem)
@@ -91,6 +164,35 @@ def main():
             print(json.dumps({"font": path.name, "weight": weight, "cmap": len(cmap), "width_failures": len(failures) - before}), flush=True)
             old_glyphs = baseline.getGlyphSet(location={"wght": weight})
             new_glyphs = font.getGlyphSet(location={"wght": weight})
+            for cp in artwork:
+                if cp not in cmap:
+                    failures.append({"missing_shared_symbol": f"U+{cp:04X}", "weight": weight})
+                    continue
+                default = outline(new_glyphs, cmap[cp])
+                if not same_shape(default, approved[(cp, weight)]):
+                    failures.append({"unapproved_symbol_outline": f"U+{cp:04X}", "weight": weight, "source": artwork[cp][0]})
+                for selector in ((0, 0xFE0E, 0xFE0F) if cp in variations else (0,)):
+                    buffer = hb.Buffer()
+                    buffer.add_codepoints([cp, selector] if selector else [cp])
+                    buffer.guess_segment_properties()
+                    hb.shape(shaped, buffer, {"kern": False, "liga": False, "calt": False})
+                    drawings = [outline(new_glyphs, font.getGlyphName(info.codepoint)) for info in buffer.glyph_infos]
+                    drawings = [drawing for drawing in drawings if drawing[1] is not None]
+                    expected = presentation_widths[(cp, selector)] if selector else width_of(cp) * 600
+                    actual_advance = sum(position.x_advance for position in buffer.glyph_positions)
+                    expected_drawings = 0 if default[1] is None else 1
+                    if len(drawings) != expected_drawings or actual_advance != expected:
+                        failures.append({"symbol_shaping": f"U+{cp:04X}", "selector": selector, "weight": weight, "drawings": len(drawings), "advance": actual_advance, "expected": expected})
+                        continue
+                    drawing = drawings[0][0] if drawings else []
+                    offset = (expected - width_of(cp) * 600) / 2
+                    if not same_translated_outline(drawing, default[0], offset):
+                        failures.append({"presentation_artwork": f"U+{cp:04X}", "selector": selector, "weight": weight})
+                    key = (cp, selector, weight)
+                    first = family_artwork.setdefault(key, drawing)
+                    if not same_translated_outline(drawing, first, 0):
+                        failures.append({"family_artwork_mismatch": f"U+{cp:04X}", "selector": selector, "weight": weight})
+                    checked_artwork += 1
             for char in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-=()[]{}éÅñ가나다라마바사아자차카타파하天地中文日本語':
                 cp = ord(char)
                 old_name = baseline.getBestCmap().get(cp)
@@ -138,6 +240,7 @@ def main():
                         "axis": axis, "lost_codepoints": missing, "missing_terminal_repertoire": absent,
                         "failures": failures, "samples": samples, "record_marker": marker_data,
                         "preserved_reference_shapes": preserved_shapes, "woff2_parity": web_parity})
+        reports[-1]["checked_symbol_artwork"] = checked_artwork
         font.close()
         baseline.close()
     args.report.write_text(json.dumps({"harfbuzz": hb.version_string(), "width_policy": data["crate"], "fonts": reports}, indent=2, ensure_ascii=False))

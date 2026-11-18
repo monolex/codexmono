@@ -1,0 +1,9 @@
+{
+  "schema": "codexmono.symbol-artwork.v1",
+  "ranges": [[8192, 9215], [9632, 11263]],
+  "categories": ["Sm", "Sc", "So"],
+  "text_variation_range": [128, 11903],
+  "source_precedence": ["core", "symbols", "regional"],
+  "exclude_emoji_presentation": true,
+  "presentation": "same-outline-centered"
+}

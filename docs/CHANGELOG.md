@@ -8,6 +8,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-11-18
+
+### Fixed
+- Resolve 1,312 common text symbols from declared, pinned sources in all 12 variants instead of retaining whichever drawing was already present in a destination family.
+- Derive 79 shared-symbol presentation alternates from the same normalized drawing. The record, pause, stop, track, eject and arrow controls no longer acquire decorative negative-square buttons through FE0F. One- and two-cell advances remain distinct without stretching the drawing.
+- Restore solid U+25FC in EA Hermes, consistent medium squares and the teardrop-spoked U+273D design. Semantic ballot boxes, negative symbols and hatching are preserved.
+- Add missing common symbols to the core repertoire, including text signs and extended arrows, through the same declared source selection.
+
+### Verification
+- The font audit now checks selected presentation outlines, source-drawing identity and cross-family consistency at all supported weights. Width checks and TTF/WOFF2 parity remain separate requirements.
+- Version 1.0.6's default record circle and width checks did not establish complete artwork correctness: its FE0F backplate and destination-family symbol mismatches remained. This release corrects that acceptance gap.
+- The pinned width policy is unchanged. Known mode-qualified Ghostty differences are documented in `UNICODE-CONTRACT.md`.
+
 ## [1.0.6] - 2026-11-17
 
 ### Fixed

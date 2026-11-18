@@ -1,6 +1,8 @@
 # CodexMono™ Complete Attribution
 
-**Version 1.0.6** | Updated 2026-11-17
+**Version 1.0.7** | Updated 2026-11-18
+
+Version 1.0.7 uses the same licensed, pinned input fonts. Its common text-symbol policy selects drawings from Core, Noto Sans Symbols 2, then EA, independently of the destination variant. Shared presentation alternates reuse that drawing with a centered advance; other emoji artwork retains its existing provenance. The resolved source for every shared codepoint is retained in the font build report.
 
 ## 1.0.6 source additions and correction
 
