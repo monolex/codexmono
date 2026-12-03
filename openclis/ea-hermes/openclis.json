@@ -1,0 +1,75 @@
+{
+  "name": "codexmono-ea-hermes",
+  "kind": "dataset",
+  "version": "1.0.7",
+  "repo": "monolex/codexmono",
+  "source": "openclis",
+  "owner": "@openclis",
+  "description": "Installable CodexMono EA Hermes font and its source licenses.",
+  "category": "typography",
+  "homepage": "https://monolex.ai/with/codexmono",
+  "dataset": {
+    "file": "codexmono-ea-hermes.tar.gz",
+    "format": "tar.gz",
+    "entrypoint": "font",
+    "data_version": "1.0.7",
+    "schema_version": "codexmono.ea-hermes.v1",
+    "files": {
+      "font": {
+        "path": "fonts/hermes/ttf/CodexMono-EA-Hermes.ttf",
+        "media_type": "font/ttf",
+        "role": "font"
+      },
+      "codexmono-license": {
+        "path": "licenses/LICENSE_CodexMono.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "jetbrains-mono-license": {
+        "path": "licenses/JetBrainsMono-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "nerd-fonts-license": {
+        "path": "licenses/NerdFonts-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "emoji-license": {
+        "path": "licenses/NotoEmoji-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "cjk-license": {
+        "path": "licenses/NotoSansCJK-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "sans-mono-license": {
+        "path": "licenses/NotoSansMono-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "sans-symbols-license": {
+        "path": "licenses/NotoSansSymbols2-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "pretendard-license": {
+        "path": "licenses/Pretendard-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "unicode-license": {
+        "path": "licenses/Unicode-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "unicode-width-license": {
+        "path": "licenses/UnicodeWidth-MIT.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      }
+    }
+  }
+}
