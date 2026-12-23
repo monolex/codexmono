@@ -23,7 +23,7 @@ const headerWidth = 52;
 const platform = os.platform();
 
 const argv = process.argv.slice(2);
-const command = argv[0] || "help";
+const command = argv.includes("--help") || argv.includes("-h") ? "help" : argv[0] || "help";
 const flagSet = new Set(argv.filter((a) => a.startsWith("--")));
 const positionals = argv.slice(1).filter((a) => !a.startsWith("-"));
 const rawTarget = positionals[0];
