@@ -8,6 +8,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-25
+
+### Fixed
+- The EA and Traditional families no longer claim the 290 letters of old Hangul (U+1113–1160, U+1176–11A7, U+11C3–11FF, U+A960–A97C, U+D7B0–D7FB). They had the letters but no rules to put them together, so a syllable such as ᄒᆞᆫ showed its first letter alone. A font of the system draws them now: Noto Sans CJK and Malgun Gothic put them together; macOS has no font that does and shows them side by side.
+- The shorter of the two character maps in each of these six files, read by older software, was still the one of 1.0.5 and pointed 544 symbols at other drawings. Both maps say the same now.
+
+### Verification
+- The six files pass the width, shaping, reference-outline and TTF/WOFF2 checks. Every letter that stays has the outline and the advance of 1.0.7 at weights 100, 400 and 800. The other six font files are those of 1.0.8.
+
 ## [1.0.8] - 2026-12-24
 
 ### Fixed

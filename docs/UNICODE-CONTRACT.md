@@ -16,7 +16,7 @@ Halfwidth/fullwidth forms missing from a variant come from the already shipped E
 
 - One terminal column is 600 font units; two columns are 1200.
 - Combining/default-ignorable widths follow the pinned terminal data and are verified as shaped sequences as well as isolated mapped glyphs.
-- Existing code points are retained. Conflicting cmap aliases receive independent glyph metrics.
+- Existing code points are retained, except the letters of old Hangul (`OLD_HANGUL` in the recipe): no family has the rules that put them together, so they are left to a font of the system that does. Conflicting cmap aliases receive independent glyph metrics.
 - Oversized alphabetic outlines fit horizontally; geometric symbols retain aspect ratio. Composite children retain their original shapes when a parent's referenced glyph is normalized elsewhere.
 - gvar, HVAR and mark anchors are updated with the outline/metric change. An advance that is fixed only at the default weight is insufficient.
 - CJK outlines and the public weight axis remain available. The audit checks weight endpoints and default weight, glyph references and TTF/WOFF2 equivalence.

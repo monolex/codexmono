@@ -1,6 +1,6 @@
 /**
  * CodexMono - Professional monospace Variable Font for multilingual development
- * @version 1.0.8
+ * @version 1.0.9
  * @license OFL-1.1
  * @author NIIA of Monolex.ai
  */
@@ -27,7 +27,7 @@ module.exports = {
       name: 'CodexMono Traditional',
       ttf: './fonts/ttf/CodexMono-Traditional.ttf',
       woff2: './fonts/woff2/CodexMono-Traditional.woff2',
-      characters: 36884,
+      characters: 36594,
       size: '17.88 MiB',
       description: 'Traditional Chinese coverage with CodexMono monospace rules.'
     },
@@ -35,7 +35,7 @@ module.exports = {
       name: 'CodexMono EA',
       ttf: './fonts/ttf/CodexMono-EA.ttf',
       woff2: './fonts/woff2/CodexMono-EA.woff2',
-      characters: 39598,
+      characters: 39308,
       size: '19.07 MiB',
       description: 'Complete East Asia coverage for Korean, Japanese, and Simplified Chinese.'
     },
@@ -59,7 +59,7 @@ module.exports = {
       name: 'CodexMono EA Nerd',
       ttf: './fonts/nerd/ttf/CodexMono-EA-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-EA-Nerd.woff2',
-      characters: 49987,
+      characters: 49697,
       size: '21.10 MiB',
       description: 'EA compatibility-layer build with terminal-symbol coverage.'
     },
@@ -67,7 +67,7 @@ module.exports = {
       name: 'CodexMono Traditional Nerd',
       ttf: './fonts/nerd/ttf/CodexMono-Traditional-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-Traditional-Nerd.woff2',
-      characters: 47273,
+      characters: 46983,
       size: '19.91 MiB',
       description: 'Traditional compatibility-layer build with terminal-symbol coverage.'
     },
@@ -91,7 +91,7 @@ module.exports = {
       name: 'CodexMono EA Hermes',
       ttf: './fonts/hermes/ttf/CodexMono-EA-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-EA-Hermes.woff2',
-      characters: 51351,
+      characters: 51061,
       size: '22.04 MiB',
       description: 'EA integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     },
@@ -99,13 +99,13 @@ module.exports = {
       name: 'CodexMono Traditional Hermes',
       ttf: './fonts/hermes/ttf/CodexMono-Traditional-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-Traditional-Hermes.woff2',
-      characters: 48626,
+      characters: 48336,
       size: '20.85 MiB',
       description: 'Traditional integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     }
   },
   css: './css/codexmono.css',
-  version: '1.0.8',
+  version: '1.0.9',
   license: 'OFL-1.1',
   repository: 'https://github.com/monolex/codexmono',
   homepage: 'https://monolex.ai/with/codexmono'

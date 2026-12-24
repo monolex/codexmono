@@ -21,6 +21,7 @@ IDENTITY = Transform()
 NO_VARIATION = 0xFFFFFFFF
 RANGES = ((0x2300, 0x23FF), (0x2500, 0x27BF), (0x2800, 0x28FF), (0x1FB00, 0x1FBFF))
 KR_RANGES = ((0x1100, 0x1112), (0x1161, 0x1175), (0x11A8, 0x11C2), (0x3040, 0x30FF), (0x31F0, 0x31FF))
+OLD_HANGUL = ((0x1113, 0x1160), (0x1176, 0x11A7), (0x11C3, 0x11FF), (0xA960, 0xA97F), (0xD7B0, 0xD7FF))
 WEIGHTS = (100, 200, 300, 400, 500, 600, 700, 800)
 
 
@@ -122,7 +123,8 @@ class Family:
             self.font["HVAR"].table.AdvWidthMap = buildVarIdxMap([self.hvar_map.get(name, NO_VARIATION) for name in self.order], self.order)
         for table in self.font["cmap"].tables:
             if table.isUnicode() and table.format in (4, 12):
-                table.cmap = {cp: name for cp, name in self.cmap.items() if table.format == 12 or cp <= 0xFFFF}
+                table.ensureDecompiled()
+                table.cmap ={cp: name for cp, name in self.cmap.items() if table.format == 12 or cp <= 0xFFFF}
 
 
 def bounds(glyphs, name):
@@ -274,6 +276,9 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
             raise ValueError("Variable source coordinates differ; an explicit axis conversion is required")
     family = Family(font)
     original_cmap = dict(family.cmap)
+    for cp in original_cmap:
+        if any(lo <= cp <= hi for lo, hi in OLD_HANGUL):
+            del family.cmap[cp]
     for cp, name in core.getBestCmap().items():
         if cp not in family.cmap:
             family.cmap[cp] = family.copy_glyph(core, name, "core.")
@@ -395,7 +400,7 @@ def main():
     parser.add_argument("--emoji-widths", type=Path)
     parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default="1.008")
+    parser.add_argument("--version", default="1.009")
     parser.add_argument("--overlap-x", type=int, default=64)
     parser.add_argument("--overlap-y", type=int, default=128)
     parser.add_argument("--only")
