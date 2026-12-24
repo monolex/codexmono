@@ -225,10 +225,11 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-KR (Korean/Japanese)
-**6.19 MiB** | **16,311 mapped characters** | **Variable Font 100-800**
+**6.32 MiB** | **16,672 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars (premium Pretendard quality)
+✅ Hangul letters:            67 (a syllable written in its letters is drawn as the syllable)
 ✅ Japanese Kana:            189 chars
 ✅ No Chinese:            Smaller file size (68% reduction)
 ```
@@ -647,7 +648,7 @@ Arrow characters: AGGRESSIVE_REDUCE strategy
 |---------|------------|--------------|--------|----------|
 | **EA** | 18.86 MiB | 7.55 MiB | 39,378 | ✅ 100-800 |
 | **Traditional** | 17.68 MiB | 7.12 MiB | 36,664 | ✅ 100-800 |
-| **KR** | 6.19 MiB | 1.91 MiB | 16,311 | ✅ 100-800 |
+| **KR** | 6.32 MiB | 1.92 MiB | 16,672 | ✅ 100-800 |
 | **Core** | 0.84 MiB | 0.30 MiB | 4,880 | ✅ 100-800 |
 
 ---

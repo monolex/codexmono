@@ -10,7 +10,7 @@ Terminal widths are generated from `unicode-width` 0.2.2, the same version used 
 
 Text symbol additions come from Noto Sans Symbols 2 v2.008, source revision `25b00f0d3f40873a005287514ba2a48558655314`. Its selected coverage is Miscellaneous Technical, box/block/geometric/dingbat symbols, Braille and Symbols for Legacy Computing. The recipe imports named code points with normalized metrics; it does not merge the source font wholesale or import its proportional advance policy.
 
-Halfwidth/fullwidth forms missing from a variant come from the already shipped EA baseline. KR also receives missing modern kana and kana extensions from that source. These copies retain their variable outlines and pass through the same width contract; they are not replaced by a browser's unrelated CJK fallback.
+Halfwidth/fullwidth forms missing from a variant come from the already shipped EA baseline. KR also receives missing modern kana, kana extensions and the modern Hangul letters from that source; with the letters present a shaper composes them into the family's own syllables. These copies retain their variable outlines and pass through the same width contract; they are not replaced by a browser's unrelated CJK fallback.
 
 ## Widths and shaping
 

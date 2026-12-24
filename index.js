@@ -1,6 +1,6 @@
 /**
  * CodexMono - Professional monospace Variable Font for multilingual development
- * @version 1.0.7
+ * @version 1.0.8
  * @license OFL-1.1
  * @author NIIA of Monolex.ai
  */
@@ -19,8 +19,8 @@ module.exports = {
       name: 'CodexMono KR',
       ttf: './fonts/ttf/CodexMono-KR.ttf',
       woff2: './fonts/woff2/CodexMono-KR.woff2',
-      characters: 16605,
-      size: '6.31 MiB',
+      characters: 16672,
+      size: '6.32 MiB',
       description: 'Korean Hangul and Japanese Kana coverage.'
     },
     traditional: {
@@ -51,8 +51,8 @@ module.exports = {
       name: 'CodexMono KR Nerd',
       ttf: './fonts/nerd/ttf/CodexMono-KR-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-KR-Nerd.woff2',
-      characters: 26994,
-      size: '8.34 MiB',
+      characters: 27061,
+      size: '8.35 MiB',
       description: 'KR compatibility-layer build with terminal-symbol coverage.'
     },
     eaNerd: {
@@ -83,8 +83,8 @@ module.exports = {
       name: 'CodexMono KR Hermes',
       ttf: './fonts/hermes/ttf/CodexMono-KR-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-KR-Hermes.woff2',
-      characters: 28381,
-      size: '9.29 MiB',
+      characters: 28448,
+      size: '9.30 MiB',
       description: 'KR integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     },
     eaHermes: {
@@ -105,7 +105,7 @@ module.exports = {
     }
   },
   css: './css/codexmono.css',
-  version: '1.0.7',
+  version: '1.0.8',
   license: 'OFL-1.1',
   repository: 'https://github.com/monolex/codexmono',
   homepage: 'https://monolex.ai/with/codexmono'

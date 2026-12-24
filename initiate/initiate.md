@@ -62,7 +62,7 @@ all      Everything      core + nerd + hermes                     (12 fonts)
 | Target | Chars | TTF size | Coverage |
 |--------|------:|---------:|----------|
 | core (CodexMono) | 4,880 | 0.84 MiB | Latin, Greek, Cyrillic, math, Braille, terminal graphics |
-| core (CodexMono-KR) | 16,311 | 6.19 MiB | + Korean Hangul, Japanese Kana |
+| core (CodexMono-KR) | 16,672 | 6.32 MiB | + Korean Hangul, Japanese Kana |
 | core (CodexMono-Traditional) | 36,664 | 17.68 MiB | + Traditional Chinese |
 | core (CodexMono-EA) | 39,378 | 18.86 MiB | East Asia (KR/JP/SC) |
 | nerd | 15,269–49,767 | 2.87–20.89 MiB | core + terminal-symbol layer |

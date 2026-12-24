@@ -9,7 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-from repair_fonts import properties, unicode_categories
+from repair_fonts import KR_RANGES, properties, unicode_categories
 from symbol_artwork import shared_symbols
 
 
@@ -111,7 +111,7 @@ def main():
         missing = sorted(set(baseline.getBestCmap()) - set(cmap))
         absent = [cp for lo, hi in [(0x2580, 0x259F), (0x2800, 0x28FF), (0x1FB00, 0x1FB3B)] for cp in range(lo, hi + 1) if cp not in cmap]
         regional = TTFont(args.baseline / "ttf/CodexMono-EA.ttf")
-        absent.extend(cp for cp in regional.getBestCmap() if (0xFF00 <= cp <= 0xFFEF or ("-KR" in path.name and (0x3040 <= cp <= 0x30FF or 0x31F0 <= cp <= 0x31FF))) and cp not in cmap)
+        absent.extend(cp for cp in regional.getBestCmap() if (0xFF00 <= cp <= 0xFFEF or ("-KR" in path.name and any(lo <= cp <= hi for lo, hi in KR_RANGES))) and cp not in cmap)
         regional.close()
         axis = [(a.axisTag, a.minValue, a.defaultValue, a.maxValue) for a in font["fvar"].axes]
         face = hb.Face(path.read_bytes())

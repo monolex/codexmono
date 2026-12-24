@@ -20,6 +20,7 @@ from symbol_artwork import shared_symbols
 IDENTITY = Transform()
 NO_VARIATION = 0xFFFFFFFF
 RANGES = ((0x2300, 0x23FF), (0x2500, 0x27BF), (0x2800, 0x28FF), (0x1FB00, 0x1FBFF))
+KR_RANGES = ((0x1100, 0x1112), (0x1161, 0x1175), (0x11A8, 0x11C2), (0x3040, 0x30FF), (0x31F0, 0x31FF))
 WEIGHTS = (100, 200, 300, 400, 500, 600, 700, 800)
 
 
@@ -277,7 +278,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         if cp not in family.cmap:
             family.cmap[cp] = family.copy_glyph(core, name, "core.")
     for cp, name in regional.getBestCmap().items():
-        selected = 0xFF00 <= cp <= 0xFFEF or ("-KR" in input_path.name and (0x3040 <= cp <= 0x30FF or 0x31F0 <= cp <= 0x31FF))
+        selected = 0xFF00 <= cp <= 0xFFEF or ("-KR" in input_path.name and any(lo <= cp <= hi for lo, hi in KR_RANGES))
         if selected and cp not in family.cmap:
             family.cmap[cp] = family.copy_glyph(regional, name, "regional.")
     symbol_cmap = symbols.getBestCmap()
@@ -394,7 +395,7 @@ def main():
     parser.add_argument("--emoji-widths", type=Path)
     parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default="1.007")
+    parser.add_argument("--version", default="1.008")
     parser.add_argument("--overlap-x", type=int, default=64)
     parser.add_argument("--overlap-y", type=int, default=128)
     parser.add_argument("--only")

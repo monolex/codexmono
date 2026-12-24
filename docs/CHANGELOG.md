@@ -8,6 +8,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-24
+
+### Fixed
+- The three KR families carry the 67 modern Hangul letters (U+1100–1112, U+1161–1175, U+11A8–11C2) from the EA baseline. Text shaped by CoreText, which is Safari and every macOS web view, drew a syllable written in its letters, such as a file name made on a Mac, in another font and off its cells; it now draws the same syllable as the composed form.
+
+### Verification
+- The KR families pass the width, shaping, reference-outline and TTF/WOFF2 checks. The other nine font files are those of 1.0.7.
+
 ## [1.0.7] - 2026-11-18
 
 ### Fixed
