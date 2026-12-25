@@ -2,7 +2,7 @@
 
 **A Philosophy of True Monospace Excellence**
 
-Version 1.0.7 gives all 12 variants consistent common text-symbol drawings, removes unintended button backplates from their presentation alternates, and expands the core to 5,174 mapped characters. A presentation selector can change the cell advance without enlarging the symbol. The Unicode width, Braille and legacy-computing repairs from 1.0.6 remain. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
+Version 1.0.9. A Korean syllable that is written in its letters, such as a file name made on a Mac, is drawn as the syllable in every family with Hangul. Old Hangul is left to a font that can put it together. All 12 variants share one drawing of each common text symbol, and a presentation selector can change the cell advance without enlarging the symbol. The core holds 5,174 mapped characters. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
 
 Coverage is explicit: characters outside a selected family's repertoire still need fallback. Every family exposes the weight axis; imported symbol outlines may be static. Text/emoji selectors and combining sequences are checked independently from scalar widths. These statements qualify the historical philosophy examples below.
 
@@ -198,7 +198,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ## Font Variants
 
 ### CodexMono-EA (Recommended) ⭐
-**18.86 MiB** | **39,378 mapped characters** | **Variable Font 100-800**
+**19.07 MiB** | **39,308 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars
@@ -213,7 +213,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-Traditional
-**17.68 MiB** | **36,664 mapped characters** | **Variable Font 100-800**
+**17.88 MiB** | **36,594 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Traditional Chinese:   15,383 chars (繁體字)
@@ -239,7 +239,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono (Latin Core)
-**0.84 MiB** | **4,880 mapped characters** | **Variable Font 100-800**
+**0.95 MiB** | **5,174 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Latin Extended:      Full ASCII + accents
@@ -249,14 +249,14 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ✅ Programming:         All coding symbols
 ```
 
-**Perfect for**: English-only, web optimization (227 KB woff2)
+**Perfect for**: English-only, web optimization (315 KB woff2)
 
 ---
 
 ## Supplemental Distribution Families
 
 ### CodexMono Nerd
-**2.87 MiB** | **15,269 mapped characters** | **Variable Font 100-800**
+**2.98 MiB** | **15,563 mapped characters** | **Variable Font 100-800**
 
 `Nerd` is the compatibility-layer build.
 It exists for environments that want CodexMono plus terminal-symbol coverage, without stepping into the larger Hermes messenger family yet.
@@ -269,11 +269,11 @@ Files:
 - `fonts/nerd/ttf/CodexMono-Traditional-Nerd.ttf`
 
 ### CodexMono Hermes
-**3.75 MiB** | **16,665 mapped characters** | **Variable Font 100-800**
+**3.88 MiB** | **16,950 mapped characters** | **Variable Font 100-800**
 
 `Hermes` is the messenger family: `Nerd + Emoji + more Unicode`.
 The name is meant as the bridge between AI and Human, not as the label of one fixed emoji source.
-The current `1.0.3` release builds Hermes on top of the Nerd compatibility layer and adds the first integrated emoji source layer, normalized to CodexMono's 1200-unit wide-cell rule for added emoji.
+Hermes builds on the Nerd compatibility layer and adds an integrated emoji source layer, normalized to CodexMono's 1200-unit wide-cell rule for added emoji.
 
 Files:
 - `fonts/hermes/ttf/CodexMono-Hermes.ttf`
@@ -284,7 +284,7 @@ Files:
 WOFF2 artifacts for both `Nerd` and `Hermes` are bundled under `fonts/nerd/woff2` and `fonts/hermes/woff2`.
 
 Current build note:
-- `1.0.3` uses `Noto Emoji` static weight `300` as the current upstream source for Hermes' integrated emoji layer.
+- `Noto Emoji` with the static weight `300` is the upstream source for Hermes' integrated emoji layer.
 - Future Hermes builds may experiment with alternate emoji sources while keeping the public Hermes family identity.
 
 ---
@@ -433,10 +433,10 @@ body {
 ```
 
 **File sizes for web:**
-- `CodexMono.woff2`: 227 KB (Latin only)
-- `CodexMono-KR.woff2`: 1.80 MB (+ Korean/Japanese)
-- `CodexMono-EA.woff2`: 7.39 MB (+ Simplified Chinese)
-- `CodexMono-Traditional.woff2`: 6.97 MB (+ Traditional Chinese)
+- `CodexMono.woff2`: 315 KB (Latin only)
+- `CodexMono-KR.woff2`: 1.92 MiB (+ Korean/Japanese)
+- `CodexMono-EA.woff2`: 7.58 MiB (+ Simplified Chinese)
+- `CodexMono-Traditional.woff2`: 7.14 MiB (+ Traditional Chinese)
 
 ---
 
@@ -565,8 +565,8 @@ func main() {
 ### Q: Does it support ligatures?
 **A:** The font retains source shaping features. Monolex disables discretionary ligatures so character cells remain distinct; other consumers can use `font-variant-ligatures: none`. Combining marks and language shaping remain separate from discretionary programming ligatures.
 
-### Q: Why is EA 18MB?
-**A:** The current EA build covers 39,378 mapped characters plus internal glyphs and variable-font data. You get:
+### Q: Why is EA 19 MB?
+**A:** The current EA build covers 39,308 mapped characters plus internal glyphs and variable-font data. You get:
 - All languages (Korean, Japanese, Chinese, Latin)
 - All weights (100-800) in one file
 - Compare: 8 separate font files would be 128MB total
@@ -646,10 +646,10 @@ Arrow characters: AGGRESSIVE_REDUCE strategy
 
 | Version | Size (TTF) | Size (WOFF2) | Glyphs | Variable |
 |---------|------------|--------------|--------|----------|
-| **EA** | 18.86 MiB | 7.55 MiB | 39,378 | ✅ 100-800 |
-| **Traditional** | 17.68 MiB | 7.12 MiB | 36,664 | ✅ 100-800 |
+| **EA** | 19.07 MiB | 7.58 MiB | 39,308 | ✅ 100-800 |
+| **Traditional** | 17.88 MiB | 7.14 MiB | 36,594 | ✅ 100-800 |
 | **KR** | 6.32 MiB | 1.92 MiB | 16,672 | ✅ 100-800 |
-| **Core** | 0.84 MiB | 0.30 MiB | 4,880 | ✅ 100-800 |
+| **Core** | 0.95 MiB | 0.31 MiB | 5,174 | ✅ 100-800 |
 
 ---
 
