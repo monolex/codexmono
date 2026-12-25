@@ -216,7 +216,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 **17.88 MiB** | **36,594 mapped characters** | **Variable Font 100-800**
 
 ```
-✅ Traditional Chinese:   15,383 chars (繁體字)
+✅ Traditional Chinese:   15,790 chars (繁體字)
 ✅ Korean + Japanese:     Complete coverage
 ```
 

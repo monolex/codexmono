@@ -1,8 +1,8 @@
 # CodexMono™ Complete Attribution
 
-**Version 1.0.7** | Updated 2026-11-18
+**Version 1.0.9** | Updated 2026-12-26
 
-Version 1.0.7 uses the same licensed, pinned input fonts. Its common text-symbol policy selects drawings from Core, Noto Sans Symbols 2, then EA, independently of the destination variant. Shared presentation alternates reuse that drawing with a centered advance; other emoji artwork retains its existing provenance. The resolved source for every shared codepoint is retained in the font build report.
+Versions 1.0.7 to 1.0.9 use the same licensed, pinned input fonts. Their common text-symbol policy selects drawings from Core, Noto Sans Symbols 2, then EA, independently of the destination variant. Shared presentation alternates reuse that drawing with a centered advance; other emoji artwork retains its existing provenance. The resolved source for every shared codepoint is retained in the font build report.
 
 ## 1.0.6 source additions and correction
 
@@ -75,13 +75,13 @@ CodexMono is the bridge between machine precision and human readability.
 ## 🎨 Font Variants Overview
 
 ### CodexMono-EA.ttf — East Asia Complete ⭐ Recommended
-**36,434 glyphs** | **18 MB (TTF)**, 7.39 MB (WOFF2) | **100% Variable Font**
+**39,308 characters** | **19.07 MiB (TTF)**, 7.58 MiB (WOFF2) | **100% Variable Font**
 
 **Complete coverage:**
 - Korean: 11,172 Hangul syllables
 - Japanese: ~200 Kana characters
 - Simplified Chinese: 20,976 characters (简体字)
-- Special characters: ①②③, ㈜, Ａａ, old Hangul Jamo
+- Special characters: ①②③, ㈜, Ａａ, the letters of modern Hangul
 
 **Source Fonts:**
 1. JetBrains Mono (Latin base, 600 units)
@@ -90,10 +90,10 @@ CodexMono is the bridge between machine precision and human readability.
 4. Noto Sans SC (Simplified Chinese, scaled and centered to 1200 units)
 
 ### CodexMono-Traditional.ttf — Traditional Chinese
-**33,720 characters** | **17 MB (TTF)**, 6.97 MB (WOFF2) | **100% Variable Font**
+**36,594 characters** | **17.88 MiB (TTF)**, 7.14 MiB (WOFF2) | **100% Variable Font**
 
 **Traditional Chinese focused:**
-- Traditional Chinese: 15,383 characters (繁體字)
+- Traditional Chinese: 15,790 characters (繁體字)
 - Korean + Japanese: Complete coverage
 
 **Source Fonts:**
@@ -103,7 +103,7 @@ CodexMono is the bridge between machine precision and human readability.
 4. Noto Sans TC (Traditional Chinese, scaled and centered to 1200 units)
 
 ### CodexMono-KR.ttf — Korean/Japanese Focused
-**15,132 characters** | **5.8 MB (TTF)**, 1.80 MB (WOFF2) | **100% Variable Font**
+**16,672 characters** | **6.32 MiB (TTF)**, 1.92 MiB (WOFF2) | **100% Variable Font**
 
 **No Chinese characters (smaller file size):**
 - Korean Hangul + Japanese Kana complete
@@ -114,7 +114,7 @@ CodexMono is the bridge between machine precision and human readability.
 3. Noto Sans Mono (Extended Latin, Math, Symbols)
 
 ### CodexMono.ttf — Latin Core
-**4,007 characters** | **648 KB (TTF)**, 227 KB (WOFF2) | **100% Variable Font**
+**5,174 characters** | **0.95 MiB (TTF)**, 315 KB (WOFF2) | **100% Variable Font**
 
 **Compact Latin-only version:**
 - Latin, Greek, Cyrillic, Math symbols, Programming symbols
@@ -124,7 +124,7 @@ CodexMono is the bridge between machine precision and human readability.
 2. Noto Sans Mono (Extended Latin, Math, Greek, Box drawing)
 
 ### CodexMono Hermes — Integrated Messenger Family
-**Base: 15,860 characters** | **3.46 MB (TTF)** | **Variable base with static emoji masters**
+**Base: 16,950 characters** | **3.88 MiB (TTF)** | **Variable base with static emoji masters**
 
 **Public variants:**
 - `CodexMono-Hermes.ttf`
@@ -140,7 +140,7 @@ CodexMono is the bridge between machine precision and human readability.
 **Notes:**
 - `Hermes` is the messenger family name: Nerd + Emoji + more Unicode, intended as a bridge between AI and Human.
 - Public family name is `Hermes`; source-specific labels such as `300` are build provenance, not shipping suffixes.
-- The current `1.0.2` Hermes build uses `Noto Emoji` static weight `300` as its current upstream emoji source.
+- Hermes uses `Noto Emoji` static weight `300` as its upstream emoji source.
 - Added emoji remain 1200-wide, while existing CodexMono overlap symbols such as `U+26A0` remain at their base widths.
 
 ---
@@ -348,7 +348,7 @@ Simplified Chinese (SC):
   GB2312 common set + extended
 
 Traditional Chinese (TC):
-  15,383 characters (繁體字)
+  15,790 characters (繁體字)
   Big5 common set + extended
 
 Coverage optimized for:
@@ -372,7 +372,7 @@ All Chinese characters were carefully:
 
 ---
 
-### 5. Noto Emoji (Current Hermes 1.0.2 Source)
+### 5. Noto Emoji (Current Hermes Source)
 
 **Copyright**: © 2022 The Noto Project Authors (Google)
 **License**: SIL Open Font License 1.1
@@ -387,7 +387,7 @@ All Chinese characters were carefully:
 #### Modifications
 **Normalized for the current Hermes integrated emoji source**
 
-The current `1.0.2` Hermes build uses the Google Fonts `Noto Emoji` static weight `300` masters as the emoji source layer:
+The current Hermes build uses the Google Fonts `Noto Emoji` static weight `300` masters as the emoji source layer:
 1. Source outlines are uniformly scaled from the delivery width to `1200` units.
 2. Only emoji codepoints missing from the CodexMono Nerd base are imported.
 3. Existing overlap symbols remain mapped to the CodexMono base glyphs to preserve terminal width behavior.
@@ -487,7 +487,7 @@ Every script follows the "brick" principle:
 
 ## 📋 Character Source Breakdown
 
-### CodexMono-EA (36,434 glyphs)
+### CodexMono-EA (39,308 characters)
 
 | Range | Source | Count | Philosophy |
 |-------|--------|-------|------------|
@@ -501,19 +501,19 @@ Every script follows the "brick" principle:
 | Korean Hangul | Pretendard | 11,172 | Two bricks (1200 units) |
 | Japanese Kana | Pretendard | ~200 | Two bricks (1200 units) |
 | Chinese Simplified | Noto Sans SC | 20,976 | Two bricks (1200 units) |
-| Special Characters | Various | ~3,000 | Complete coverage |
+| Special Characters | Various | ~5,500 | Complete coverage |
 
-**Total: 36,434 glyphs, all perfectly aligned**
+**Total: 39,308 characters, all perfectly aligned**
 
-### CodexMono-Traditional (33,720 characters)
+### CodexMono-Traditional (36,594 characters)
 
 Same as EA, but with Traditional Chinese instead of Simplified.
 
-### CodexMono-KR (15,132 characters)
+### CodexMono-KR (16,672 characters)
 
 Same as EA, minus all Chinese characters.
 
-### CodexMono (4,007 characters)
+### CodexMono (5,174 characters)
 
 Latin, Greek, Cyrillic, Math, Symbols - the core brick set.
 
@@ -541,7 +541,7 @@ All modifications serve one purpose: **maintaining the Trust Contract**.
 - **Why**: Function > Typography when trust depends on it
 
 **4. Variable Font Preservation (100% coverage)**
-- All 36,434 glyphs support weight axis (100-800)
+- Every family has the weight axis (100-800); imported symbol outlines may be static
 - Complex Variable Font table reconstruction
 - **Why**: Flexibility without breaking the brick structure
 
@@ -692,5 +692,5 @@ CodexMono = SMPC × Brick × Protocol
 
 ---
 
-Released: 2026-03-09
-Version: 1.0.2
+Released: 2026-12-25
+Version: 1.0.9
