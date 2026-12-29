@@ -130,6 +130,11 @@ class Family:
                 table.cmap ={cp: name for cp, name in self.cmap.items() if table.format == 12 or cp <= 0xFFFF}
 
 
+def drawing(font, name):
+    points, ends, _ = font["glyf"][name].getCoordinates(font["glyf"])
+    return list(points), list(ends)
+
+
 def bounds(glyphs, name):
     pen = BoundsPen(glyphs)
     glyphs[name].draw(pen)
@@ -322,7 +327,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         if any(lo <= cp <= hi for lo, hi in OLD_HANGUL):
             del family.cmap[cp]
     for cp, name in core.getBestCmap().items():
-        if cp not in family.cmap:
+        if cp not in family.cmap or drawing(font, family.cmap[cp]) != drawing(core, name):
             family.cmap[cp] = family.copy_glyph(core, name, "core.")
     for cp, name in regional.getBestCmap().items():
         selected = 0xFF00 <= cp <= 0xFFEF or ("-KR" in input_path.name and any(lo <= cp <= hi for lo, hi in KR_RANGES))
@@ -447,8 +452,8 @@ def main():
     parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--version", default="1.010")
-    parser.add_argument("--overlap-x", type=int, default=64)
-    parser.add_argument("--overlap-y", type=int, default=128)
+    parser.add_argument("--overlap-x", type=int, default=25)
+    parser.add_argument("--overlap-y", type=int, default=70)
     parser.add_argument("--only")
     parser.add_argument("--woff2", action="store_true")
     args = parser.parse_args()
