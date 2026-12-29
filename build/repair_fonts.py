@@ -394,7 +394,9 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
     for cp, name in family.cmap.items():
         if 0x2580 <= cp <= 0x259F:
             transforms[name] = Transform(1, 0, 0, 1350 / 1320, 0, 360 * (1 - 1350 / 1320))
-        elif 0x1FB00 <= cp <= 0x1FB8B and name.startswith("symbol."):
+        elif 0x2800 <= cp <= 0x28FF:
+            transforms[name] = Transform(1, 0, 0, 1, -50, 106)
+        elif 0x1FB00 <= cp <= 0x1FBAF and name.startswith("symbol."):
             transforms[name] = Transform(0.6, 0, 0, 1.35, 0, -315 + 161 * 1.35)
     for alternate, cp in centered_alternates.items():
         default = family.cmap[cp]
