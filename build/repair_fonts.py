@@ -342,7 +342,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         imported_emoji = hermes and cp in text_emoji and cp in original_cmap and cp not in core.getBestCmap()
         if imported_emoji:
             emoji_originals[cp] = original_cmap[cp]
-        if (selected and cp not in family.cmap) or imported_emoji:
+        if (selected and cp not in (family.cmap if hermes else core.getBestCmap())) or imported_emoji:
             family.cmap[cp] = family.copy_glyph(symbols, name, "symbol.")
     artwork_sources = {"core": core, "symbols": symbols, "regional": regional}
     artwork = shared_symbols(args.artwork_policy, artwork_sources, categories, emoji, variations)
