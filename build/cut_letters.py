@@ -27,7 +27,7 @@ class Source:
         self.glyf = self.font["glyf"]
         self.metrics = self.font["hmtx"].metrics
         self.cmap = self.font.getBestCmap()
-        axis = self.font["fvar"].axes[0]
+        axis = next(axis for axis in self.font["fvar"].axes if axis.axisTag == "wght")
         self.limits = (axis.minValue, axis.defaultValue, axis.maxValue)
         self.bends = self.font["avar"].segments["wght"] if "avar" in self.font else None
         self.scale = 1000 / self.font["head"].unitsPerEm
@@ -36,11 +36,14 @@ class Source:
         at = normalizeValue(weight, self.limits)
         return piecewiseLinearMap(at, self.bends) if self.bends else at
 
+    def steps(self, name):
+        return [variation for variation in self.font["gvar"].variations.get(name, []) if set(variation.axes) == {"wght"}]
+
     def simple(self, name):
         points, control = self.glyf._getCoordinatesAndControls(name, self.metrics, None)
         count = len(points) - 4
         steps = []
-        for variation in self.font["gvar"].variations.get(name, []):
+        for variation in self.steps(name):
             step = TupleVariation(variation.axes, list(variation.coordinates))
             step.calcInferredDeltas(points, control.endPts)
             steps.append((variation.axes["wght"], step.coordinates[:count]))
@@ -48,7 +51,7 @@ class Source:
 
     def composite(self, name):
         points, steps, ends, flags = [], {}, [], []
-        moves = {v.axes["wght"]: [move or (0, 0) for move in v.coordinates] for v in self.font["gvar"].variations.get(name, [])}
+        moves = {v.axes["wght"]: [move or (0, 0) for move in v.coordinates] for v in self.steps(name)}
         for index, component in enumerate(self.glyf[name].components):
             part, part_steps, part_ends, part_flags = self.outline(component.glyphName)
             (xx, xy), (yx, yy) = getattr(component, "transform", ((1, 0), (0, 1)))
@@ -104,6 +107,46 @@ def cut(path, name, script, cells):
         if step.hasImpact():
             variations.append((region, step.coordinates))
     return regular, ends, bytes(flags), variations, width
+
+
+def varies(font, name):
+    glyph = font["glyf"][name]
+    return bool(font["gvar"].variations.get(name)) or (glyph.isComposite() and any(varies(font, part.glyphName) for part in glyph.components))
+
+
+def give_back_weights(font, source, weights, cmap):
+    glyf, variations, metrics = font["glyf"], font["gvar"].variations, font["hmtx"].metrics
+    silent = [(cp, name) for cp, name in cmap.items() if cp in source.cmap and glyf[name].numberOfContours and not varies(font, name)]
+    given = set()
+    for cp, name in silent:
+        points, ends, flags = glyf[name].getCoordinates(glyf)
+        original, steps, original_ends, _ = source.outline(source.cmap[cp])
+        if name in given or not steps or len(points) != len(original) or list(ends) != original_ends:
+            continue
+        fits = []
+        for axis in (0, 1):
+            here, there = [p[axis] for p in points], [p[axis] * source.scale for p in original]
+            span = max(there) - min(there)
+            scale = (max(here) - min(here)) / span if span else 1
+            fits.append(scale * source.scale if all(abs((b - min(there)) * scale + min(here) - a) <= 2 for a, b in zip(here, there)) else None)
+        if None in fits:
+            continue
+        glyph = Glyph()
+        glyph.numberOfContours, glyph.endPtsOfContours, glyph.flags, glyph.coordinates = len(ends), list(ends), bytearray(flags), GlyphCoordinates(points)
+        glyph.program = Program()
+        glyph.program.fromBytecode([])
+        glyph.recalcBounds(glyf)
+        found = []
+        for region, index in REGIONS:
+            shares = [[(share(at, source.place(weight)), deltas) for at, deltas in steps] for weight in weights[index]]
+            moves = [tuple(otRound(fits[axis] * sum(part * deltas[i][axis] for part, deltas in shares[axis])) for axis in (0, 1)) for i in range(len(points))]
+            step = TupleVariation({"wght": region}, moves + [(0, 0)] * 4)
+            step.optimize(list(points) + [(0, 0), (metrics[name][0], 0), (0, 0), (0, 0)], list(ends))
+            if step.hasImpact():
+                found.append(step)
+        glyf.glyphs[name], variations[name] = glyph, found
+        given.add(name)
+    return len(given)
 
 
 def cut_many(batch):
@@ -170,6 +213,8 @@ def main():
                 order.append(name)
                 cmap[cp] = name
                 counts[script] = counts.get(script, 0) + 1
+    if "voices" in plan:
+        counts["voices"] = give_back_weights(font, Source(paths[plan["voices"]["source"]]), plan["voices"]["weights"], cmap)
     for _, cp, name in presentations:
         if name and cp in work:
             width = metrics[name][0]
