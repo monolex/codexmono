@@ -9,7 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-from repair_fonts import KR_RANGES, OLD_HANGUL, properties, unicode_categories
+from repair_fonts import KR_RANGES, OLD_HANGUL, REGULAR, properties, thin_glyphs, unicode_categories
 from symbol_artwork import shared_symbols
 
 
@@ -62,6 +62,18 @@ def same_translated_outline(actual, reference, offset):
     return True
 
 
+class Expected:
+    def __init__(self, font, weight):
+        self.plain = font.getGlyphSet(location={"wght": weight})
+        self.thin = set(thin_glyphs(font))
+        if self.thin:
+            place = self.plain.location.get("wght", 0)
+            self.moved = font.getGlyphSet(location={"wght": REGULAR * (1 + place) if place < 0 else REGULAR + (1 - REGULAR) * place}, normalized=True)
+
+    def outline(self, name):
+        return outline(self.moved if name in self.thin else self.plain, name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("fonts", type=Path)
@@ -94,8 +106,8 @@ def main():
     emoji = properties(source_paths["emoji_data"])
     variations = {cp for cp, _, _ in presentation}
     artwork = shared_symbols(source_paths["artwork_policy"], sources, categories, emoji, variations)
-    source_glyphs = {(key, weight): font.getGlyphSet(location={"wght": weight}) for key, font in sources.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
-    approved = {(cp, weight): outline(source_glyphs[(source, weight)], name) for cp, (source, name) in artwork.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
+    source_glyphs = {(key, weight): Expected(font, weight) for key, font in sources.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
+    approved = {(cp, weight): source_glyphs[(source, weight)].outline(name) for cp, (source, name) in artwork.items() for weight in (100, 200, 300, 400, 500, 600, 700, 800)}
     family_artwork = {}
     presentation_widths = {(cp, selector): cells * 600 for cp, selector, cells in presentation}
     def width_of(cp):
@@ -162,7 +174,7 @@ def main():
                 if advance != expected * 600:
                     failures.append({"presentation": [f"U+{cp:04X}", f"U+{selector:04X}"], "weight": weight, "expected": expected * 600, "actual": advance})
             print(json.dumps({"font": path.name, "weight": weight, "cmap": len(cmap), "width_failures": len(failures) - before}), flush=True)
-            old_glyphs = baseline.getGlyphSet(location={"wght": weight})
+            old_glyphs = Expected(baseline, weight)
             new_glyphs = font.getGlyphSet(location={"wght": weight})
             for cp in artwork:
                 if cp not in cmap:
@@ -198,12 +210,8 @@ def main():
                 old_name = baseline.getBestCmap().get(cp)
                 if old_name is None or baseline["hmtx"].metrics[old_name][0] != width_of(cp) * 600:
                     continue
-                old_pen = DecomposingRecordingPen(old_glyphs)
-                new_pen = DecomposingRecordingPen(new_glyphs)
-                old_glyphs[old_name].draw(old_pen)
-                new_glyphs[cmap[cp]].draw(new_pen)
                 preserved_shapes += 1
-                if old_pen.value != new_pen.value:
+                if not same_translated_outline(outline(new_glyphs, cmap[cp])[0], old_glyphs.outline(old_name)[0], 0):
                     failures.append({"changed_reference_outline": char, "weight": weight})
         marker = cmap.get(0x23FA)
         marker_data = None
