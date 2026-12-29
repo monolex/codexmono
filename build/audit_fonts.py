@@ -9,7 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-from repair_fonts import KR_RANGES, OLD_HANGUL, REGULAR, properties, thin_glyphs, unicode_categories
+from repair_fonts import KR_RANGES, OLD_HANGUL, REGULAR, early_peak, properties, thin_glyphs, unicode_categories
 from symbol_artwork import shared_symbols
 
 
@@ -65,13 +65,18 @@ def same_translated_outline(actual, reference, offset):
 class Expected:
     def __init__(self, font, weight):
         self.plain = font.getGlyphSet(location={"wght": weight})
+        place = self.plain.location.get("wght", 0)
         self.thin = set(thin_glyphs(font))
         if self.thin:
-            place = self.plain.location.get("wght", 0)
             self.moved = font.getGlyphSet(location={"wght": REGULAR * (1 + place) if place < 0 else REGULAR + (1 - REGULAR) * place}, normalized=True)
+        found = font["gvar"].variations.items() if "gvar" in font and place > 0 else ()
+        self.peaks = {name: peak for name, variations in found for peak in map(early_peak, variations) if peak}
+        if self.peaks:
+            self.stretched = font.getGlyphSet(location={"wght": place * max(self.peaks.values())}, normalized=True)
 
     def outline(self, name):
-        return outline(self.moved if name in self.thin else self.plain, name)
+        glyphs = self.moved if name in self.thin else self.stretched if name in self.peaks else self.plain
+        return outline(glyphs, name)
 
 
 def main():

@@ -297,6 +297,18 @@ def move_regular(font):
     return len(names)
 
 
+def early_peak(variation):
+    start, peak, end = variation.axes.get("wght", (0.0, 0.0, 0.0))
+    return peak if start == 0.0 and 0.0 < peak < 1.0 and peak == end else None
+
+
+def reach_heaviest(font):
+    early = [variation for variations in font["gvar"].variations.values() for variation in variations if early_peak(variation)]
+    for variation in early:
+        variation.axes = {"wght": (0.0, 1.0, 1.0)}
+    return len(early)
+
+
 def repair(input_path, core, regional, symbols, emoji_font, width_of, categories, emoji, variations, args, output):
     font = TTFont(input_path, recalcTimestamp=False)
     axes = [(axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) for axis in font["fvar"].axes]
@@ -399,6 +411,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         table.uvsDict = {selector: values for selector, values in uvs.items() if values}
         font["cmap"].tables.append(table)
     moved = move_regular(font)
+    reached = reach_heaviest(font)
     font["head"].fontRevision = float(args.version)
     font["head"].modified = 3877718400
     for record in font["name"].names:
@@ -411,7 +424,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         raise ValueError("Glyph order and glyph data disagree")
     output.parent.mkdir(parents=True, exist_ok=True)
     font.save(output)
-    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "shared_artwork": [{"cp": cp, "source": source, "source_glyph": name, "glyph": family.cmap[cp]} for cp, (source, name) in artwork.items()], "centered_alternates": len(centered_alternates), "regular_moved": moved, "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
+    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "shared_artwork": [{"cp": cp, "source": source, "source_glyph": name, "glyph": family.cmap[cp]} for cp, (source, name) in artwork.items()], "centered_alternates": len(centered_alternates), "regular_moved": moved, "heaviest_reached": reached, "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
     font.close()
     if args.woff2:
         report.update(write_woff2(output))
@@ -431,7 +444,7 @@ def main():
     parser.add_argument("--emoji-widths", type=Path)
     parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default="1.009")
+    parser.add_argument("--version", default="1.010")
     parser.add_argument("--overlap-x", type=int, default=64)
     parser.add_argument("--overlap-y", type=int, default=128)
     parser.add_argument("--only")
