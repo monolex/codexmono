@@ -1,7 +1,7 @@
 {
   "name": "codexmono-ea-hermes",
   "kind": "dataset",
-  "version": "1.1.0-rc.3",
+  "version": "1.0.8",
   "repo": "monolex/codexmono",
   "source": "openclis",
   "owner": "@openclis",
