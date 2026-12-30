@@ -1,6 +1,42 @@
 const el = id => document.getElementById(id)
 const list = el('proofs')
 const shadeFaces = ['codex','jetbrains','plex','source']
+const shadePatterns = [
+  ['Reversed fades', [
+    '░░░▒▒▓▓█▓▓▒▒░░░',
+    '███▓▓▒▒░▒▒▓▓███',
+    '░░░▒▒▓▓█▓▓▒▒░░░'
+  ]],
+  ['Diagonal bands', [
+    '░▒▓██▓▒░░▒▓██▓▒',
+    '▒▓██▓▒░░▒▓██▓▒░',
+    '▓██▓▒░░▒▓██▓▒░░',
+    '██▓▒░░▒▓██▓▒░░▒'
+  ]],
+  ['Checkerboards', [
+    '░█░█░█░ ▒▓▒▓▒▓▒',
+    '█░█░█░█ ▓▒▓▒▓▒▓',
+    '░█░█░█░ ▒▓▒▓▒▓▒'
+  ]],
+  ['Waveform', [
+    '░░░░▒░░░░░▓░░░░',
+    '░▒░░▓▒░▒░▓█▓░░▒',
+    '▒█▓▒██▓█▒███▒▓█',
+    '░▒░░▓▒░▒░▓█▓░░▒',
+    '░░░░▒░░░░░▓░░░░'
+  ]],
+  ['System monitor', [
+    '┌────┬────────┐',
+    '│CPU │██▓▒░░░░│',
+    '│MEM │█████▓▒░│',
+    '│NET │▓▒░░░░░░│',
+    '└────┴────────┘'
+  ]],
+  ['3 × 2 tiles', [
+    '░░░ ▒▒▒ ▓▓▓ ███',
+    '░░░ ▒▒▒ ▓▓▓ ███'
+  ]]
+]
 const slots = ['codex','','']
 const strips = []
 const loaded = new Map()
@@ -113,7 +149,7 @@ function finding() {
   if (sample==='shapes') return 'At 13 px, capital I and lowercase l overlap by '+pct(selected[1].metrics.overlap.Il)+' in '+names[1]+' and '+pct(selected[2].metrics.overlap.Il)+' in '+names[2]+'. CodexMono measures '+pct(selected[0].metrics.overlap.Il)+'.'
   if (sample==='uppercase') return 'All 26 capitals, from A to Z. Check the crossbar of I, the tail of Q and the diagonals of M and W at your reading size.'
   if (sample==='joined') return 'The same nine emoji sequences can become nine pictures or split into pairs. Count the visible parts beside each other.'
-  if (sample==='shades') return 'A shade can contain enough ink yet leave a blank row. See the recorded first and last rows below the live samples.'
+  if (sample==='shades') return 'The second line reverses the first. The third mixes all four shades in a wave. Look for gaps or dark seams where the lines meet.'
   return 'Compare the same three lines in 28 builds across 20 samples. Switch faces using the two names below. English log samples also show browser fallback.'
 }
 
@@ -450,26 +486,34 @@ function liveShades() {
   const panel=el('live-shades')
   const size=el('shade-size')
   const weight=el('shade-weight')
-  const pairs=[document.createElement('div'),document.createElement('div')]
-  panel.append(...pairs)
-  const specimens=shadeFaces.map((key,i)=>{
+  const mac=navigator.platform.startsWith('Mac')
+  el('shade-aa').parentElement.hidden=el('shade-aa-note').hidden=!mac
+  const board=document.createElement('div')
+  board.className='shade-board'
+  panel.append(board)
+  const specimens=shadeFaces.map(key=>{
     const group=document.createElement('div')
     const title=document.createElement('strong')
     title.textContent=fonts[key].name
     const text=document.createElement('div')
     text.className='shade-text'
-    text.setAttribute('aria-label',fonts[key].name+' live block elements and progress bar')
     text.style.visibility='hidden'
-    for (let row=0;row<2;row++) {
-      const line=document.createElement('span')
-      line.textContent='░░░ ▒▒▒ ▓▓▓ ███'
-      text.append(line)
+    for (const [label,rows] of shadePatterns) {
+      const pattern=document.createElement('div')
+      pattern.setAttribute('role','group')
+      pattern.setAttribute('aria-label',label)
+      for (const row of rows) {
+        const line=document.createElement('span')
+        line.textContent=row
+        pattern.append(line)
+      }
+      text.append(pattern)
     }
     const progress=document.createElement('span')
     progress.textContent='LOAD [████░░░░]'
     text.append(progress)
     group.append(title,text)
-    pairs[Math.floor(i/2)].append(group)
+    board.append(group)
     return {key,text}
   })
   function changeSize() {
@@ -586,7 +630,7 @@ function sources() {
 }
 
 async function start() {
-  const data=await fetch('/specimens/catalog.json?proof=4').then(r=>r.json())
+  const data=await fetch('/specimens/catalog.json?proof=5').then(r=>r.json())
   logs=data.logs
   samples=data.samples
   fonts=data.fonts

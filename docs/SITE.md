@@ -26,7 +26,13 @@ Only the three English log samples allow system emoji fallback. Their live rows 
 
 The opening comparison measures the starting column of each separator or right border against the advance of zero. It also measures capital H and six Hangul syllables at each weight and computes the overlap of five glyph pairs at 13 pixels per em. The ten character probes describe those exact code points.
 
-The [shade comparison](https://codexmono.com/compare#edges) starts with selectable browser text in the four matching web fonts. The size and weight controls apply to the live text. The shared clipping control also switches the recorded figure below. The live rows use a 1.32 em line height and the six weights common to all four builds, from 200 to 700.
+The [shade comparison](https://codexmono.com/compare#edges) starts with 15 columns of selectable text in each of four web fonts. The fades, diagonals, checkerboards, waveform, system monitor and reference tiles show all 16 ordered pairs of `░▒▓█` horizontally and vertically. The [three-font sample](https://codexmono.com/compare#shades) uses 16 columns for a ramp, its reverse and a wave.
+
+The size and weight controls apply to the live text. The shared clipping control also switches the recorded figure below. The live rows use a 1.32 em line height and the six weights common to all four builds, from 200 to 700.
+
+On macOS the shade specimens request grayscale antialiasing. Clear **Grayscale AA** to restore the browser default in all four live columns. Neither mode sets a different color or opacity for individual blocks. The downloaded fonts carry no browser settings.
+
+At 28 CSS pixels and weight 400 on an M3 Pro at 2×, Chrome drew the middle two CodexMono tiles at about 96% and 98% of the way from the dark background to white with default smoothing. Grayscale antialiasing gave about 50% and 75%. These readings compare mean screenshot RGB values inside the tiles with the background and solid block. The CoreText figure measures alpha separately.
 
 The enlarged figure uses [CoreText masks](../build/data/light-shade-3x2.json) of three columns by two lines. To capture them on a Mac build host, run `swift build/shade_pair.swift` with the TTF paths for CodexMono EA Hermes, JetBrains Mono, IBM Plex Mono and Source Code Pro in that order. Save the JSON output before regenerating the comparison catalog. Both passes draw six copies into a single 51 × 74 pixel surface at weight 400 and 28 pixels per em. Only the clipped pass limits each line to its own 37 rows. Coverage comes from the displayed pixels, with the join between zero-based rows 36 and 37.
 

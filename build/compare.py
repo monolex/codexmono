@@ -29,7 +29,7 @@ SAMPLES = {
     "japanese": ("Japanese", ["01  ひらがな  128 ms", "02  カタカナ   94 ms", "03  読み込み  108 ms"], "sarasa-j", "noto-j"),
     "symbols": ("Math & arrows", ["x + y = 42    x ≠ 0", "a ≤ b ≤ c     a → b", "π × r²        ± ∞ √"], "jetbrains", "cascadia"),
     "frames": ("Box drawing", ["┌──────┬────┐", "│ MAIN │ OK │", "└──────┴────┘"], "nanum", "noto-sc"),
-    "shades": ("Shaded blocks", ["░░░░▒▒▒▒▓▓▓▓████"] * 3, "jetbrains", "source"),
+    "shades": ("Shaded blocks", ["░░░░▒▒▒▒▓▓▓▓████", "████▓▓▓▓▒▒▒▒░░░░", "░▒▓██▓▒░░▒▓██▓▒░"], "jetbrains", "source"),
     "braille": ("Braille", ["⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇", "⠁ ⠃ ⠇ ⡇ ⡧ ⡷ ⡿ ⣿ ⠿", "⣀ ⣄ ⣤ ⣦ ⣶ ⣷ ⣿ ⡿ ⠿"], "previous", "cascadia"),
     "icons": ("Nerd icons", ["  main      01", "  src       02", "  build      "], "previous", "nf"),
     "emoji": ("Emoji", ["😀 😎 🤖 👻 🐱 🦊", "📁 💻 🔧 💡 🔑 📦", "🌍 🚀 🧭 🎧 🎮 🔥"], "previous", "noto-emoji"),

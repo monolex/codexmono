@@ -97,8 +97,8 @@ const examples = {
   ],
   'Shades': [
     '░░░░▒▒▒▒▓▓▓▓█████',
-    '░░░░▒▒▒▒▓▓▓▓█████',
-    '░░░░▒▒▒▒▓▓▓▓█████'
+    '█████▓▓▓▓▒▒▒▒░░░░',
+    '░▒▓██▓▒░░▒▓██▓▒░░'
   ]
 }
 const clusters = new Intl.Segmenter('en',{granularity:'grapheme'})
@@ -167,7 +167,8 @@ const comparisons = {
   'grid-lookalikes':'shapes', 'grid-braille':'braille', 'grid-box-drawing':'frames',
   'grid-shades':'shades', prose:'mixed',confusable:'shapes',icons:'icons'
 }
-function comparisonLink() {
+function updateSample() {
+  editor.classList.toggle('has-shades',/[░▒▓]/.test(editor.value))
   byId('compare-proof').href='/compare#'+(comparisons[sample.value] || 'code')
 }
 const gridSamples = document.createElement('optgroup')
@@ -191,12 +192,12 @@ editor.oninput = () => {
   if (sample.value!=='draft') history.replaceState(null,'','#tester/draft')
   sample.value='draft'
   examplesText.draft=editor.value
-  comparisonLink()
+  updateSample()
 }
 function chooseSample(name) {
   sample.value = name
-  comparisonLink()
   editor.value = examplesText[name]
+  updateSample()
   editor.scrollTop = editor.scrollLeft = 0
 }
 sample.onchange = () => {

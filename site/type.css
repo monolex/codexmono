@@ -159,6 +159,7 @@ tr.active{background:white;color:var(--deep)}
 .stroke-stamp{font-weight:150}
 .stroke-stamp b{font-weight:760}
 .shade-stamp,.samples .terminal-run{display:flex;letter-spacing:0;line-height:1.32;height:1.32em;overflow:clip}
+.shade-stamp,.terminal-run,#typegrid i,#text.has-shades{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .shade-stamp{font-size:clamp(34px,3vw,50px);width:2.4em}
 .shade-stamp span,.terminal-run span{width:.6em;overflow:clip}
 .story{margin-left:calc(20% + 16px);padding:0 4% 42px 0;max-width:800px}

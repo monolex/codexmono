@@ -9,8 +9,8 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/type.css?compare=1">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <link rel="stylesheet" href="/compare.css?proof=5">
-  <script src="/compare.js?proof=5" defer></script>
+  <link rel="stylesheet" href="/compare.css?proof=6">
+  <script src="/compare.js?proof=6" defer></script>
 </head>
 <body>
 <main class="wrap compare" id="main">
@@ -94,19 +94,20 @@
   <section class="observations" id="edges">
     <div class="heading">
       <h2>Where light shade stops short</h2>
-      <p>Compare the three shades with the solid block, then look for a seam between the lines. Your browser draws the first set as selectable text in each font.</p>
+      <p>Follow a diagonal across the lines, then look for seams in the waveform and the bars. Each font draws the same 15 columns of selectable text.</p>
     </div>
     <div class="live-controls">
       <h3>Live text</h3>
       <label class="slider">Size<input type="range" id="shade-size" min="11" max="28" value="14"><output for="shade-size">14px</output></label>
       <label class="slider">Weight<input type="range" id="shade-weight" min="200" max="700" step="100" value="400"><output for="shade-weight">400</output></label>
       <div class="options">
+        <label hidden><input type="checkbox" id="shade-aa" aria-controls="live-shades" checked> Grayscale AA</label>
         <label><input type="checkbox" id="clip-shades" aria-controls="live-shades edge-samples" checked> Clip each line</label>
         <button type="button" id="shade-dark" aria-pressed="true" aria-label="Dark background for live shades" title="Invert live text"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
       </div>
     </div>
     <div id="live-shades" class="dark clipped"></div>
-    <p class="shade-hint">Each block spans three columns and two lines. Change the weight and watch the letters in LOAD. Some fonts keep the blocks fixed. Clipping affects both views.</p>
+    <p class="shade-hint">All 16 pairs appear both across and down. Clipping affects both views. Some fonts keep the blocks fixed as the weight changes. <span id="shade-aa-note" hidden>Mac font smoothing can fill the tiny gaps in a shade. Turn off Grayscale AA to see the browser default for all four fonts.</span></p>
     <figure>
       <div class="shade-sheet">
         <div class="shade-bar">
