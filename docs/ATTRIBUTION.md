@@ -1,6 +1,12 @@
 # CodexMono™ Complete Attribution
 
-**Version 1.0.9** | Updated 2026-12-26
+**Version 1.1.0-rc.2** | 2026-12-30
+
+CodexMono draws U+2591 through U+2593 on a 28 × 64 grid. The D+ design and measurements are documented in [How CodexMono draws terminal blocks](https://codexmono.com/notes/terminal-blocks).
+
+The candidate uses the existing JetBrains Mono layer, Pretendard Variable 1.3.9, regional Noto Sans SC, TC, KR and JP outlines, the Noto Sans Mono and Symbols 2 sources and the variable Noto Emoji 3.005 source. The seven extra math signs use Noto Sans Math 3.000, Copyright 2022 Google LLC. See `licenses/NotoSansMath-NOTICE.txt` and the SIL Open Font License in the licenses directory. The original Noto Emoji source identifies Copyright 2013 Google LLC. The baseline and additional source hashes are in `build/sources.json` and `build/letters.json`.
+
+The 10,410 Nerd Fonts 3.4.0 entries keep their original assignments. Symbols Nerd Font Mono 3.5.1, Copyright (c) 2016, Ryan McIntyre, supplies 214 previously unused private code points. The package includes `licenses/NerdFonts-LICENSE.txt`.
 
 Versions 1.0.7 to 1.0.9 use the same licensed, pinned input fonts. Their common text-symbol policy selects drawings from Core, Noto Sans Symbols 2, then EA, independently of the destination variant. Shared presentation alternates reuse that drawing with a centered advance; other emoji artwork retains its existing provenance. The resolved source for every shared codepoint is retained in the font build report.
 
@@ -72,7 +78,7 @@ CodexMono is the bridge between machine precision and human readability.
 
 ---
 
-## 🎨 Font Variants Overview
+## Font variants in 1.0.9
 
 ### CodexMono-EA.ttf — East Asia Complete ⭐ Recommended
 **39,308 characters** | **19.07 MiB (TTF)**, 7.58 MiB (WOFF2) | **100% Variable Font**
@@ -140,7 +146,7 @@ CodexMono is the bridge between machine precision and human readability.
 **Notes:**
 - `Hermes` is the messenger family name: Nerd + Emoji + more Unicode, intended as a bridge between AI and Human.
 - Public family name is `Hermes`; source-specific labels such as `300` are build provenance, not shipping suffixes.
-- Hermes uses `Noto Emoji` static weight `300` as its upstream emoji source.
+- Hermes 1.0.9 used `Noto Emoji` at weight 300.
 - Added emoji remain 1200-wide, while existing CodexMono overlap symbols such as `U+26A0` remain at their base widths.
 
 ---
@@ -385,15 +391,7 @@ All Chinese characters were carefully:
 - CodexMono Traditional Hermes
 
 #### Modifications
-**Normalized for the current Hermes integrated emoji source**
-
-The current Hermes build uses the Google Fonts `Noto Emoji` static weight `300` masters as the emoji source layer:
-1. Source outlines are uniformly scaled from the delivery width to `1200` units.
-2. Only emoji codepoints missing from the CodexMono Nerd base are imported.
-3. Existing overlap symbols remain mapped to the CodexMono base glyphs to preserve terminal width behavior.
-4. Imported emoji outlines are static; the CodexMono variable base remains intact.
-
-Future Hermes builds may swap this emoji source while preserving the public Hermes family identity.
+Hermes 1.1.0-rc.2 samples Noto Emoji 3.005 at eight weights, scales both dimensions by 1,200/2,600 and centers the artwork at 365. Standard text forms, Nerd overlaps and presentation selectors keep separate mappings. The original shaped sequence selects the monochrome outline for each supported combination.
 
 #### License File
 `licenses/NotoEmoji-LICENSE.txt`
@@ -454,7 +452,7 @@ If you create a derivative monospace font based on CodexMono's philosophy, we en
 
 ### Contact
 - **Email**: legal@monolex.ai
-- **Website**: https://monolex.ai/with/codexmono
+- **Website**: https://codexmono.com/
 - **Repository**: https://github.com/monolex/codexmono
 - **npm Package**: https://www.npmjs.com/package/@monolex/codexmono
 
@@ -485,7 +483,7 @@ Every script follows the "brick" principle:
 
 ---
 
-## 📋 Character Source Breakdown
+## Character source breakdown in 1.0.9
 
 ### CodexMono-EA (39,308 characters)
 
@@ -649,7 +647,7 @@ All modifications comply with SIL Open Font License 1.1:
 **Forum Discussions**: https://monolex.co/forum/codexmono/discussions/
 
 ### General Inquiries
-**Website**: https://monolex.ai/with/codexmono
+**Website**: https://codexmono.com/
 
 ---
 
@@ -692,5 +690,4 @@ CodexMono = SMPC × Brick × Protocol
 
 ---
 
-Released: 2026-12-25
-Version: 1.0.9
+Candidate 1.1.0-rc.2 · 2026-12-30

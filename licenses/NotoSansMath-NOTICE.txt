@@ -1,0 +1,6 @@
+Noto Sans Math 3.000
+Copyright 2022 Google LLC. All Rights Reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at https://openfontlicense.org
+The license text is included in NotoSansMono-LICENSE.txt in this directory.

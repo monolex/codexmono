@@ -644,7 +644,7 @@ function showHelp() {
   console.log(yellow + "  npx @monolex/codexmono install all" + reset);
   console.log("");
   console.log(`PACKAGE  @monolex/codexmono`);
-  console.log(`WEBSITE  https://monolex.ai/with/codexmono`);
+  console.log(`WEBSITE  https://codexmono.com/`);
   console.log(`REPO     https://github.com/monolex/codexmono`);
   console.log("");
   console.log("Lay the brick first, then choose the family.");

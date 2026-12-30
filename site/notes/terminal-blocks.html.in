@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 35px}
   <figcaption><span>CoreText on M3 Pro at 2×. <b class="gold">Ticks</b> mark the two line breaks. <b class="mint">Side error</b> measures vertical seams.</span><span id="dimensions"></span></figcaption>
 </figure>
 <div class="guide">
-  <p><span class="figure-no">Fig. 1</span>　Three lines of the same D+ glyph. The two panels on the right use experimental renderer changes. D+ is a research font.</p>
+  <p><span class="figure-no">Fig. 1</span>　Three lines of the same D+ glyph. CodexMono 1.1.0-rc.2 includes the outlines. The two panels on the right also use experimental renderer changes.</p>
   <p id="reading" aria-live="polite">At 14 pt and 1.32 em the vertical stripes fade when the shade fits the cell. Clipping each line then removes the bright bands. Switch to 1.40 em to see the limit.</p>
 </div>
 <noscript>The text and measurement tables are available offline. Enable JavaScript to draw the embedded CoreText masks and select a different size.</noscript>
@@ -427,7 +427,7 @@ c ∈ {45, 65, 80, 95, 100}      d ∈ {90, 100}</pre>
       <dl class="hashes" id="hashes"></dl>
     </details>
     <p>The <a href="https://github.com/monolex/codexmono/tree/main/site/notes">figure data</a> includes the displayed CoreText masks as base64-encoded alpha bytes. In each stack the pixels run left to right and top to bottom, six cells wide and three lines high. The file also contains the CSV and the fingerprints of the six inputs.</p>
-    <p><strong>Design decision.</strong> Keep D+ for the single-line prototype. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height. The font and application releases are unchanged.</p>
+    <p><strong>Design decision.</strong> All twelve builds of <a href="https://codexmono.com/#download">CodexMono 1.1.0-rc.2</a> use the D+ outlines. This article preserves the original experiments. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height.</p>
   </div>
 </section>
 </main>

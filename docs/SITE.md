@@ -1,6 +1,6 @@
 # CodexMono.com
 
-The [public site](https://codexmono.com/) lives in [site](../site). The type tester uses EA Hermes 1.0.9. The design lab uses separate variable subsets and reports experimental settings. The two surfaces serve different purposes.
+The [public site](https://codexmono.com/) lives in [site](../site). The initial specimen, the type tester and both downloads use EA Hermes 1.1.0-rc.2. The design lab uses separate variable subsets so the source weights can also be adjusted individually.
 
 ## Updating the site
 
@@ -28,4 +28,4 @@ The small WOFF2 files in [site/fonts](../site/fonts) are variable subsets. Codex
 
 The lab uses 1,000 units per em, a 600-unit cell and a reference center 365 units above the baseline. Source adjustments scale both axes around the center. At the optical preset, Hangul uses 94% and +34.12 units, Han 90% and +23, kana 94% and +7.8. A full emoji advance of 2,600 source units maps to 1,200. The two small lines use the selected CSS pixel size even when the available width calls for a shorter example.
 
-When a font release changes, update the versioned URLs in the page, stylesheet and packaging script together with the specimen subset, credits and social preview. Only the release outputs supply installable fonts.
+When a font release changes, update the versioned URLs in the page, stylesheet and packaging script together with the specimen subset, credits and social preview. The block article’s cover uses the same subset at a line height of 1.32 em and zero tracking. The full block occupies its own clipped cell so its intentional overhang stays clear of the adjacent shade. The article figures preserve their measured sources.

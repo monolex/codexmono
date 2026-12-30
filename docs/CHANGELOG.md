@@ -8,6 +8,36 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.1.0-rc.2] - 2026-12-30
+
+Light, medium and dark shade now share the vertical bounds of the full block in all 12 variants. The old light shade stopped 131 units above the bottom of the solid block. The [D+ design](https://codexmono.com/notes/terminal-blocks) uses a 28 × 64 grid with 7, 14 and 21 positions in every row. The five outer rows at either end use widths of 55%, 55%, 20%, 100% and 100%, counting inward.
+
+The shades keep a 600-unit advance throughout the weight axis. Line clipping and adaptation to integer cell widths remain renderer decisions. Applications with built-in block graphics can ignore these outlines.
+
+## [1.1.0-rc.1] - 2026-12-30
+
+The candidate keeps the twelve family names, the 100–800 axis and 600/1,200-unit advances. The EA Hermes TTF grows from 22.04 to 39.00 MiB.
+
+| Body | JetBrains Mono | Pretendard 94% | Han 90% | Kana 94% | Noto Emoji |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 100 | 220 | 245 | 300 | 300 |
+| 200 | 150 | 285 | 290 | 320 | 315 |
+| 300 | 230 | 380 | 335 | 365 | 335 |
+| 400 | 350 | 460 | 400 | 420 | 370 |
+| 500 | 500 | 545 | 450 | 485 | 420 |
+| 600 | 630 | 625 | 510 | 555 | 550 |
+| 700 | 720 | 705 | 590 | 640 | 640 |
+| 800 | 800 | 810 | 680 | 735 | 700 |
+
+- Hangul uses one uniform scale and baseline shift across 11,172 syllables. Han follows regional sources and kana uses Japanese forms. The four existing families keep their original scope.
+- Core composites now use the calibrated components in every variant. Braille, blocks, rules, hyphens and Powerline joins follow the grid. Seven additional math and terminal signs cover ↳ ⇣ ↵ ⎯ ∗ ⩽ ⩾.
+- Percent and ampersand use one proportional fit per sign across the axis. The other 93 printable ASCII entries retain the source outlines at the selected weights.
+- The eight Nerd and Hermes variants retain all 10,410 Nerd Fonts 3.4.0 assignments and add 214 previously unused private entries from 3.5.1. U+EC03 is the intentional blank. Powerline and progress bar joins keep their overlap.
+- Hermes composes the 3,944 fully qualified Unicode Emoji 17 inputs into single two-cell glyphs. Some modifiers share the same monochrome drawing. Terminal selection of color emoji and built-in graphics remains application-specific.
+- A raw FE0F substitution also covers digits, #, *, © and ® where CoreText presents the selector separately. Bare ASCII still occupies one cell.
+
+HarfBuzz covered 3,069,016 scalar advances across the eight weights. CoreText read all twelve TTFs directly on macOS. All 24 distribution files are listed in [CHECKSUMS.md](CHECKSUMS.md).
+
 ## [1.0.9] - 2026-12-25
 
 ### Fixed

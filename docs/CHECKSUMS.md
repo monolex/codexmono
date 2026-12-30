@@ -1,43 +1,42 @@
-# CodexMono Font Files - SHA256 Checksums
+# CodexMono 1.1.0-rc.2 · SHA-256
 
-**Generated**: 2026-11-18, infra-vi02; the three KR families 2026-12-24, the EA and Traditional families 2026-12-25
-**Version**: 1.0.9
+Generated on 2026-12-30 for the D+ release candidate. Each file name occurs once in the package.
 
 ## TTF
 
 ```
-ac25034cf6516f54bf1a5c58eb705f367169b8c795dc1a10fe7fe04ab7ae1e75  CodexMono-EA.ttf
-7560a46398e27c74160dc12def0be20d9cf45d4e97da3b739aae8cb892d27117  CodexMono-KR.ttf
-6de4f89dfba7d9fafc170add5350d86d7fb7154b8dd1c0e7d192ec973e7b6194  CodexMono-Traditional.ttf
-d298652e5b880bc35eb9c9e70c037bc5267fa0e24505f33fc6a7694f7a079acc  CodexMono.ttf
-53e340f246ea757344323b70299bd471522d46d55798542c3023482026085ad9  CodexMono-EA-Nerd.ttf
-6548f7183a3bea273c1b0086e3752af2017d73a115137432ca6073d08791871d  CodexMono-KR-Nerd.ttf
-81c3a925b77fedf24534eca7066a9370efffe3afebdfd20e033d54eeab3ddac5  CodexMono-Nerd.ttf
-a4ca6692a347dd6dd08037f2a98cc5f8c0c6329667d8ef607b8f5e206279daf0  CodexMono-Traditional-Nerd.ttf
-5876184af689223e08f0aba9475df38d86dcd0db5c6d3d071aefffe81116ba8e  CodexMono-EA-Hermes.ttf
-bcc55279c70a27cf22fac7593ba7e49ac90e8d8990e63992eb32afe36eeec762  CodexMono-Hermes.ttf
-73a43602687326f3dd536de1981c9248ae33d05eae5b8b966496ee7b6983b410  CodexMono-KR-Hermes.ttf
-8336f906d674b032592cf31a332035a10eb6192a4256e717971a38a1894c00c0  CodexMono-Traditional-Hermes.ttf
+776d693c082c6492addf9a94c2191ce37904ee1d8f03a860a2ce4fb58cbb7183  CodexMono-EA.ttf
+a0fc4d41c99ef1c2b1d363403f689e0af683e3bc7d77a486000b9d78bb333876  CodexMono-KR.ttf
+ca48b5d4fb7019beff077eb4870e8115af67269326e704047828e7a778067f21  CodexMono-Traditional.ttf
+9d0b57b4b27898635e21675de506fcd8e5879bb4e37b1bfd0a2e6332ff344ac0  CodexMono.ttf
+3b468e2d09d95af023d1c39d68598bdcc0527e7290787e314f07b88ac5027fe4  CodexMono-EA-Nerd.ttf
+22f48668c8817faf6b9e4f19e015750295a243f4361d546904cdc98c784261f5  CodexMono-KR-Nerd.ttf
+a32844ca8a9949e41dd0027254b51bedc14614f8477d80c6c58bca4397ab15e2  CodexMono-Nerd.ttf
+ce6c22d6d88df69ca95831614afaff81662b5aa222f97a23491b488e73d738dd  CodexMono-Traditional-Nerd.ttf
+f4c15cab821b6f84894cc3cf82f1011e35bfc26c4e77c28ad59f62eaf3eef421  CodexMono-EA-Hermes.ttf
+07fdd30374f19c48354d7747918aeae951cd225806c6c2150aa169b0524cc103  CodexMono-Hermes.ttf
+a7e67fe959167d0a7cf7b7e9403992dc241a193243d79fb0847ada7881ab4de8  CodexMono-KR-Hermes.ttf
+fd175feffcb5ee6e3c76eb14d77864b5214a4bc9d24acbb077f116d6e4f3be36  CodexMono-Traditional-Hermes.ttf
 ```
 
 ## WOFF2
 
 ```
-a75706e687ca8810791f10d59f3b27e3b9b23e60541aa6461fde7195785c0c6b  CodexMono-EA.woff2
-74cd16098f322e677cf5f295d902a149b6bc32e47f3bae804099998d10f7127a  CodexMono-KR.woff2
-1caf9489226a2c89594d65e341eaa459adb07267dd7d11f45715ffaeee2a8c92  CodexMono-Traditional.woff2
-0bbe83e9c7c1e1565c24e06954dc8bfa6647e9a69b3882bd28e3fcba4f065024  CodexMono.woff2
-1f321070431e64c1a0edfdcf0dd5fcd40025b50d49fff6b7b1df198fa55a807d  CodexMono-EA-Nerd.woff2
-b29fce22bed6e05a9170d8c129ad2f5ab30e7fd2d2fff9138332e16036b4ce52  CodexMono-KR-Nerd.woff2
-5d8277b31163d71567f22a2867c86d1b402a8e79ba1e81b87134cc565fe8b85b  CodexMono-Nerd.woff2
-00d5580981cf0bbf1f659585c25a3f197192ace0f75deda5bf38a6ae416b3b9c  CodexMono-Traditional-Nerd.woff2
-db703855125bb8c58783a8bfe96d334c98e5235c7f7376bfd9b948c6beb63056  CodexMono-EA-Hermes.woff2
-1d55f4fc01b93a67da8dcc80f9dfc86fbd7d1199655e49bc3a0fc71bb1046259  CodexMono-Hermes.woff2
-6ded87e6c87a71e85cb1ab5547e9273537940991b9d59aafaf500cff0d0f36fa  CodexMono-KR-Hermes.woff2
-0680b3105ef307ac13b3a6984b862b021ad5132345e8ead799bfa42c00967b05  CodexMono-Traditional-Hermes.woff2
+f5061657d57fb933993b884735387c3f0eaab27fc7b5fbbf3393f5271afb5f51  CodexMono-EA.woff2
+815fe97b16fd321b8d8c73108d184c45683832ac9e81d3205f3cb491cb21b4cb  CodexMono-KR.woff2
+31f1a5beb138f7875b2c9440025b984a0a6af639ab753d07234469b40a629edb  CodexMono-Traditional.woff2
+53dadf6f9925ff15f2f77b06ccfc9f0f2e8f505dd0cfa192d7c8f61c25d1c865  CodexMono.woff2
+fda04d31bed01d9aaa1210d4b8d20a8d8d4f7dc01933bfeb848ed82da7962e5f  CodexMono-EA-Nerd.woff2
+6417e42a61611fcf276b65ad0272bf70269cb03e5decc49bfa5b7fd1bc005911  CodexMono-KR-Nerd.woff2
+37ee18dac0483b6af4f489d82a9bbd779c5d2351303abcb4136466ba33c7eab6  CodexMono-Nerd.woff2
+3d02616b110f8b2b65ef7d400790cec43b98b622ce7a2c84e1d5800dd9db4386  CodexMono-Traditional-Nerd.woff2
+0902e431eed0d54723f62f910158f324b2ac687f411c428e39e41c3a18c5cef6  CodexMono-EA-Hermes.woff2
+495e12463a3bf5e448a45e38f5a6d113b22d59eb919aaefdbdd564684f39e245  CodexMono-Hermes.woff2
+293241e79c02fd3933180c6f8f7c30421baacb95d1f6d03cb10bb5e80cd3057a  CodexMono-KR-Hermes.woff2
+6695dec7e344701e2e68cbd4f1d11c36f7ac9fbc8409386a83f84e1ea53eccba  CodexMono-Traditional-Hermes.woff2
 ```
 
-## Packages
+## Earlier packages
 
 ```
 72a2dffc622892908a080db499b6a03ad96ea35d53658affe1cb5861ab049932  monolex-codexmono-1.0.0.tgz
@@ -45,11 +44,3 @@ bcb8ab0377abb495407bd0789870356f4c7d8c0dd1462ff7185374278d34ae8e  monolex-codexm
 a3f662ff0966844cbbd10c5b9bc60a4f479de1925a61d974a2383f5bb2fa734a  monolex-codexmono-1.0.2.tgz
 6306205db473e62508043edfe739eae396a320c639d9ff04e5ce6feb2587637d  monolex-codexmono-1.0.3.tgz
 ```
-
-## Notes
-
-- Shared text symbols, including U+273D, follow the declared common artwork policy in all variants.
-- Nerd support fonts are published under `fonts/nerd/{ttf,woff2}` as compatibility-layer builds.
-- Hermes support fonts are published under `fonts/hermes/{ttf,woff2}` as the integrated messenger-family builds.
-- `Hermes` is the public messenger-family name; the current release happens to use `Noto Emoji` static weight `300` as its current upstream emoji source.
-- The current release tarball checksum is generated after `npm pack` and should be published alongside the release artifact, not embedded back into this package manifest.

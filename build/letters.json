@@ -1,0 +1,127 @@
+{
+  "schema": "codexmono.letters.v1",
+  "sources": {
+    "pretendard": {
+      "file": "PretendardVariable.ttf",
+      "sha256": "3090ccde0442bb347aa7685d9ba8b17436a60682df6e8f92a9a670de14056e22",
+      "upstream": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip",
+      "member": "public/variable/PretendardVariable.ttf"
+    },
+    "SC": {
+      "file": "NotoSansSC-wght.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "upstream": "https://raw.githubusercontent.com/google/fonts/2894aab31764f10f29c421bdfd2340d3b382d384/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+    },
+    "TC": {
+      "file": "NotoSansTC-wght.ttf",
+      "sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+      "upstream": "https://raw.githubusercontent.com/google/fonts/b950a7257470b900078f2bf3223823a8602de7e1/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf"
+    },
+    "KR": {
+      "file": "NotoSansKR-wght.ttf",
+      "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+      "upstream": "https://raw.githubusercontent.com/google/fonts/4efc2774c63917927efe769ca845def6bd6debae/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+    },
+    "JP": {
+      "file": "NotoSansJP-wght.ttf",
+      "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+      "upstream": "https://raw.githubusercontent.com/google/fonts/295d98a7a0c17c68f1341eaeea354e7960ea70d3/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf"
+    },
+    "nerd": {
+      "file": "SymbolsNerdFontMono.ttf",
+      "sha256": "fe471e538392f51910faab985fa8e192a39dd3426125edd15b71b3680df0e749",
+      "upstream": "https://github.com/ryanoasis/nerd-fonts/blob/adbd16ab7ca911eaca7ce3b0f2b7994207c7ecae/patched-fonts/NerdFontsSymbolsOnly/SymbolsNerdFontMono-Regular.ttf"
+    },
+    "math": {
+      "file": "NotoSansMath.ttf",
+      "sha256": "3f495fe933c06786e4d5f6d86b8ee70b6753a68ee3b9d87528726de0f6e2c47d"
+    },
+    "emoji": {
+      "file": "archive-Noto.ttf",
+      "sha256": "f7a4886e34cc167efeac865b26321f65d823141584959fae9eaad8b3a2895f46"
+    },
+    "sequences": {
+      "file": "emoji-test.txt",
+      "sha256": "1d8a944f88d7952f7ef7c5167fef3c67995bcae24543949710231b03a201acda",
+      "upstream": "https://www.unicode.org/Public/17.0.0/emoji/emoji-test.txt"
+    },
+    "MONO": {
+      "file": "NotoSansMono.ttf",
+      "sha256": "2cb2adb378a8f574213e23df697050b83c54c27df465a2015552740b2769a081",
+      "upstream": "https://raw.githubusercontent.com/google/fonts/a23c2cd328ea51097b6e32d8f9e0241261e2495e/ofl/notosansmono/NotoSansMono%5Bwdth%2Cwght%5D.ttf"
+    }
+  },
+  "families": {
+    "CodexMono": "KR",
+    "CodexMono-KR": "KR",
+    "CodexMono-EA": "SC",
+    "CodexMono-Traditional": "TC"
+  },
+  "weights": {
+    "latin":  [100, 150, 230, 350, 500, 630, 720, 800],
+    "hangul": [220, 285, 380, 460, 545, 625, 705, 810],
+    "han":    [245, 290, 335, 400, 450, 510, 590, 680],
+    "kana":   [300, 320, 365, 420, 485, 555, 640, 735],
+    "ring":   [300, 375, 460, 535, 605, 685, 765, 850],
+    "emoji":  [300, 315, 335, 370, 420, 550, 640, 700]
+  },
+  "scripts": [
+    {
+      "name": "hangul",
+      "source": ["pretendard"],
+      "ranges": ["AC00-D7A3", "3131-3163"],
+      "scale": 0.94,
+      "shift": 34.12,
+      "curve": "hangul"
+    },
+    {
+      "name": "letters",
+      "source": ["KR"],
+      "ranges": ["3164-318E", "1100-1112", "1161-1175", "11A8-11C2", "3131-3163"],
+      "scale": 0.94,
+      "shift": 12.62,
+      "curve": "kana"
+    },
+    {
+      "name": "halfhangul",
+      "source": ["KR"],
+      "ranges": ["FFA0-FFDC"],
+      "scale": 0.64,
+      "shift": 123.72,
+      "curve": "ring"
+    },
+    {
+      "name": "kana",
+      "source": ["JP"],
+      "ranges": ["3041-30FF", "31F0-31FF", "FF66-FF9F"],
+      "scale": 0.94,
+      "shift": 7.8,
+      "curve": "kana"
+    },
+    {
+      "name": "full",
+      "source": ["REGION"],
+      "ranges": ["FF10-FF19", "FF21-FF3A", "FF41-FF5A"],
+      "scale": 0.90,
+      "shift": 23,
+      "curve": "han"
+    },
+    {
+      "name": "han",
+      "source": ["REGION", "SC", "TC", "JP", "KR"],
+      "ranges": ["2E80-2FDF", "2FF0-2FFF", "3001-3029", "3030-303F", "3105-312F", "3190-31E3", "3200-3247", "3250-33FF", "3400-4DBF", "4E00-9FFF", "F900-FAFF", "FE10-FE6F", "FF01-FF60", "FF61-FF65", "FFE0-FFEE", "1F200-1F2FF", "20000-323AF"],
+      "scale": 0.90,
+      "shift": 23,
+      "curve": "han"
+    },
+    {
+      "name": "ring",
+      "source": ["REGION"],
+      "ranges": ["2460-24FF", "2776-2793", "3248-324F"],
+      "scale": 0.62,
+      "shift": 129.4,
+      "curve": "ring"
+    }
+  ],
+  "math": ["21B3", "21E3", "21B5", "23AF", "2217", "2A7D", "2A7E"]
+}

@@ -10,8 +10,9 @@ from fontTools.misc.transform import Transform
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
-from fontTools.ttLib.tables._g_l_y_f import Glyph, USE_MY_METRICS
+from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates, USE_MY_METRICS
 from fontTools.ttLib.tables.ttProgram import Program
+from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib.builder import buildVarIdxMap
 
 from symbol_artwork import shared_symbols
@@ -23,6 +24,8 @@ RANGES = ((0x2300, 0x23FF), (0x2500, 0x27BF), (0x2800, 0x28FF), (0x1FB00, 0x1FBF
 KR_RANGES = ((0x1100, 0x1112), (0x1161, 0x1175), (0x11A8, 0x11C2), (0x3040, 0x30FF), (0x31F0, 0x31FF))
 OLD_HANGUL = ((0x1113, 0x1160), (0x1176, 0x11A7), (0x11C3, 0x11FF), (0xA960, 0xA97F), (0xD7B0, 0xD7FF))
 WEIGHTS = (100, 200, 300, 400, 500, 600, 700, 800)
+REGULAR = 0.3900146484375
+REGULAR_ALREADY = (0x2026, 0x212E, 0x2328, 0x234D, 0x25CA, 0x26A1, 0xE0A2)
 
 
 def sha(path):
@@ -125,6 +128,11 @@ class Family:
             if table.isUnicode() and table.format in (4, 12):
                 table.ensureDecompiled()
                 table.cmap ={cp: name for cp, name in self.cmap.items() if table.format == 12 or cp <= 0xFFFF}
+
+
+def drawing(font, name):
+    points, ends, _ = font["glyf"][name].getCoordinates(font["glyf"])
+    return list(points), list(ends)
 
 
 def bounds(glyphs, name):
@@ -267,6 +275,45 @@ def repair_graphics(family, overlap_x, overlap_y):
         font["hmtx"].metrics[name] = (600, getattr(glyph, "xMin", 0))
 
 
+def thin_glyphs(font):
+    if "gvar" not in font:
+        return []
+    cmap, variations = font.getBestCmap(), font["gvar"].variations
+    regular = {cmap[cp] for cp in REGULAR_ALREADY if cp in cmap}
+    return [name for name in font.getGlyphOrder() if name not in regular and [v.axes for v in variations.get(name, [])] == [{"wght": (0.0, 1.0, 1.0)}]]
+
+
+def move_regular(font):
+    glyf, variations, metrics = font["glyf"], font["gvar"].variations, font["hmtx"].metrics
+    names = thin_glyphs(font)
+    for name in names:
+        variation = variations[name][0]
+        thin, control = glyf._getCoordinatesAndControls(name, metrics, None)
+        variation.calcInferredDeltas(thin, control.endPts)
+        black = [(x + dx, y + dy) for (x, y), (dx, dy) in zip(thin, variation.coordinates)]
+        regular = GlyphCoordinates([(otRound(x + REGULAR * dx), otRound(y + REGULAR * dy)) for (x, y), (dx, dy) in zip(thin, variation.coordinates)])
+        glyf._setCoordinates(name, regular, metrics, None)
+        variations[name] = []
+        for region, goal in (((-1.0, -1.0, 0.0), thin), ((0.0, 1.0, 1.0), black)):
+            step = TupleVariation({"wght": region}, [(otRound(gx - x), otRound(gy - y)) for (gx, gy), (x, y) in zip(goal, regular)])
+            step.optimize(regular, control.endPts)
+            if step.hasImpact():
+                variations[name].append(step)
+    return len(names)
+
+
+def early_peak(variation):
+    start, peak, end = variation.axes.get("wght", (0.0, 0.0, 0.0))
+    return peak if start == 0.0 and 0.0 < peak < 1.0 and peak == end else None
+
+
+def reach_heaviest(font):
+    early = [variation for variations in font["gvar"].variations.values() for variation in variations if early_peak(variation)]
+    for variation in early:
+        variation.axes = {"wght": (0.0, 1.0, 1.0)}
+    return len(early)
+
+
 def repair(input_path, core, regional, symbols, emoji_font, width_of, categories, emoji, variations, args, output):
     font = TTFont(input_path, recalcTimestamp=False)
     axes = [(axis.axisTag, axis.minValue, axis.defaultValue, axis.maxValue) for axis in font["fvar"].axes]
@@ -280,7 +327,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         if any(lo <= cp <= hi for lo, hi in OLD_HANGUL):
             del family.cmap[cp]
     for cp, name in core.getBestCmap().items():
-        if cp not in family.cmap:
+        if cp not in family.cmap or drawing(font, family.cmap[cp]) != drawing(core, name):
             family.cmap[cp] = family.copy_glyph(core, name, "core.")
     for cp, name in regional.getBestCmap().items():
         selected = 0xFF00 <= cp <= 0xFFEF or ("-KR" in input_path.name and any(lo <= cp <= hi for lo, hi in KR_RANGES))
@@ -295,7 +342,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         imported_emoji = hermes and cp in text_emoji and cp in original_cmap and cp not in core.getBestCmap()
         if imported_emoji:
             emoji_originals[cp] = original_cmap[cp]
-        if (selected and cp not in family.cmap) or imported_emoji:
+        if (selected and cp not in (family.cmap if hermes and cp in emoji["Emoji"] else core.getBestCmap())) or imported_emoji:
             family.cmap[cp] = family.copy_glyph(symbols, name, "symbol.")
     artwork_sources = {"core": core, "symbols": symbols, "regional": regional}
     artwork = shared_symbols(args.artwork_policy, artwork_sources, categories, emoji, variations)
@@ -352,7 +399,9 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
     for cp, name in family.cmap.items():
         if 0x2580 <= cp <= 0x259F:
             transforms[name] = Transform(1, 0, 0, 1350 / 1320, 0, 360 * (1 - 1350 / 1320))
-        elif 0x1FB00 <= cp <= 0x1FB8B and name.startswith("symbol."):
+        elif 0x2800 <= cp <= 0x28FF:
+            transforms[name] = Transform(1, 0, 0, 1, -50, 106)
+        elif 0x1FB00 <= cp <= 0x1FBAF and name.startswith("symbol."):
             transforms[name] = Transform(0.6, 0, 0, 1.35, 0, -315 + 161 * 1.35)
     for alternate, cp in centered_alternates.items():
         default = family.cmap[cp]
@@ -368,6 +417,8 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         table.cmap = {}
         table.uvsDict = {selector: values for selector, values in uvs.items() if values}
         font["cmap"].tables.append(table)
+    moved = move_regular(font)
+    reached = reach_heaviest(font)
     font["head"].fontRevision = float(args.version)
     font["head"].modified = 3877718400
     for record in font["name"].names:
@@ -380,7 +431,7 @@ def repair(input_path, core, regional, symbols, emoji_font, width_of, categories
         raise ValueError("Glyph order and glyph data disagree")
     output.parent.mkdir(parents=True, exist_ok=True)
     font.save(output)
-    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "shared_artwork": [{"cp": cp, "source": source, "source_glyph": name, "glyph": family.cmap[cp]} for cp, (source, name) in artwork.items()], "centered_alternates": len(centered_alternates), "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
+    report = {"input": str(input_path.relative_to(args.baseline)), "input_sha256": sha(input_path), "output_sha256": sha(output), "ttf_bytes": output.stat().st_size, "before_count": len(original_cmap), "after_count": len(family.cmap), "added": sorted(set(family.cmap) - set(original_cmap)), "changes": changes, "aliases": family.aliases, "selectors": {str(key): len(value) for key, value in uvs.items()}, "shared_artwork": [{"cp": cp, "source": source, "source_glyph": name, "glyph": family.cmap[cp]} for cp, (source, name) in artwork.items()], "centered_alternates": len(centered_alternates), "regular_moved": moved, "heaviest_reached": reached, "block_geometry": {"width": 600, "height": 1350, "overlap_x": args.overlap_x, "overlap_y": args.overlap_y}}
     font.close()
     if args.woff2:
         report.update(write_woff2(output))
@@ -400,9 +451,9 @@ def main():
     parser.add_argument("--emoji-widths", type=Path)
     parser.add_argument("--artwork-policy", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--version", default="1.009")
-    parser.add_argument("--overlap-x", type=int, default=64)
-    parser.add_argument("--overlap-y", type=int, default=128)
+    parser.add_argument("--version", default="1.010")
+    parser.add_argument("--overlap-x", type=int, default=25)
+    parser.add_argument("--overlap-y", type=int, default=70)
     parser.add_argument("--only")
     parser.add_argument("--woff2", action="store_true")
     args = parser.parse_args()

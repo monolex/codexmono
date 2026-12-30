@@ -1,4 +1,6 @@
-# Nerd Size Comparison
+# Historical Nerd Size Comparison
+
+These figures describe the March 2026 builds. The 1.1.0-rc.2 inventory is in the package's index.js and its current weight design is in [CHANGELOG.md](CHANGELOG.md).
 
 Generated: 2026-03-08 19:01 UTC
 

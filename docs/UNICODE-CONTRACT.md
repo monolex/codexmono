@@ -2,6 +2,18 @@
 
 The font owns glyph coverage, glyph outlines and advance widths. The terminal's existing planner owns character-cell positions. This repair adds no renderer drawing path.
 
+## Candidate 1.1.0-rc.2
+
+The candidate carries forward the 1.0.9 policies below with these changes.
+
+- Seven Noto Sans Math signs are mapped in every variant. All 1,312 common text symbols remain consistent across families. Oversized non-joining signs use a uniform scale and horizontal placement based on the maximum outline extent across weights. U+23BA–23BD, Powerline separators and progress bar fragments keep their joining edges.
+- The Hangul frame uses 94% of the original em and a shift of 34.12 units. The horizontal position is centered on the source advance. Han uses 90% and a shift of 23. Kana uses 94% and a shift of 7.8. No syllable is individually resized. The cell advance stays fixed.
+- The `avar` coordinates follow the regional Han curve. Local `gvar` contributions connect each adjacent pair of sampled outlines. The full set of anchors is in [CHANGELOG.md](CHANGELOG.md).
+- Hermes assigns Noto Emoji 3.005 outlines to default emoji and selected presentation alternates. Existing text drawings, the lightning sign, single regional indicators and private mappings keep their own rules. Long sequences are composed in `ccmp`. Explicit selector substitutions handle fourteen Latin-1 cases on macOS. The mixed-font and terminal fallback policies are external to this file.
+- The grid uses 600 by 1,350 units. The full block extends 25 units horizontally and 70 vertically on each side. The D+ shades U+2591 through U+2593 use x = 0…600 and y = −385…1,105. Their bounds are independent of weight. Rule overlap is 15 and 60. The typographic ascent and descent remain 1,020 and −300.
+
+## Baseline and shared policies
+
 ## Reproducible inputs
 
 The input family is the immutable 1.0.5 distribution at commit `664c1ade01a7f96c45bdaa25ce0481d2051eaf2d`. The generated files are outputs, never their own next build inputs. Each input's digest is checked before generation.

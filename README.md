@@ -4,7 +4,9 @@
 
 **A Philosophy of True Monospace Excellence**
 
-Version 1.0.9. A Korean syllable that is written in its letters, such as a file name made on a Mac, is drawn as the syllable in every family with Hangul. Old Hangul is left to a font that can put it together. All 12 variants share one drawing of each common text symbol, and a presentation selector can change the cell advance without enlarging the symbol. The core holds 5,174 mapped characters. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).
+Version 1.1.0-rc.2. All 12 variants now include the [D+ terminal shades](https://codexmono.com/notes/terminal-blocks). One weight axis controls separate Latin, Hangul, Han, kana and Hermes emoji curves. Each cell is 600 units. All 12 variants share 1,312 text symbols. The core maps 5,182 characters. Modern Hangul composes in every variant that includes it. Old Hangul remains available to a fallback font.
+
+[Candidate notes](docs/CHANGELOG.md) · [Width and presentation rules](docs/UNICODE-CONTRACT.md) · [Build inputs and steps](docs/FONT-BUILD.md) · [File hashes](docs/CHECKSUMS.md)
 
 Coverage is explicit: characters outside a selected family's repertoire still need fallback. Every family exposes the weight axis; imported symbol outlines may be static. Text/emoji selectors and combining sequences are checked independently from scalar widths. These statements qualify the historical philosophy examples below.
 
@@ -200,7 +202,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ## Font Variants
 
 ### CodexMono-EA (Recommended) ⭐
-**19.07 MiB** | **39,308 mapped characters** | **Variable Font 100-800**
+**31.96 MiB** | **39,316 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars
@@ -215,7 +217,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-Traditional
-**17.88 MiB** | **36,594 mapped characters** | **Variable Font 100-800**
+**30.32 MiB** | **36,602 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Traditional Chinese:   15,790 chars (繁體字)
@@ -227,7 +229,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono-KR (Korean/Japanese)
-**6.32 MiB** | **16,672 mapped characters** | **Variable Font 100-800**
+**14.56 MiB** | **16,680 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Korean Hangul:         11,172 chars (premium Pretendard quality)
@@ -241,7 +243,7 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ---
 
 ### CodexMono (Latin Core)
-**0.95 MiB** | **5,174 mapped characters** | **Variable Font 100-800**
+**1.93 MiB** | **5,182 mapped characters** | **Variable Font 100-800**
 
 ```
 ✅ Latin Extended:      Full ASCII + accents
@@ -251,14 +253,14 @@ For the ultimate experience, we recommend using **Monolex AI Terminal**:
 ✅ Programming:         All coding symbols
 ```
 
-**Perfect for**: English-only, web optimization (315 KB woff2)
+Suitable for Latin text and small web downloads (0.61 MiB WOFF2).
 
 ---
 
 ## Supplemental Distribution Families
 
 ### CodexMono Nerd
-**2.98 MiB** | **15,563 mapped characters** | **Variable Font 100-800**
+**4.03 MiB** | **15,785 mapped characters** | **Variable Font 100-800**
 
 `Nerd` is the compatibility-layer build.
 It exists for environments that want CodexMono plus terminal-symbol coverage, without stepping into the larger Hermes messenger family yet.
@@ -271,7 +273,7 @@ Files:
 - `fonts/nerd/ttf/CodexMono-Traditional-Nerd.ttf`
 
 ### CodexMono Hermes
-**3.88 MiB** | **16,950 mapped characters** | **Variable Font 100-800**
+**8.93 MiB** | **17,171 mapped characters** | **Variable Font 100-800**
 
 `Hermes` is the messenger family: `Nerd + Emoji + more Unicode`.
 The name is meant as the bridge between AI and Human, not as the label of one fixed emoji source.
@@ -285,9 +287,7 @@ Files:
 
 WOFF2 artifacts for both `Nerd` and `Hermes` are bundled under `fonts/nerd/woff2` and `fonts/hermes/woff2`.
 
-Current build note:
-- `Noto Emoji` with the static weight `300` is the upstream source for Hermes' integrated emoji layer.
-- Future Hermes builds may experiment with alternate emoji sources while keeping the public Hermes family identity.
+Hermes uses the monochrome Noto Emoji 3.005 variable outlines. A body weight of 400 selects emoji weight 370. The 3,944 fully qualified Unicode Emoji 17 inputs include multiple ways to reach the same monochrome drawing. A terminal may still select a system emoji font.
 
 ---
 
@@ -435,10 +435,10 @@ body {
 ```
 
 **File sizes for web:**
-- `CodexMono.woff2`: 315 KB (Latin only)
-- `CodexMono-KR.woff2`: 1.92 MiB (+ Korean/Japanese)
-- `CodexMono-EA.woff2`: 7.58 MiB (+ Simplified Chinese)
-- `CodexMono-Traditional.woff2`: 7.14 MiB (+ Traditional Chinese)
+- `CodexMono.woff2` · 0.61 MiB
+- `CodexMono-KR.woff2` · 4.45 MiB
+- `CodexMono-EA.woff2` · 12.27 MiB
+- `CodexMono-Traditional.woff2` · 11.64 MiB
 
 ---
 
@@ -568,7 +568,7 @@ func main() {
 **A:** The font retains source shaping features. Monolex disables discretionary ligatures so character cells remain distinct; other consumers can use `font-variant-ligatures: none`. Combining marks and language shaping remain separate from discretionary programming ligatures.
 
 ### Q: Why is EA 19 MB?
-**A:** The current EA build covers 39,308 mapped characters plus internal glyphs and variable-font data. You get:
+**A:** The current EA build covers 39,316 mapped characters plus internal glyphs and variable-font data.
 - All languages (Korean, Japanese, Chinese, Latin)
 - All weights (100-800) in one file
 - Compare: 8 separate font files would be 128MB total
@@ -646,12 +646,12 @@ Arrow characters: AGGRESSIVE_REDUCE strategy
 
 ### File Comparison
 
-| Version | Size (TTF) | Size (WOFF2) | Glyphs | Variable |
+| Version | Size (TTF) | Size (WOFF2) | Mapped characters | Variable |
 |---------|------------|--------------|--------|----------|
-| **EA** | 19.07 MiB | 7.58 MiB | 39,308 | ✅ 100-800 |
-| **Traditional** | 17.88 MiB | 7.14 MiB | 36,594 | ✅ 100-800 |
-| **KR** | 6.32 MiB | 1.92 MiB | 16,672 | ✅ 100-800 |
-| **Core** | 0.95 MiB | 0.31 MiB | 5,174 | ✅ 100-800 |
+| **EA** | 31.96 MiB | 12.27 MiB | 39,316 | ✅ 100-800 |
+| **Traditional** | 30.32 MiB | 11.64 MiB | 36,602 | ✅ 100-800 |
+| **KR** | 14.56 MiB | 4.45 MiB | 16,680 | ✅ 100-800 |
+| **Core** | 1.93 MiB | 0.61 MiB | 5,182 | ✅ 100-800 |
 
 ---
 
@@ -714,7 +714,7 @@ Arrow characters: AGGRESSIVE_REDUCE strategy
 ## 🔗 Links & Resources
 
 ### Official
-- **Website**: https://monolex.ai/with/codexmono
+- **Website**: https://codexmono.com/
 - **Repository**: https://github.com/monolex/codexmono
 - **npm Package**: https://www.npmjs.com/package/@monolex/codexmono
 

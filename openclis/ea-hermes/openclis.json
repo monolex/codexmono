@@ -1,18 +1,18 @@
 {
   "name": "codexmono-ea-hermes",
   "kind": "dataset",
-  "version": "1.0.7",
+  "version": "1.1.0-rc.2",
   "repo": "monolex/codexmono",
   "source": "openclis",
   "owner": "@openclis",
   "description": "Installable CodexMono EA Hermes font and its source licenses.",
   "category": "typography",
-  "homepage": "https://monolex.ai/with/codexmono",
+  "homepage": "https://codexmono.com/",
   "dataset": {
     "file": "codexmono-ea-hermes.tar.gz",
     "format": "tar.gz",
     "entrypoint": "font",
-    "data_version": "1.0.7",
+    "data_version": "1.1.0-rc.2",
     "schema_version": "codexmono.ea-hermes.v1",
     "files": {
       "font": {
@@ -47,6 +47,11 @@
       },
       "sans-mono-license": {
         "path": "licenses/NotoSansMono-LICENSE.txt",
+        "media_type": "text/plain",
+        "role": "license"
+      },
+      "sans-math-notice": {
+        "path": "licenses/NotoSansMath-NOTICE.txt",
         "media_type": "text/plain",
         "role": "license"
       },

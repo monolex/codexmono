@@ -1,6 +1,6 @@
 {
   "name": "@monolex/codexmono",
-  "version": "1.0.9",
+  "version": "1.1.0-rc.2",
   "description": "Professional monospace variable font family for multilingual development with CJK, Nerd, and Hermes emoji support",
   "main": "index.js",
   "bin": {
@@ -45,7 +45,7 @@
   "bugs": {
     "url": "https://github.com/monolex/codexmono/issues"
   },
-  "homepage": "https://monolex.ai/with/codexmono",
+  "homepage": "https://codexmono.com/",
   "publishConfig": {
     "access": "public"
   },
