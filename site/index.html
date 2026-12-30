@@ -12,13 +12,13 @@
   <meta property="og:url" content="https://codexmono.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://codexmono.com/specimen.png">
-  <meta property="og:image:alt" content="CodexMono glyphs aligned on a blue drafting grid">
+  <meta property="og:image:alt" content="Three rows of CodexMono Latin, Hangul, Han, kana and emoji aligned on the same grid">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/CodexMono-1.1.0-rc.2.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/CodexMono-1.1.0-rc.2.woff2?grid=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/type.css?v=1.1.0-rc.2">
-  <script src="/type.js?v=1.1.0-rc.2" defer></script>
+  <link rel="stylesheet" href="/type.css?v=1.1.0-rc.2-grid">
+  <script src="/type.js?v=1.1.0-rc.2-grid" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -47,20 +47,24 @@
   <section class="blueprint" id="specimen" aria-label="CodexMono interactive specimen">
     <div class="wrap proof">
       <div class="drawing">
-        <div class="typegrid" id="typegrid" aria-live="polite">
-          <span data-unit="600" data-code="U+0041">A</span><span data-unit="600" data-code="U+0061">a</span><span class="wide" data-unit="1200" data-code="U+D55C">한</span><span class="wide" data-unit="1200" data-code="U+5B57">字</span><span class="wide" data-unit="1200" data-code="U+3042">あ</span>
+        <div class="typegrid">
+          <div id="typegrid" aria-live="polite" aria-atomic="true">
+            <div>AaBb 한글 漢字 📁</div>
+            <div>かな Code 中文 🌍</div>
+            <div>코드 東京 {01} 🚀</div>
+          </div>
+          <div class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="proof-tools">
         <div class="cycle">
           <button aria-label="Previous specimen" id="previous"><svg class="icon"><use href="#prev"/></svg></button>
-          <span id="example">Mixed scripts</span>
+          <label class="select"><select id="example" aria-label="Grid specimen"></select><svg class="icon"><use href="#drop"/></svg></label>
           <button aria-label="Next specimen" id="following"><svg class="icon"><use href="#next"/></svg></button>
         </div>
         <label class="slider">Weight<input type="range" id="proof-weight" min="100" max="800" value="400"><output for="proof-weight">400</output></label>
         <div class="view">
-          <button aria-pressed="true" id="guides"><svg class="icon"><use href="#grid"/></svg>Guides</button>
+          <button aria-pressed="true" id="guides" aria-label="Guides"><svg class="icon"><use href="#grid"/></svg><span>Guides</span></button>
           <button aria-pressed="false" id="invert" aria-label="Invert specimen colors" title="Invert specimen colors"><svg class="icon"><use href="#contrast"/></svg></button>
         </div>
       </div>
@@ -69,14 +73,14 @@
   <div class="wrap opening">
     <h1>One grid for <br>many scripts.</h1>
     <div>
-      <p>CodexMono is a variable monospace for code and terminals. A Latin letter takes one 600-unit cell. A Hangul syllable, Han character or full-width kana takes two.</p>
+      <p>CodexMono is a variable monospace for code and terminals. Each cell is 600 units wide. Four Latin letters line up with two Hangul syllables, two Han characters or two emoji.</p>
       <a class="text-link" href="#lab">See how the scripts fit together <svg class="icon"><use href="#drop"/></svg></a>
     </div>
   </div>
   <section class="wrap tester" id="tester">
     <div class="heading">
       <h2>Type tester</h2>
-      <p>Try CodexMono EA Hermes 1.1.0-rc.2. Choose a sample or type over it. Your text stays in this tab.</p>
+      <p>Try CodexMono EA Hermes 1.1.0-rc.2. Choose a sample, including any of the three-line grids above, or type your own text. Your text stays in this tab.</p>
     </div>
     <div class="toolbar">
       <label class="select"><select id="sample" aria-label="Text sample">
@@ -116,7 +120,7 @@
         </div>
       </div>
       <div id="optics">
-        <div id="glyphs" aria-label="Latin, Hangul, Han, kana and emoji on ten cells"></div>
+        <div id="glyphs" aria-label="Three rows of Latin, Hangul, Han, kana and emoji on a twenty-cell grid"></div>
         <div class="reading">
           <div id="line" aria-label="Mixed text at reading size"></div>
           <label class="select"><select id="body-size" aria-label="Reading size"><option value="13">13 px</option><option value="16" selected>16 px</option><option value="24">24 px</option></select><svg class="icon"><use href="#drop"/></svg></label>
@@ -164,13 +168,13 @@
         </div>
       </details>
       <details>
-        <summary><span class="stamp symbol-stamp" aria-hidden="true">1<span>📁</span></span><span>When does a symbol take two cells?</span><svg class="icon"><use href="#drop"/></svg></summary>
+        <summary><span class="stamp symbol-stamp" aria-hidden="true">⚙<span>⚙️</span></span><span>When does a symbol take two cells?</span><svg class="icon"><use href="#drop"/></svg></summary>
         <div class="story">
-          <p>A digit occupies one cell. A keycap sequence can start with that very digit and occupy two. Assigning the whole range to an emoji font would also capture ordinary digits, # and *. Private-use icons and terminal-drawn Powerline separators need their own treatment.</p>
+          <p>In EA Hermes the gear alone occupies one cell. Append the emoji presentation selector U+FE0F and the same gear occupies two. A digit can also become a two-cell keycap. A joined sequence such as the woman technologist combines three code points in two cells. Private-use icons and terminal-drawn Powerline separators need their own treatment.</p>
           <p>For the lab we restricted the Noto Emoji axis to the pictographs. We compared 898 individual emoji, starting with their median ink coverage. At the lightest and heaviest text settings, we reach the source font’s limits of 300 and 700. At 700 text weight, we chose 640 over a closer numerical match to keep the globe’s fine lines open.</p>
           <p>In a separate shaping study we checked 3,944 fully qualified Unicode 17 emoji sequences at all eight weights. The terminal still decides whether to use its own artwork or a different presentation.</p>
           <p>Our <a href="/data/emoji-ink.json" download>emoji measurements (JSON)</a> record coverage as the percentage of ink in an advance width by one em. The first value at each weight is the median. The original reference lines paired Latin with Hangul at 96%.</p>
-          <a class="text-link" href="#tester" id="icons-link">Try symbols from the public font</a>
+          <a class="text-link" href="#specimen" id="icons-link">Compare text and emoji on the grid</a>
         </div>
       </details>
       <a class="block-story" href="/notes/terminal-blocks">

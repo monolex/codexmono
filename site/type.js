@@ -35,25 +35,112 @@ document.addEventListener('keydown',e => {
   }
 })
 
-const examples = [
-  ['Mixed scripts','Aa한字あ'], ['Code','{0x2A};_'], ['Hangul','한글코드'],
-  ['Han','中文漢字'], ['Kana','カタカナ'], ['Digits','01IlO0o8'], ['Shades','░▒▓█░▒▓█']
-]
-let specimen = 0
-function cycle(delta) {
-  specimen = (specimen + delta + examples.length) % examples.length
-  const [label, text] = examples[specimen]
-  byId('example').textContent = label
-  byId('typegrid').replaceChildren(...Array.from(text, ch => {
-    const item = document.createElement('span')
-    const wide = ch.codePointAt(0)>=0x3000
-    item.textContent = ch
-    item.className = wide ? 'wide' : ''
-    item.dataset.unit = wide ? '1200' : '600'
-    item.dataset.code = 'U+'+ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')
-    return item
-  }))
+const grid = byId('typegrid')
+const picker = byId('example')
+const examples = {
+  'Mixed scripts': Array.from(grid.children,row=>row.textContent),
+  'Emoji': [
+    '😀 😎 🤖 👻 🐱 🦊',
+    '📁 💻 🔧 💡 🔑 📦',
+    '🌍 🚀 🧭 🎧 🎮 🔥'
+  ],
+  'Text & emoji': [
+    '[⚙] [⚙️] [1] [1️⃣]',
+    '[♥] [♥️] [#] [#️⃣]',
+    '[✈] [✈️] [*] [*️⃣]'
+  ],
+  'Joined emoji': [
+    '👩‍💻 🧑‍🔬 👨‍🚀 🧑‍🎨 👩‍🍳 👨‍🔧',
+    '🐻‍❄️ 🐈‍⬛ 🐕‍🦺 🐦‍🔥 🐦‍⬛ 🍋‍🟩',
+    '❤️‍🔥 ❤️‍🩹 😶‍🌫️ 😵‍💫 🏳️‍🌈 🏴‍☠️'
+  ],
+  'Nerd icons': [
+    '        ',
+    '        ',
+    '        '
+  ],
+  'Symbols': [
+    '← ↑ → ↓ ↳ ↵ ⌘ ⌥ ✓',
+    '± × ÷ ≠ ≤ ≥ ≈ ∞ ∑',
+    '∫ √ ∂ ∇ ∈ π λ µ ∆'
+  ],
+  'Code': [
+    'let x = a[i] + 1;',
+    'let y = b[j] - 2;',
+    'let z = c[k] * 3;'
+  ],
+  'Hangul': [
+    '파일 읽기 01/12 ✓',
+    '코드 빌드 06/12 ✓',
+    '저장 완료 12/12 ✓'
+  ],
+  'Han': [
+    '文件 读取 01/12 ✓',
+    '代码 编译 06/12 ✓',
+    '保存 完成 12/12 ✓'
+  ],
+  'Kana': [
+    'ひらがな あいうえ',
+    'カタカナ アイウエ',
+    'がぎぐげ ガギグゲ'
+  ],
+  'Lookalikes': [
+    'O0oQ 1Il| 5Ss$ 8B',
+    '0oQO Il|1 Ss$5 B8',
+    'oQO0 l|1I s$5S 8B'
+  ],
+  'Braille': [
+    '⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇',
+    '⠁ ⠃ ⠇ ⡇ ⡧ ⡷ ⡿ ⣿ ⠿',
+    '⣀ ⣄ ⣤ ⣦ ⣶ ⣷ ⣿ ⡿ ⠿'
+  ],
+  'Box drawing': [
+    '┌────┬────┬─────┐',
+    '│ Aa │ 한 │ 字  │',
+    '└────┴────┴─────┘'
+  ],
+  'Shades': [
+    '░░░░▒▒▒▒▓▓▓▓█████',
+    '░░░░▒▒▒▒▓▓▓▓█████',
+    '░░░░▒▒▒▒▓▓▓▓█████'
+  ]
 }
+const clusters = new Intl.Segmenter('en',{granularity:'grapheme'})
+function showGrid() {
+  grid.replaceChildren(...examples[picker.value].map(line=>{
+    const row = document.createElement('div')
+    for (const {segment} of clusters.segment(line)) {
+      const glyph = document.createElement('span')
+      if (picker.value==='Shades') {
+        const tile = document.createElement('i')
+        tile.textContent = segment
+        glyph.append(tile)
+      } else {
+        glyph.textContent = segment
+      }
+      if (segment!==' ') {
+        const codes = Array.from(segment,c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'))
+        glyph.title = codes.join(' ')
+        glyph.dataset.code = codes.length===1 ? codes[0] : codes.length+' cp'
+      }
+      row.append(glyph)
+    }
+    return row
+  }))
+  document.fonts.load('400 20px Codex').then(()=>{
+    const em = parseFloat(getComputedStyle(grid).fontSize)
+    for (const glyph of grid.firstElementChild.querySelectorAll('[data-code]')) {
+      glyph.dataset.unit = Math.round(glyph.getBoundingClientRect().width / (.6*em))*600
+    }
+  })
+}
+function cycle(delta) {
+  picker.selectedIndex = (picker.selectedIndex + delta + picker.length) % picker.length
+  showGrid()
+}
+for (const label of Object.keys(examples)) picker.add(new Option(label))
+picker.onchange = showGrid
+showGrid()
 byId('previous').onclick = () => cycle(-1)
 byId('following').onclick = () => cycle(1)
 range('proof-weight', v => byId('typegrid').style.fontWeight = v)
@@ -62,6 +149,10 @@ toggle('invert','specimen','inverse')
 
 const editor = byId('text')
 const sample = byId('sample')
+const gridSamples = document.createElement('optgroup')
+gridSamples.label = 'Three-line grids'
+for (const label of Object.keys(examples)) gridSamples.append(new Option(label))
+sample.append(gridSamples)
 if (window.matchMedia('(max-width: 600px)').matches) {
   byId('size').defaultValue = 16
   editor.defaultValue = '$ build --target all\n01 src/main.ts 128ms OK\n02 src/한글.ts 102ms 완료\n03 src/中文.ts  94ms 完成\n04 src/かな.ts 114ms 完了\n✓ 4 files'
@@ -74,11 +165,11 @@ const examplesText = {
   icons: ' main      src     ✓ OK\n\n📁  🚀  🌍  💻\n\n░░░░▒▒▒▒▓▓▓▓████\n└── src/main.ts'
 }
 function chooseSample() {
-  editor.value = examplesText[sample.value]
+  editor.value = examplesText[sample.value] ?? examples[sample.value].join('\n')
   editor.scrollTop = editor.scrollLeft = 0
 }
 sample.onchange = chooseSample
-byId('icons-link').onclick = () => { sample.value='icons'; chooseSample() }
+byId('icons-link').onclick = () => { picker.value='Text & emoji'; showGrid() }
 range('size',v => editor.style.fontSize=v+'px',v => v+'px')
 range('type-weight',v => editor.style.fontWeight=v)
 range('leading',v => editor.style.lineHeight=v,v => v.toFixed(2))
@@ -133,34 +224,43 @@ for (let j=0;j<8;j++) {
 
 function proof(id, lines, withGrid) {
   const width = Math.max(...lines.map(row => row.reduce((n,[source,text]) => n + Array.from(text).length*(source ? 1200 : 600),0)))
-  const height = lines.length*1500
+  const pitch = withGrid ? 1320 : 1500
+  const height = lines.length*pitch
   let guides = '', letters = ''
   if (withGrid) {
     for (let x=0;x<=width;x+=600) {
-      guides += '<path d="M'+x+' 0v1500" '+(x%1200?'stroke-dasharray="22 22"':'')+'/>'
+      guides += '<path d="M'+x+' 0v'+height+'" '+(x%1200?'stroke-dasharray="22 22"':'')+'/>'
     }
-    guides += '<path d="M0 90h6000 M0 1410h6000 M0 750h6000" stroke-dasharray="30 15"/>'
+    for (let y=0;y<=height;y+=pitch/2) {
+      guides += '<path d="M0 '+y+'h'+width+'" '+(y%pitch?'stroke-dasharray="30 15"':'')+'/>'
+    }
   }
   lines.forEach((line,i) => {
     let x=0
     for (const [source,text] of line) {
       const step = source ? 1200 : 600
       for (const char of text) {
-        letters += '<text data-source="'+source+'" x="'+(x+step/2)+'" data-baseline="'+(i*1500+1110)+'" text-anchor="middle" font-family="'+sources[source].id+'">'+char+'</text>'
+        letters += '<text data-source="'+source+'" x="'+(x+step/2)+'" data-baseline="'+((i+.5)*pitch+360)+'" text-anchor="middle" font-family="'+sources[source].id+'">'+char+'</text>'
         x+=step
       }
     }
   })
   byId(id).innerHTML = '<svg viewBox="0 0 '+width+' '+height+'" aria-hidden="true"><g class="lines" fill="none" stroke="#a4b6fa" stroke-width="5">'+guides+'</g><g class="chars" fill="currentColor">'+letters+'</g></svg>'
 }
-proof('glyphs',[[[0,'Aa'],[1,'한'],[2,'字'],[3,'あ'],[4,'📁']]],true)
+proof('glyphs',[
+  [[0,'AaBb'],[1,'한글'],[2,'漢字'],[3,'かな'],[4,'📁🚀']],
+  [[0,'Hn01'],[1,'코드'],[2,'中文'],[3,'カナ'],[4,'💻🌍']],
+  [[0,'{xy}'],[1,'파일'],[2,'東京'],[3,'あい'],[4,'🔧📦']]
+],true)
 const fullLines = [
   [[4,'📁'],[0,' src/'],[1,'한글'],[0,'  128 ms   '],[2,'文件'],[0,'  '],[3,'コード'],[0,'  04  '],[1,'완료'],[0,'   OK']],
-  [[4,'🌍'],[0,' dev/'],[2,'中文'],[0,'   94 ms   '],[1,'파일'],[0,'  '],[3,'かな'],[0,'    12  '],[2,'完成'],[0,'   OK']]
+  [[4,'🌍'],[0,' dev/'],[2,'中文'],[0,'   94 ms   '],[1,'파일'],[0,'  '],[3,'かな'],[0,'    12  '],[2,'完成'],[0,'   OK']],
+  [[4,'🚀'],[0,' app/'],[3,'カナ'],[0,'  102 ms   '],[2,'東京'],[0,'  '],[1,'코드'],[0,'    24  '],[2,'保存'],[0,'   OK']]
 ]
 const shortLines = [
   [[4,'📁'],[0,' A0 '],[1,'한글'],[0,' '],[2,'文件']],
-  [[4,'🌍'],[0,' 03 '],[3,'かな'],[0,' '],[1,'완료']]
+  [[4,'🌍'],[0,' 03 '],[3,'かな'],[0,' '],[1,'완료']],
+  [[4,'🚀'],[0,' OK '],[2,'東京'],[0,' '],[3,'カナ']]
 ]
 
 const readingSize = byId('body-size')

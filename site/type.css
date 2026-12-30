@@ -1,10 +1,10 @@
-@font-face{font-family:Codex;src:url(/fonts/CodexMono-1.1.0-rc.2.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:Codex;src:url(/fonts/CodexMono-1.1.0-rc.2.woff2?grid=3) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:Hermes;src:url(/fonts/CodexMono-EA-Hermes-1.1.0-rc.2.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:Text;src:url(/fonts/Text.woff2) format("woff2");font-weight:45 930;font-display:swap}
 @font-face{font-family:Latin;src:url(/fonts/Latin.woff2) format("woff2");font-weight:100 800;font-display:swap}
 @font-face{font-family:Han;src:url(/fonts/Han.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Kana;src:url(/fonts/Kana.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Emoji;src:url(/fonts/Emoji.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Kana;src:url(/fonts/Kana.woff2?grid=3) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Emoji;src:url(/fonts/Emoji.woff2?grid=3) format("woff2");font-weight:300 700;font-display:swap}
 :root{--ink:#141722;--blue:#2544f4;--deep:#1d39db;--pale:#eef2ff;--muted:#555d70;--rule:#d6dae5;--mono:Codex,monospace;--rail:#c1c9db;--edge:clamp(24px,6vw,112px);font:17px/1.5 Text,Arial,sans-serif;color:var(--ink);font-synthesis:none}
 *{box-sizing:border-box}
 body,p,h1,h2,h3{margin:0}
@@ -34,28 +34,29 @@ nav a{gap:4px}
 .blueprint{--surface:var(--blue);--paper:white;--hair:#ffffff4a;--fine:#ffffff16;--tick:#ffffffa1;--rail:#ffffff66;color:var(--paper);background:var(--surface);overflow:hidden}
 .blueprint.inverse{--surface:var(--pale);--paper:var(--deep);--hair:#2445f43d;--fine:#2445f415;--tick:#2445f492;--rail:#2445f462}
 .proof{container-type:inline-size}
-.drawing{position:relative;display:grid;place-items:center;padding:clamp(68px,6cqw,91px) 0 clamp(55px,5cqw,82px)}
+.drawing{position:relative;display:grid;place-items:center;padding:clamp(55px,5cqw,73px) 0 clamp(50px,4.5cqw,68px)}
 .drawing:before{content:"";position:absolute;inset:0 -50vw;background-image:linear-gradient(var(--fine) 1px,transparent 1px),linear-gradient(90deg,var(--fine) 1px,transparent 1px);background-size:2.5cqw 2.5cqw;background-position:center center}
-.typegrid,.plan{width:80cqw;position:relative}
-.typegrid{display:flex;height:22cqw;font:400 16.666667cqw/1.32 var(--mono);font-variant-ligatures:none;isolation:isolate;white-space:nowrap}
-.typegrid span{display:block;width:10cqw;text-align:center;position:relative;flex:none;box-shadow:inset 1px 0 var(--hair)}
-.typegrid .wide{width:20cqw}
-.typegrid span:before,.typegrid span:after{position:absolute;left:0;width:100%;font:400 clamp(12px,1.05cqw,15px)/1.2 var(--mono);color:var(--paper);text-align:center}
-.typegrid span:before{content:attr(data-unit);bottom:calc(100% + 19px);background:linear-gradient(var(--tick),var(--tick)) left center/36% 1px no-repeat,linear-gradient(var(--tick),var(--tick)) right center/36% 1px no-repeat}
-.typegrid .wide:before{background-size:42% 1px}
-.typegrid span:after{content:attr(data-code);top:calc(100% + 15px);opacity:.85}
-.plan{position:absolute;top:clamp(68px,6cqw,91px);height:22cqw;background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) left top/10cqw 100%;pointer-events:none;border-right:1px solid var(--hair)}
-.plan:before,.plan:after{content:"";position:absolute;left:-10cqw;right:-10cqw;height:50%;border-top:1px solid var(--hair);border-bottom:1px dashed var(--hair);box-sizing:border-box}
-.plan:after{bottom:0;border-top:none;border-bottom:1px solid var(--hair)}
+.typegrid{position:relative;width:17ch;font:400 8.333333cqw/1.32 var(--mono);font-variant-ligatures:none;isolation:isolate}
+#typegrid>div{display:flex;height:1.32em;white-space:pre}
+#typegrid span{position:relative;flex:none}
+#typegrid i{display:block;overflow:clip;font-style:normal}
+#typegrid span:before,#typegrid span:after{position:absolute;left:0;width:100%;font:400 clamp(10px,.9cqw,13px)/1.2 var(--mono);text-align:center}
+#typegrid [data-unit]:before{content:attr(data-unit);bottom:calc(100% + 17px);background:linear-gradient(var(--tick),var(--tick)) left center/23% 1px no-repeat,linear-gradient(var(--tick),var(--tick)) right center/23% 1px no-repeat}
+#typegrid [data-unit="1200"]:before{background-size:32% 1px}
+#typegrid>div:last-child [data-code]:after{content:attr(data-code);top:calc(100% + 15px);font-size:clamp(9px,.85cqw,12px);opacity:.85}
+.plan{position:absolute;inset:0;pointer-events:none;box-shadow:inset -1px 0 var(--hair);background:linear-gradient(90deg,var(--hair) 1px,transparent 1px) left top/1ch 100%}
+.plan:before,.plan:after{content:"";position:absolute;inset:0 -7.5cqw;background:linear-gradient(var(--hair) 1px,transparent 1px) left top/100% 33.333333%;box-shadow:0 1px var(--hair)}
+.plan:after{inset:0;background:linear-gradient(90deg,var(--hair) 50%,transparent 50%) left 16.6667%/8px 1px repeat-x,linear-gradient(90deg,var(--hair) 50%,transparent 50%) left center/8px 1px repeat-x,linear-gradient(90deg,var(--hair) 50%,transparent 50%) left 83.3333%/8px 1px repeat-x;box-shadow:none}
 .plan i{position:absolute;z-index:1;left:-6px;top:-6px;width:13px;height:13px;background:linear-gradient(var(--paper),var(--paper)) center/100% 1px no-repeat,linear-gradient(var(--paper),var(--paper)) center/1px 100% no-repeat}
 .plan i:nth-child(even){right:-7px;left:auto}
 .plan i:nth-child(n+3){bottom:-6px;top:auto}
-.clean .plan,.clean .drawing:before,.clean .typegrid span:before,.clean .typegrid span:after{visibility:hidden}
-.clean .typegrid span{box-shadow:none}
+.clean .plan,.clean .drawing:before,.clean #typegrid span:before,.clean #typegrid span:after{visibility:hidden}
 .proof-tools,.lab-tools,.toolbar,.edit-head{display:flex;justify-content:space-between;font-size:16px;font-weight:530}
 .proof-tools{position:relative;min-height:82px;border-top:1px solid var(--hair);padding:15px 0;display:grid;grid-template-columns:1fr auto 1fr}
-.cycle{justify-self:start;gap:0}
-.cycle span{min-width:132px;text-align:center}
+.cycle{justify-self:start;gap:10px}
+.cycle select{width:136px;text-align:center;text-align-last:center;background:transparent}
+.cycle select option{background:white;color:var(--ink)}
+.cycle .select .icon{right:4px}
 .cycle button,.view button,.edit-head button{min-width:40px;min-height:40px;padding:7px;border-radius:6px}
 .view{justify-self:end;gap:16px}
 .view button .icon,.cycle .icon{width:21px;height:21px}
@@ -183,8 +184,9 @@ footer .brand{font-size:21px}
   .toolbar .slider{gap:8px}
   .toolbar .slider input{width:80px}
   .dial-list{gap:2%}
-  .typegrid span:before{background-size:31% 1px}
-  .typegrid .wide:before{background-size:38% 1px}
+  #typegrid [data-unit]:before{background-size:16% 1px}
+  #typegrid [data-unit="1200"]:before{background-size:28% 1px}
+  #typegrid>div:last-child [data-code]:after{font-size:.84cqw}
 }
 @media(max-width:960px){
   .mast{height:72px;gap:26px}
@@ -194,7 +196,7 @@ footer .brand{font-size:21px}
   .brand img{width:28px;height:28px}
   .mast .action{font-size:15px;padding:11px 15px}
   .proof-tools{min-height:70px}
-  .cycle span{min-width:111px}
+  .cycle{gap:4px}
   .toolbar{display:grid;grid-template-columns:1fr 1fr 1fr}
   .toolbar .view{grid-column:3;grid-row:1}
   .toolbar .select{width:fit-content;grid-column:span 2}
@@ -207,7 +209,6 @@ footer .brand{font-size:21px}
   .get{gap:4%}
   .get .action,.get .secondary{font-size:15px;padding-inline:12px}
   .get .secondary{margin-left:4px}
-  .typegrid span:before,.typegrid span:after{font-size:11px}
   .opening h1{font-size:7.5vw}
 }
 @media(max-width:800px){
@@ -221,15 +222,11 @@ footer .brand{font-size:21px}
   .mast nav{display:none;position:absolute;background:white;padding:2px var(--edge) 20px;inset:100% calc(0px - var(--edge)) auto;font-size:18px}
   .mast nav.open{display:grid;gap:0}
   .mast nav a{padding:12px 0;border-top:1px solid var(--rule);justify-content:start}
-  .typegrid,.plan{width:90cqw}
-  .typegrid{height:24.75cqw;font-size:18.75cqw}
-  .plan{height:24.75cqw;background-size:11.25cqw 100%}
-  .typegrid span{width:11.25cqw}
-  .typegrid .wide{width:22.5cqw}
-  .drawing:before{background-size:2.8125cqw 2.8125cqw}
-  .typegrid span:before{background-size:25% 1px}
-  .typegrid .wide:before{background-size:33% 1px}
-  .typegrid span:after{font-size:10px}
+  .typegrid{font-size:9.411765cqw}
+  .drawing:before{background-size:2.823529cqw 2.823529cqw}
+  #typegrid [data-unit]:before{background:none;font-size:9px}
+  #typegrid>div:last-child [data-code]:after{display:none}
+  .drawing{padding:45px 0 30px}
   .opening,.heading,.get{grid-template-columns:1fr;gap:24px}
   .opening,.tester,.studio,.notes,.get{padding-block:54px}
   .opening h1{font-size:clamp(50px,10.2vw,76px)}
@@ -265,17 +262,13 @@ footer .brand{font-size:21px}
   .brand img{width:25px;height:25px}
   .mast{gap:10px}
   .mast .action{padding:10px 12px;gap:5px}
-  .typegrid span:before,.typegrid span:after{font-size:clamp(8px,2.2vw,11px)}
-  .typegrid span:before{background-size:19% 1px;bottom:calc(100% + 14px)}
-  .typegrid .wide:before{background-size:30% 1px}
-  .typegrid span:after{top:calc(100% + 13px)}
-  .drawing{padding:54px 0 45px}
-  .plan{top:54px}
+  #typegrid [data-unit]:before{font-size:clamp(8px,2cqw,10px);bottom:calc(100% + 12px)}
   .proof-tools{padding:13px 0 15px}
   .proof-tools,.lab-tools,.choices button{font-size:14px}
   .view,.lab-tools .view{gap:0}
   .cycle button{width:36px;min-width:36px;min-height:36px}
-  .cycle span{min-width:103px}
+  .cycle select{width:120px;padding-right:22px}
+  .cycle .select .icon{right:1px}
   .slider output{font-size:14px}
   .opening,.tester,.studio,.notes,.get{padding-block:42px}
   .opening h1{font-size:13.8vw}
@@ -303,12 +296,17 @@ footer .brand{font-size:21px}
   footer,footer>div{gap:12px;font-size:14px}
   footer .brand{font-size:18px}
 }
+@media(max-width:384px){
+  #guides span{display:none}
+}
 @media(max-width:365px){
   .reading{padding:9px;gap:6px}
   .reading .select{font-size:13px}
   .mast .action .icon{display:none}
   .lab-tools,.choices button{font-size:13px}
   .choices button{padding-inline:6px}
-  .cycle span{min-width:88px}
+  .cycle{gap:0}
+  .cycle select{font-size:13px;width:112px}
+  .proof-tools .view button{padding:5px;min-width:33px}
   .get .secondary{margin:12px 0 0}
 }
