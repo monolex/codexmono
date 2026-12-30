@@ -14,6 +14,14 @@ sh build/site.sh
 
 This creates a static tree at `build/output/site`. It includes the [shared navigation](../site/mast.html.in) on every page, packages the existing public TTF with notices, copies the full WOFF2 for the editable sample and generates browser subsets. For visual review serve that directory as the web root. Pages resolves the extensionless article, character browser and credits URLs.
 
+## Comparing fonts
+
+[Compare fonts](https://codexmono.com/compare) uses the small WOFF2 files and [measurements](../site/compare/catalog.json) under `site/compare`. They are served from `/specimens/`. The page loads the three visible cuts on demand. Its preset URLs contain a sample name, two font keys, size, requested weight and scaling mode. The complete editor text stays on the tester page.
+
+To regenerate the comparison on a build host, put the original files listed in the catalog in a source directory and run `python3 build/compare.py /path/to/sources`. The current EA Hermes input comes from the repository. The previous distribution uses the file name `previous.ttf`. Noto CJK collections use the face index listed beside each digest. Keep the source notices with the web subsets.
+
+The [generator](../build/compare.py) reads coverage from each full regular font, shapes the samples with HarfBuzz and measures text with FreeType at 200 pixels per em. The source widths remain intact. It leaves out samples that need missing characters. Joined sequences are counted separately because some builds expose the components individually.
+
 ## Character browser
 
 [glyphs.py](../build/glyphs.py) groups all 51,282 EA Hermes code points and adds 2,760 multi-code-point emoji sequences. It uses Unicode 17 and the private-use entries in Nerd Fonts 3.5.1 for names. The two name files in `build/data` are derived from the fully qualified rows in Unicode emoji-test.txt and the char values in Nerd Fonts glyphnames.json. The notices are linked on the credits page.

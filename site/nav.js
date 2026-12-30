@@ -2,6 +2,7 @@ const menuButton = document.querySelector('.menu-toggle')
 const mast = document.querySelector('.mast')
 const menuLinks = mast.querySelectorAll('a[href^="/#"]')
 const hideMenu = () => menuButton.setAttribute('aria-expanded','false')
+if (location.pathname==='/compare') mast.querySelector('[href="/compare"]').setAttribute('aria-current','page')
 if (location.pathname==='/') {
   for (const link of menuLinks) link.setAttribute('href',link.hash)
 }
@@ -19,7 +20,7 @@ document.addEventListener('keydown',event => {
     menuButton.focus()
   }
 })
-matchMedia('(max-width:905px)').addEventListener('change',hideMenu)
+matchMedia('(max-width:965px)').addEventListener('change',hideMenu)
 window.addEventListener('pageshow',hideMenu)
 
 function markSection() {

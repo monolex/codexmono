@@ -108,6 +108,7 @@ h2{font-size:clamp(46px,5vw,80px)}
 .tester textarea.full{font-family:Hermes,monospace}
 .tester textarea.dark{color:#fff;background:#161b30;color-scheme:dark}
 .under{display:flex;justify-content:space-between;gap:18px;padding-top:14px;font-size:15px;color:var(--muted)}
+#compare-proof{margin-top:12px}
 .studio{background:var(--pale);--rule:#c1caed}
 .choices{background:#dae2ff;border-radius:8px;gap:0;padding:4px}
 .choices button{padding:9px 17px;line-height:1.3;font-size:15px;border-radius:5px}
@@ -261,7 +262,6 @@ footer .brand{font-size:21px}
   .get p,.install p{font-size:18px;margin:15px 0 22px}
   .stories summary,.block-story{grid-template-columns:110px 1fr auto}
   .story{margin-left:0}
-  .under span:last-child{display:none}
   footer>div{width:100%;justify-content:space-between}
 }
 @media(max-width:600px){

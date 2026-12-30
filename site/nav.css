@@ -3,11 +3,11 @@ html{--bar:74px;scroll-padding-top:var(--bar)}
 .skip-content{position:absolute;top:-80px;background:#fff;color:#2544f4;left:10px;padding:12px 18px}
 .skip-content:focus{top:8px}
 .site-head{position:sticky;top:0;z-index:5;background:white;color:#141722;box-shadow:0 1px 0 #072c681a;font:530 16px/1.4 Text,Arial,sans-serif}
-.mast{height:var(--bar);display:flex;align-items:center;gap:clamp(22px,3.8vw,72px);width:calc(100% - 2 * var(--edge,6vw));max-width:1416px;margin:auto}
+.mast{height:var(--bar);display:flex;align-items:center;gap:clamp(20px,3vw,60px);width:calc(100% - 2 * var(--edge,6vw));max-width:1416px;margin:auto}
 .mast a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .mast a:hover,.mast [aria-current]{color:#2544f4}
 .mast .wordmark{gap:10px;font:680 24px/1 MastMono,monospace;letter-spacing:-1.4px}
-.mast nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,46px);margin-left:auto}
+.mast nav{display:flex;align-items:center;gap:clamp(16px,2.1vw,42px);margin-left:auto}
 .mast svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mast .get-font{background:#141722;color:white;border-radius:7px;font-weight:580;padding:12px 20px;gap:8px}
 .mast .get-font:hover{background:#1d39db;color:white}
@@ -21,7 +21,7 @@ html{--bar:74px;scroll-padding-top:var(--bar)}
   .wordmark img{width:27px;height:27px}
   .mast .get-font{padding:10px 14px}
 }
-@media(max-width:905px){
+@media(max-width:965px){
   html{--bar:64px}
   .mast{gap:12px}
   .mast .get-font{margin-left:auto}

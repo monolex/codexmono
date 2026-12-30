@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare fonts · CodexMono</title>
+  <meta name="description" content="Set three lines in CodexMono, JetBrains Mono, D2Coding and other fonts. Compare actual weights, cell widths, ink coverage and multilingual support.">
+  <link rel="canonical" href="https://codexmono.com/compare">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/type.css?compare=1">
+  <link rel="stylesheet" href="/nav.css?compare=1">
+  <link rel="stylesheet" href="/compare.css">
+  <script src="/compare.js" defer></script>
+</head>
+<body>
+<main class="wrap compare" id="main">
+  <div class="heading">
+    <h1>Compare fonts</h1>
+    <p>Explore 28 builds across 14 samples. Choose two fonts to read beside CodexMono. Keep the size fixed or match the height of the lowercase x.</p>
+  </div>
+  <div class="comparison-bar">
+    <label class="select">
+      <select id="passage" aria-label="Comparison sample"></select>
+      <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <label class="slider">Size<input id="size" type="range" min="11" max="36" step="1" value="22"><output for="size">22px</output></label>
+    <label class="slider">Weight<input id="weight" type="range" min="100" max="800" value="400" step="100"><output for="weight">400</output></label>
+    <div class="options">
+      <label id="match-option"><input type="checkbox" id="match">Match x-height</label>
+      <label id="grid-option"><input type="checkbox" id="lines">Grid</label>
+      <label id="clip-option" hidden><input type="checkbox" id="clip" checked>Clip rows</label>
+      <button type="button" id="dark" aria-label="Dark background" title="Dark background" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+      <button type="button" id="reset" aria-label="Reset comparison" title="Reset comparison"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button>
+    </div>
+  </div>
+  <div id="proofs" aria-label="Font specimens"></div>
+  <template id="strip">
+    <section class="strip">
+      <div class="identity">
+        <div class="face-name"><span></span></div>
+        <div class="version"></div>
+        <div class="used"></div>
+      </div>
+      <div class="paper" tabindex="0"><div class="run"></div></div>
+      <dl></dl>
+    </section>
+  </template>
+  <div class="reading-note">
+    <p id="explain" role="status">Loading the comparison…</p>
+    <a class="text-link" href="#measurements">See all measurements ↓</a>
+  </div>
+  <noscript>This comparison needs JavaScript to load the chosen typefaces. <a href="/data/weight-english.csv">Download the earlier Latin study</a>.</noscript>
+  <div class="shortcuts" aria-label="Other comparisons">
+    <a href="#code">Code</a><a href="#mixed">Mixed scripts</a><a href="#korean">Korean</a><a href="#chinese">Chinese</a><a href="#japanese">Japanese</a><a href="#shades">Shades</a><a href="#joined">Joined emoji</a>
+  </div>
+  <section id="measurements">
+    <div class="heading">
+      <h2>Measurements</h2>
+      <p id="totals"></p>
+    </div>
+    <div class="table-tools">
+      <div class="choices" role="group" aria-label="Measurement table">
+        <button id="sample-tab" aria-pressed="true">Current sample</button>
+        <button id="coverage-tab" aria-pressed="false">Character coverage</button>
+      </div>
+      <a id="back" href="#main">Back to specimens ↑</a>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Font measurements">
+      <table>
+        <caption id="caption"></caption>
+        <thead id="columns"></thead>
+        <tbody id="values"></tbody>
+      </table>
+    </div>
+    <p class="footnote" id="table-note"></p>
+  </section>
+  <section id="method">
+    <h2>How to read the numbers</h2>
+    <div class="method-text">
+      <h3>Size and weight</h3>
+      <p>At equal font sizes, the same em can hold different letter heights and widths. Match x-height scales each comparison face until its lowercase x reaches the height of CodexMono’s x. It scales both dimensions together. Compare the cell widths again after turning it on.</p>
+      <p>Choose a weight from 100 to 800. The label beside each specimen shows the weight actually used. When a cut is missing, we use the closest available weight, choosing the lighter one in a tie. The browser never synthesizes a heavier face.</p>
+      <h3>Spacing and ink</h3>
+      <p>Cell width is the advance of the digit zero. The grid follows each face’s advance. The x-height comes from the outline of x. Both are converted to CSS pixels at the displayed size. The emoji reference has no lowercase x or text grid.</p>
+      <p>For text samples, HarfBuzz shapes the three lines. FreeType renders each glyph at 200 pixels per em with hinting off. Ink is the sum of the glyphs’ alpha coverage divided by their total advance times one em. Spaces count in the denominator. This describes how much of a font’s own space it fills. It does not measure reading speed or screen brightness.</p>
+      <h3>Symbols and missing characters</h3>
+      <p>We check each sample against the source files and load the selected web subsets on demand. Kerning and optional ligatures are off. Joined emoji can split into separate pictures even when every component exists. The joined count records how many of the nine sequences produce one advancing glyph.</p>
+      <p>Box and shade samples use 1.32 em between lines. Clip rows confines the drawing to each line. Switch it off to see where adjacent outlines overlap. A terminal that supplies its own graphics can look different. <a href="/notes/terminal-blocks">Read the terminal block study.</a></p>
+      <p>The <a href="/data/weight-english.csv" download>earlier 14-font study</a> measured Latin stems in a separate set of files. The comparison above uses the files listed below. A version or coverage count applies only to that build.</p>
+    </div>
+    <details id="sources">
+      <summary>Versions, sources and font licenses</summary>
+      <p>Comparison subsets have distinct internal names. Their original names identify the source material. See the <a href="/specimens/catalog.json" download>measurement data and source file hashes</a>, <a href="/credits">CodexMono credits</a> and <a href="/notices/NerdFonts-LICENSE.txt">Nerd Fonts notices</a>.</p>
+      <p>The files include two CodexMono versions and four regional cuts each of Sarasa Mono and Noto Sans Mono CJK. Sarasa uses the unhinted TTF release. JetBrains Mono Hangul incorporates D2Coding. JetBrains Mono Nerd comes from Ghostty 1.4.0.</p>
+      <div id="source-list"></div>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <div><a href="/#tester">Type tester</a><a href="/glyphs">Character set</a></div>
+  <div><a href="/#lab">Design lab</a><a href="/#download">Get CodexMono</a></div>
+</footer>
+</body>
+</html>

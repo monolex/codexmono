@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://codexmono.com/specimen.png">
 <meta name="description" content="Drawing three nested shades, matching their visible ends and measuring what happens when a terminal tiles them. A CodexMono research note with CoreText pixels.">
 <title>How CodexMono draws terminal blocks · CodexMono Research</title>
-<link rel="stylesheet" href="/nav.css?sets=1">
+<link rel="stylesheet" href="/nav.css?compare=1">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#112641;--blue:#174ecb;--muted:#4c6179;--line:#ccd8e4;--night:#0c1d34;--mint:#8fe4cd;--gold:#ffd07f;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
@@ -426,7 +426,7 @@ c ∈ {45, 65, 80, 95, 100}      d ∈ {90, 100}</pre>
     </details>
     <p>The <a href="https://github.com/monolex/codexmono/tree/main/site/notes">figure data</a> includes the displayed CoreText masks as base64-encoded alpha bytes. In each stack the pixels run left to right and top to bottom, six cells wide and three lines high. The file also contains the CSV and the fingerprints of the six inputs.</p>
     <p><strong>Design decision.</strong> All twelve builds of <a href="https://codexmono.com/#download">CodexMono 1.1.0-rc.2</a> use the D+ outlines. This article preserves the original experiments. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height.</p>
-    <p><a href="/glyphs#terminal/2591">Inspect light shade in the character set</a> or <a href="/#specimen/shades">try the three-line specimen</a>.</p>
+    <p><a href="/compare#shades">Compare the released shades with other fonts</a>, <a href="/glyphs#terminal/2591">inspect light shade in the character set</a> or <a href="/#specimen/shades">try the three-line specimen</a>.</p>
   </div>
 </section>
 </main>

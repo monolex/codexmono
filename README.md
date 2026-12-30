@@ -1,6 +1,6 @@
 # CodexMono™
 
-[CodexMono.com](https://codexmono.com/) · [Type tester](https://codexmono.com/#tester) · [Design lab](https://codexmono.com/#lab) · [Field notes](https://codexmono.com/#notes) · [Download EA Hermes](https://codexmono.com/#download)
+[CodexMono.com](https://codexmono.com/) · [Type tester](https://codexmono.com/#tester) · [Compare fonts](https://codexmono.com/compare) · [Design lab](https://codexmono.com/#lab) · [Field notes](https://codexmono.com/#notes) · [Download EA Hermes](https://codexmono.com/#download)
 
 **A Philosophy of True Monospace Excellence**
 

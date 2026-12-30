@@ -147,6 +147,16 @@ toggle('invert','specimen','inverse')
 
 const editor = byId('text')
 const sample = byId('sample')
+const comparisons = {
+  'grid-mixed-scripts':'mixed', 'grid-emoji':'emoji', 'grid-text-emoji':'emoji',
+  'grid-joined-emoji':'joined', 'grid-nerd-icons':'icons', 'grid-symbols':'symbols',
+  'grid-code':'code', 'grid-hangul':'korean', 'grid-han':'chinese', 'grid-kana':'japanese',
+  'grid-lookalikes':'shapes', 'grid-braille':'braille', 'grid-box-drawing':'frames',
+  'grid-shades':'shades', prose:'mixed',confusable:'shapes',icons:'icons'
+}
+function comparisonLink() {
+  byId('compare-proof').href='/compare#'+(comparisons[sample.value] || 'code')
+}
 const gridSamples = document.createElement('optgroup')
 gridSamples.label = 'Three-line grids'
 for (const label of gridLabels) gridSamples.append(new Option(label,'grid-'+slug(label)))
@@ -168,9 +178,11 @@ editor.oninput = () => {
   if (sample.value!=='draft') history.replaceState(null,'','#tester/draft')
   sample.value='draft'
   examplesText.draft=editor.value
+  comparisonLink()
 }
 function chooseSample(name) {
   sample.value = name
+  comparisonLink()
   editor.value = examplesText[name]
   editor.scrollTop = editor.scrollLeft = 0
 }
