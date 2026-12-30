@@ -25,6 +25,11 @@ const grid = byId('typegrid')
 const picker = byId('example')
 const examples = {
   'Mixed scripts': Array.from(grid.children,row=>row.textContent),
+  'Uppercase': [
+    'A B C D E F G H I',
+    'J K L M N O P Q R',
+    'S T U V W X Y Z &'
+  ],
   'Emoji': [
     '😀 😎 🤖 👻 🐱 🦊',
     '📁 💻 🔧 💡 🔑 📦',
@@ -140,6 +145,7 @@ byId('previous').onclick = () => cycle(-1)
 byId('following').onclick = () => cycle(1)
 range('proof-weight',v=>{
   grid.style.fontWeight=v
+  byId('alphabet').style.fontWeight=v
   editLink()
 })
 toggle('guides','specimen','clean',true)
@@ -148,6 +154,7 @@ toggle('invert','specimen','inverse')
 const editor = byId('text')
 const sample = byId('sample')
 const comparisons = {
+  'grid-uppercase':'uppercase', terminal:'columns',
   'grid-mixed-scripts':'mixed', 'grid-emoji':'emoji', 'grid-text-emoji':'emoji',
   'grid-joined-emoji':'joined', 'grid-nerd-icons':'icons', 'grid-symbols':'symbols',
   'grid-code':'code', 'grid-hangul':'korean', 'grid-han':'chinese', 'grid-kana':'japanese',

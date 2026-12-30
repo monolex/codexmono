@@ -17,9 +17,9 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/CodexMono-1.1.0-rc.2.woff2?grid=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/type.css?compare=1">
+  <link rel="stylesheet" href="/type.css?specimen=4">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <script src="/type.js?compare=1" defer></script>
+  <script src="/type.js?specimen=4" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -59,11 +59,16 @@
       </div>
     </div>
   </section>
+  <div class="wrap alphabet">
+    <a href="#specimen/uppercase" id="alphabet" aria-label="Show all 26 uppercase letters on the grid">ABCDEFGHIJKLMNOPQRSTUVWXYZ</a>
+    <a class="text-link" href="/compare#uppercase">Compare capitals <svg class="icon"><use href="#next"/></svg></a>
+  </div>
   <div class="wrap opening">
     <h1>One grid for <br>many scripts.</h1>
     <div>
       <p>CodexMono is a variable monospace for code and terminals. Each cell is 600 units wide. Four Latin letters line up with two Hangul syllables, two Han characters or two emoji.</p>
       <div class="intro-links">
+        <a class="text-link" href="/compare#columns">See where columns shift <svg class="icon"><use href="#next"/></svg></a>
         <a class="text-link" href="#characters">Explore the character set <svg class="icon"><use href="#drop"/></svg></a>
         <a class="text-link" id="edit-proof" href="#tester/mixed-scripts">Edit these three lines <svg class="icon"><use href="#drop"/></svg></a>
       </div>
@@ -141,7 +146,10 @@
   04  src/かな.ts    114 ms   完了
 ✓ 4 files</textarea>
     <div class="under"><span id="file-info" role="status">The browser may substitute a font for unsupported characters.</span></div>
-    <a class="text-link" id="compare-proof" href="/compare#code">Compare fonts on three lines <svg class="icon"><use href="#next"/></svg></a>
+    <div class="intro-links">
+      <a class="text-link" id="compare-proof" href="/compare#columns">Compare fonts on three lines <svg class="icon"><use href="#next"/></svg></a>
+      <a class="text-link" href="/compare#gaps">See which glyphs need fallback <svg class="icon"><use href="#next"/></svg></a>
+    </div>
   </section>
   <section class="studio" id="lab">
     <div class="wrap">

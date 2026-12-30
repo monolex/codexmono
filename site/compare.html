@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Compare fonts · CodexMono</title>
-  <meta name="description" content="Set three lines in CodexMono, JetBrains Mono, D2Coding and other fonts. Compare actual weights, cell widths, ink coverage and multilingual support.">
+  <meta name="description" content="See where arrows move columns, box borders split, and Korean text rises above capitals. Compare CodexMono with 27 other builds using the same text.">
   <link rel="canonical" href="https://codexmono.com/compare">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/type.css?compare=1">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <link rel="stylesheet" href="/compare.css">
-  <script src="/compare.js" defer></script>
+  <link rel="stylesheet" href="/compare.css?proof=2">
+  <script src="/compare.js?proof=2" defer></script>
 </head>
 <body>
 <main class="wrap compare" id="main">
   <div class="heading">
     <h1>Compare fonts</h1>
-    <p>Explore 28 builds across 14 samples. Choose two fonts to read beside CodexMono. Keep the size fixed or match the height of the lowercase x.</p>
+    <p id="finding">Follow the vertical bar. Two arrows or circled numbers can move everything that follows them.</p>
+  </div>
+  <div class="shortcuts cases" aria-label="Examples of typeface differences">
+    <a href="#columns">Column drift</a><a href="#frames">Broken borders</a><a href="#uppercase">Uppercase A–Z</a><a href="#capitals">Hangul &amp; capitals</a><a href="#shapes">I, l &amp; 1</a><a href="#edges">Shade edges</a><a href="#gaps">Missing glyphs</a>
   </div>
   <div class="comparison-bar">
     <label class="select">
@@ -40,6 +43,7 @@
         <div class="face-name"><span></span></div>
         <div class="version"></div>
         <div class="used"></div>
+        <div class="verdict"></div>
       </div>
       <div class="paper" tabindex="0"><div class="run"></div></div>
       <dl></dl>
@@ -53,6 +57,32 @@
   <div class="shortcuts" aria-label="Other comparisons">
     <a href="#code">Code</a><a href="#mixed">Mixed scripts</a><a href="#korean">Korean</a><a href="#chinese">Chinese</a><a href="#japanese">Japanese</a><a href="#shades">Shades</a><a href="#joined">Joined emoji</a>
   </div>
+  <section class="observations" id="edges">
+    <div class="heading">
+      <h2>Where light shade stops short</h2>
+      <p>JetBrains Mono leaves the bottom pixel row of ░ empty here. IBM Plex Mono and Source Code Pro leave the top row empty. D+ holds nearly the same coverage at both ends.</p>
+    </div>
+    <figure>
+      <div id="edge-samples"></div>
+      <figcaption>Actual CoreText masks from a MacBook Pro at 14 pt and 2×. The orange ticks mark the first and last rows of the 17 × 37 pixel cell. Four copies are shown. Values average the six interior copies of eight.</figcaption>
+    </figure>
+    <p class="footnote">The reference grid uses a 1.32 em line height and a shared baseline. These four faces advance 0.60 em. Other line heights and terminals with built-in drawings can give different results. <a href="/notes/terminal-blocks#context">See the complete study.</a></p>
+  </section>
+  <section class="observations" id="gaps">
+    <div class="heading">
+      <h2>Where fallback starts</h2>
+      <p>JetBrains Mono and Fira Code each need a second font for 한, 编 and あ. D2Coding has 한 and あ, but lacks 编 in the Simplified Chinese word 编译. A replacement can change the weight, baseline or spacing mid-line.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Which individual characters are present">
+      <table class="presence">
+        <caption>Regular source files. A dash means the character has no mapping in that font.</caption>
+        <thead id="probe-head"></thead>
+        <tbody id="probe-rows"></tbody>
+      </table>
+    </div>
+    <button id="more-probes" aria-expanded="false" aria-controls="probe-rows">Show all 28 builds</button>
+    <p class="footnote">The column labels use CodexMono. Each check marks a code point found in the source character map. The branch and folder icons are private-use assignments, so another font can put a different drawing there. <a href="/glyphs">Look up a character.</a></p>
+  </section>
   <section id="measurements">
     <div class="heading">
       <h2>Measurements</h2>
@@ -77,6 +107,11 @@
   <section id="method">
     <h2>How to read the numbers</h2>
     <div class="method-text">
+      <h3>Column positions</h3>
+      <p>We shape every line at the selected weight with HarfBuzz. The advance before the marked character is divided by the advance of zero in the same face. Column numbers start at one. The sample assumes a one-cell policy for arrows, circled digits and box drawing. A two-cell policy is a valid regional convention, but it changes layouts written for single-cell symbols. These are native font advances. A terminal may reposition the glyphs.</p>
+      <h3>Capitals and lookalikes</h3>
+      <p>Cap height measures the outline of uppercase H. We average the ink heights of 한, 글, 서, 울, 코 and 드 at the same weight and divide by cap height. A value of 123% means the Korean sample is 23% taller than H.</p>
+      <p>For lookalikes we render each glyph at 13 pixels per em with FreeType, without hinting. At a common origin and baseline, we sum the smaller alpha value at each pixel and divide by the sum of the larger values. Higher overlap leaves less distinct ink. We did not measure how often readers make mistakes. The size slider changes the live text while the figures keep the 13 px reference.</p>
       <h3>Size and weight</h3>
       <p>At equal font sizes, the same em can hold different letter heights and widths. Match x-height scales each comparison face until its lowercase x reaches the height of CodexMono’s x. It scales both dimensions together. Compare the cell widths again after turning it on.</p>
       <p>Choose a weight from 100 to 800. The label beside each specimen shows the weight actually used. When a cut is missing, we use the closest available weight, choosing the lighter one in a tie. The browser never synthesizes a heavier face.</p>

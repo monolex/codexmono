@@ -11,7 +11,7 @@ function loadFont(file) {
   if (!loaded.has(name)) {
     const axis = file.weights
     const weight = axis.length===1 ? String(axis[0]) : axis[0]+' '+axis.at(-1)
-    const face = new FontFace(name,'url(/specimens/'+file.file+')',{weight})
+    const face = new FontFace(name,'url(/specimens/'+file.file+'?proof=2)',{weight})
     loaded.set(name,face.load().then(font=>{
       document.fonts.add(font)
       return name
@@ -41,12 +41,62 @@ function setting(key) {
 
 const px = n=>n ? n.toFixed(2)+' px' : '—'
 const format = n=>n.toLocaleString('en-US')
+const pct = n=>n.toFixed(1)+'%'
+const difference = values=>Math.max(...values)-Math.min(...values)
+const column = n=>'Col '+Number((n+1).toFixed(2))
 function numbers({face,metrics,size}) {
+  if (sample==='columns') {
+    const [plain,arrows,circled]=metrics.columns
+    return {'After --':column(plain),'After →→':column(arrows),'After ①②':column(circled)}
+  }
+  if (sample==='frames') {
+    const [top,middle,bottom]=metrics.frames
+    return {Top:column(top),Middle:column(middle),Bottom:column(bottom)}
+  }
+  if (sample==='shapes') {
+    const {Il,I1,O0,B8,S5}=metrics.overlap
+    return {'I / l':pct(Il),'I / 1':pct(I1),'O / 0':pct(O0),'B / 8':pct(B8),'S / 5':pct(S5)}
+  }
+  if (sample==='capitals') return {'Cap H':px(metrics.cap*size),Hangul:px(metrics.cap*size*metrics.hangulRatio/100),'Hangul / H':pct(metrics.hangulRatio)}
   const values = {'Cell':px(metrics.cell*size),'x-height':px(metrics.x*size)}
+  if (sample==='uppercase') values['Cap H']=px(metrics.cap*size)
   if (sample==='joined') values.Joined=face.joined+' / 9'
   else if (sample in metrics.ink) values.Ink=metrics.ink[sample].toFixed(2)+'%'
   else values.Mapped=format(face.coverage[0])
   return values
+}
+
+function specimenLine(text,row,positions) {
+  const line=document.createElement('span')
+  if (positions) {
+    const index=sample==='columns' ? text.indexOf('|') : text.length-1
+    const mark=document.createElement('mark')
+    mark.textContent=text[index]
+    mark.classList.toggle('moved',positions[row]!==positions[0])
+    line.append(text.slice(0,index),mark,text.slice(index+1))
+  } else line.textContent=text
+  return line
+}
+
+function finding() {
+  const selected=slots.map(setting)
+  const names=selected.map(row=>row.face.name)
+  if (sample==='columns' || sample==='frames') {
+    const moved=selected.filter(row=>difference(row.metrics[sample])>0)
+    const labels=moved.map(row=>row.face.name).join(' and ')
+    const destination=sample==='columns' ? 'separator' : 'right border'
+    if (!moved.length) return 'The '+destination+' stays in the same column for all three faces. Choose another face to check its spacing.'
+    const shifts=moved.map(r=>Number(difference(r.metrics[sample]).toFixed(2)))
+    const range=Math.min(...shifts)===Math.max(...shifts) ? shifts[0] : Math.min(...shifts)+'–'+Math.max(...shifts)
+    const anchor=selected[0].metrics[sample][0]+1
+    return labels+' '+(moved.length===1?'moves':'move')+' the '+destination+' by '+range+' '+(range===1?'cell':'cells')+' between lines. CodexMono keeps it in column '+anchor+' on all three lines.'
+  }
+  if (sample==='capitals') return 'Compared with capital H, Hangul averages '+selected.map(({metrics},i)=>pct(metrics.hangulRatio)+' in '+names[i]).join(', ')+'.'
+  if (sample==='shapes') return 'At 13 px, capital I and lowercase l overlap by '+pct(selected[1].metrics.overlap.Il)+' in '+names[1]+' and '+pct(selected[2].metrics.overlap.Il)+' in '+names[2]+'. CodexMono measures '+pct(selected[0].metrics.overlap.Il)+'.'
+  if (sample==='uppercase') return 'All 26 capitals, from A to Z. Check the crossbar of I, the tail of Q and the diagonals of M and W at your reading size.'
+  if (sample==='joined') return 'The same nine emoji sequences can become nine pictures or split into pairs. Count the visible parts beside each other.'
+  if (sample==='shades') return 'A shade can contain enough ink yet leave a blank row. See the recorded first and last rows below the live samples.'
+  return 'Compare the same three lines in 28 builds across 17 samples. Switch faces using the two names below. Only builds with the required characters can be selected.'
 }
 
 function selectFaces() {
@@ -104,13 +154,19 @@ async function draw(index) {
   run.style.fontSize=size+'px'
   run.style.fontWeight=weight
   run.style.setProperty('--cell',metrics.cell*size+'px')
-  if (run.dataset.sample!==sample) {
-    run.replaceChildren(...lineNames.map(text=>{
-      const line=document.createElement('span')
-      line.textContent=text
-      return line
-    }))
+  const positions=metrics[sample]
+  if (positions) run.style.setProperty('--reference',positions[0]*metrics.cell*size+'px')
+  run.classList.toggle('aligned',Boolean(positions))
+  if (run.dataset.sample!==sample || positions) {
+    run.replaceChildren(...lineNames.map((text,row)=>specimenLine(text,row,positions)))
     run.dataset.sample=sample
+  }
+  const reading=strip.querySelector('.verdict')
+  reading.textContent=''
+  if (positions) {
+    const gaps=difference(positions)
+    reading.classList.toggle('drift',gaps>0)
+    reading.textContent=gaps ? Number(gaps.toFixed(2))+'-cell shift' : 'Aligned'
   }
   try {
     const name=await loadFont(file)
@@ -132,22 +188,32 @@ async function draw(index) {
 function note() {
   const missing=slots.filter(key=>setting(key).weight!==+el('weight').value).map(key=>fonts[key].name)
   const text={
+    columns:'The blue line marks the first separator. Orange marks a shift. Compare a single-cell policy for → and ① with regional two-cell conventions.',
+    uppercase:'Cap H measures the height of the capital H. The final ampersand completes the 17-cell line.',
+    capitals:'The ratio compares the mean height of 한글서울코드 to H at the same weight. The size of the gap affects the rhythm of a mixed line.',
     code:'Compare the zeros, braces and the width of the first line.',
     mixed:'Watch the boundaries between Latin and East Asian characters. The grid follows each face’s native cell width.',
     korean:'Compare the size of Hangul next to digits and lowercase letters. The cell width determines where the times start.',
     chinese:'These characters use Simplified Chinese forms. Other regional builds can draw the same code point differently.',
     traditional:'EA Hermes uses Simplified Chinese outlines where forms differ. The TC faces use Traditional Chinese designs.',
     japanese:'Compare the open space in kana with the denser kanji. Pay attention to the small marks on the third line.',
-    shapes:'Look for a clear difference between O and zero, I and lowercase l, and adjacent r and n.',
+    shapes:'Higher overlap leaves less distinct ink. The percentages use 13 px at the selected weight. This measures geometry, not how often a reader makes a mistake.',
     symbols:'Look at the height of the mathematical operators and the arrows relative to the digits.',
-    frames:'Follow the corners and the vertical joins. The browser draws these glyphs from the fonts.',
+    frames:'Follow the right edge. The positions are the starting columns of the last glyph in each row. Some terminals redraw box characters.',
     shades:'Toggle Clip rows to reveal any overlap where two lines meet. Terminals may supply their own block graphics.',
     braille:'Follow the four dot positions from top to bottom across three rows.',
     icons:'These are private-use characters. A shared number does not guarantee the same icon in every font.',
     emoji:'Noto Emoji is shown at its native size. Its symbols have a different advance from a terminal cell.',
     joined:'The nine inputs are identical. A font can render the components separately instead of forming one picture.'
   }
-  el('explain').textContent=Object.keys(fonts).filter(supports).length+' of '+Object.keys(fonts).length+' builds available. '+text[sample]+(missing.length ? ' Nearest available weights are shown for '+missing.join(' and ')+'.':'')
+  el('finding').textContent=finding()
+  const available=Object.keys(fonts).filter(supports)
+  let summary=available.length+' of '+Object.keys(fonts).length+' builds available. '
+  if (sample==='columns'||sample==='frames') {
+    const count=available.filter(key=>difference(setting(key).metrics[sample])>0).length
+    summary=count+' of the '+available.length+' builds with all the required characters shift the '+(sample==='columns'?'separator':'right edge')+'. '
+  }
+  el('explain').textContent=summary+text[sample]+(missing.length ? ' Nearest available weights are shown for '+missing.join(' and ')+'.':'')
 }
 
 function table() {
@@ -180,7 +246,9 @@ function table() {
       const absent=row.insertCell()
       absent.colSpan=headings.length-1
       absent.className='missing'
-      absent.textContent='Missing characters'
+      const absentChars=Array.from(fonts[key].missing[sample])
+      absent.textContent='Unmapped in this sample · '+absentChars.length
+      absent.title=absentChars.map(char=>'U+'+char.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ')
     } else {
       const opts=setting(key)
       row.insertCell().textContent=opts.weight+(opts.weight===opts.target?'':' *')
@@ -226,7 +294,7 @@ function refresh() {
   history.replaceState(null,'',link)
 }
 function choose(id,first,second) {
-  sample=Object.hasOwn(samples,id) ? id : 'code'
+  sample=Object.hasOwn(samples,id) ? id : 'columns'
   el('passage').value=sample
   const options=Object.keys(fonts).filter(k=>k!=='codex'&&supports(k))
   slots[1]=options.includes(first) ? first:samples[sample][2]
@@ -244,6 +312,82 @@ function choose(id,first,second) {
   for(const strip of strips) strip.querySelector('.paper').scrollLeft=0
   selectFaces()
   update()
+}
+
+function evidence(data) {
+  const letters=Array.from(data.probes)
+  const row=el('probe-head').insertRow()
+  for (const text of ['Font',...letters,'Mapped']) {
+    const th=document.createElement('th')
+    th.textContent=text
+    th.scope='col'
+    if (text.length<=2) {
+      th.className='probe'
+      th.title='U+'+text.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')
+    }
+    row.append(th)
+  }
+  const focus=['codex','jetbrains','fira','cascadia','d2','nanum','sarasa-k','noto-sc','plex','nf']
+  const extra=Object.keys(fonts).filter(key=>!focus.includes(key))
+  for(const key of [...focus,...extra]) {
+    const face=fonts[key]
+    const line=el('probe-rows').insertRow()
+    line.hidden=extra.includes(key)
+    line.classList.toggle('visible',key==='codex')
+    const th=document.createElement('th')
+    th.scope='row'
+    th.textContent=face.name
+    line.append(th)
+    let count=0
+    for(const ch of letters) {
+      const cell=line.insertCell()
+      const yes=face.probes.includes(ch)
+      count+=Number(yes)
+      cell.textContent=yes?'✓':'—'
+      cell.className=yes?'present':'absent'
+      cell.title=face.name+' · '+ch+' · '+(yes?'Mapped':'Missing')
+      cell.setAttribute('aria-label',cell.title)
+    }
+    line.insertCell().textContent=count+' / '+letters.length
+  }
+  el('more-probes').onclick=()=>{
+    const expand=el('more-probes').getAttribute('aria-expanded')==='false'
+    for(const row of Array.from(el('probe-rows').rows).slice(focus.length)) row.hidden=!expand
+    el('more-probes').setAttribute('aria-expanded',expand)
+    el('more-probes').textContent=expand?'Show fewer builds':'Show all '+Object.keys(fonts).length+' builds'
+    if (!expand) el('gaps').scrollIntoView()
+  }
+  for (const key of ['codex','jetbrains','plex','source']) {
+    const record=data.lightShade[key]
+    const group=document.createElement('div')
+    const name=document.createElement('strong')
+    name.textContent=fonts[key].name
+    const canvas=document.createElement('canvas')
+    canvas.width=68
+    canvas.height=37
+    canvas.setAttribute('aria-label',name.textContent+' light shade')
+    const context=canvas.getContext('2d')
+    const raw=atob(record.alpha)
+    const mask=context.createImageData(68,37)
+    for(let i=0;i<raw.length;i++) {
+      const v=raw.charCodeAt(i)
+      mask.data.set([v,v,v,255],4*i)
+    }
+    context.putImageData(mask,0,0)
+    const frame=document.createElement('div')
+    frame.className='mask'
+    frame.append(canvas)
+    group.append(name,frame)
+    for (const [i,term] of ['First row','Body','Last row'].entries()) {
+      const line=document.createElement('div')
+      const value=document.createElement('b')
+      value.textContent=record.values[i].toFixed(2)+'%'
+      value.classList.toggle('empty',record.values[i]===0)
+      line.append(term,value)
+      group.append(line)
+    }
+    el('edge-samples').append(group)
+  }
 }
 function route() {
   const [id,a,b,size,weight,mode]=location.hash.slice(1).split('/')
@@ -271,10 +415,12 @@ function sources() {
 }
 
 async function start() {
-  const data=await fetch('/specimens/catalog.json').then(r=>r.json())
+  const data=await fetch('/specimens/catalog.json?proof=2').then(r=>r.json())
   samples=data.samples
   fonts=data.fonts
   for (const [key,[label]] of Object.entries(samples)) el('passage').add(new Option(label,key))
+  evidence(data)
+  loadFont(fonts.codex.files[0]).then(name=>el('probe-head').style.setProperty('--probe-font',name))
   slots.forEach((_,i)=>{
     const strip=el('strip').content.firstElementChild.cloneNode(true)
     const name=strip.querySelector('.face-name')
@@ -324,7 +470,7 @@ async function start() {
   sources()
   window.addEventListener('hashchange',route)
   if (location.hash && !Object.hasOwn(samples,location.hash.slice(1).split('/')[0])) {
-    choose('code')
+    choose('columns')
     if (location.hash==='#sources') el('sources').open=true
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   } else route()

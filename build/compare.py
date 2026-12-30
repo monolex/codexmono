@@ -1,3 +1,5 @@
+import base64
+import csv
 import hashlib
 import io
 import json
@@ -14,16 +16,19 @@ SOURCES = Path(sys.argv[1])
 OUT = ROOT / "site" / "compare"
 OUT.mkdir(exist_ok=True)
 SAMPLES = {
+    "columns": ("Column drift", ["RUN [--] | OK", "RUN [→→] | OK", "RUN [①②] | OK"], "d2", "sarasa-k"),
+    "uppercase": ("Uppercase A–Z", ["A B C D E F G H I", "J K L M N O P Q R", "S T U V W X Y Z &"], "jetbrains", "fira"),
+    "capitals": ("Capitals & Hangul", ["H 한글 H  HANGUL", "H 서울 H  SEOUL", "H 코드 H  CODE"], "d2", "nanum"),
     "code": ("Code", ["const id = 0x1F + 42;", "const n = map[id] ?? 0;", "if (n !== 0) log(n);"], "jetbrains", "fira"),
-    "shapes": ("Similar shapes", ["0O0  1Il  5Ss  8B  Z2", "bpdq  rn m  vv w  gjy", "()[]{} <>  ->  !=  =="], "cascadia", "source"),
+    "shapes": ("Lookalikes", ["I l 1  |  Il1  lI1", "O 0 Q  |  O0Q  0OQ", "B 8 S 5   B8B  S5S"], "anonymous", "plex"),
     "mixed": ("Mixed scripts", ["AaBb  한글  漢字  かな", "かな  Code  中文  서울", "코드  東京  {01}  文件"], "d2", "sarasa-k"),
     "korean": ("Korean", ["01  src/한글.ts  128 ms", "02  src/서울.ts   94 ms", "03  src/코드.ts  108 ms"], "d2", "nanum"),
     "chinese": ("Simplified Chinese", ["01  打开文件  128 ms", "02  编译代码   94 ms", "03  保存完成  108 ms"], "sarasa-sc", "noto-sc"),
     "traditional": ("Traditional Chinese", ["01  開啟檔案  128 ms", "02  編譯程式   94 ms", "03  儲存完成  108 ms"], "sarasa-tc", "noto-tc"),
     "japanese": ("Japanese", ["01  ひらがな  128 ms", "02  カタカナ   94 ms", "03  読み込み  108 ms"], "sarasa-j", "noto-j"),
     "symbols": ("Math & arrows", ["x + y = 42    x ≠ 0", "a ≤ b ≤ c     a → b", "π × r²        ± ∞ √"], "jetbrains", "cascadia"),
-    "frames": ("Box drawing", ["┌────────┬────────┐", "│ main   │ 128 ms │", "└────────┴────────┘"], "jetbrains", "plex"),
-    "shades": ("Shaded blocks", ["░░░░▒▒▒▒▓▓▓▓████"] * 3, "previous", "jetbrains"),
+    "frames": ("Box drawing", ["┌──────┬────┐", "│ MAIN │ OK │", "└──────┴────┘"], "nanum", "noto-sc"),
+    "shades": ("Shaded blocks", ["░░░░▒▒▒▒▓▓▓▓████"] * 3, "jetbrains", "source"),
     "braille": ("Braille", ["⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇", "⠁ ⠃ ⠇ ⡇ ⡧ ⡷ ⡿ ⣿ ⠿", "⣀ ⣄ ⣤ ⣦ ⣶ ⣷ ⣿ ⡿ ⠿"], "previous", "cascadia"),
     "icons": ("Nerd icons", ["  main      01", "  src       02", "  build      "], "previous", "nf"),
     "emoji": ("Emoji", ["😀 😎 🤖 👻 🐱 🦊", "📁 💻 🔧 💡 🔑 📦", "🌍 🚀 🧭 🎧 🎮 🔥"], "previous", "noto-emoji"),
@@ -33,6 +38,7 @@ FEATURES = {"kern":False, "liga":False, "clig":False, "calt":False}
 WEIGHTS = range(100,801,100)
 STYLES = {100:"Thin",200:"ExtraLight",300:"Light",400:"Regular",500:"Medium",600:"SemiBold",700:"Bold"}
 ICONS = set(json.loads((ROOT / "build/data/nerd-names-3.5.1.json").read_text()))
+PROBES = "한编あ①→⠋░📁"
 
 
 def cuts(name, weights):
@@ -106,11 +112,48 @@ def web_subset(face,codes,slug,number,filename):
     f.save(OUT/filename)
 
 
+def bitmap(face,char):
+    face.load_char(char, freetype.FT_LOAD_RENDER | freetype.FT_LOAD_NO_HINTING | freetype.FT_LOAD_NO_BITMAP)
+    glyph=face.glyph
+    image=glyph.bitmap
+    values=image.buffer
+    return {(glyph.bitmap_left+x,glyph.bitmap_top-y): values[y*image.pitch+x]
+            for y in range(image.rows) for x in range(image.width)}
+
+
+def overlap(face,pair):
+    left,right=[bitmap(face,c) for c in pair]
+    pixels=[(left.get(pos,0),right.get(pos,0)) for pos in left.keys() | right.keys()]
+    return round(100*sum(map(min,pixels))/sum(map(max,pixels)),1)
+
+
+def diagnostics(item,face,font,samples):
+    def height(c):
+        return -font.get_glyph_extents(font.get_nominal_glyph(ord(c))).height
+
+    def cells(text):
+        return sum(p.x_advance for g,p in shape(font,text))/zero
+
+    if "uppercase" in samples:
+        item["cap"]=round(height("H")/12800,5)
+    if "capitals" in samples:
+        item["hangulRatio"]=round(100*sum(height(c) for c in "한글서울코드")/(6*height("H")),1)
+    for key in ("columns","frames"):
+        if key in samples:
+            zero=font.get_glyph_h_advance(font.get_nominal_glyph(ord("0")))
+            rows=SAMPLES[key][1]
+            positions=[cells(line.split("|")[0] if key=="columns" else line[:-1]) for line in rows]
+            item[key]=[round(value,3) for value in positions]
+    if "shapes" in samples:
+        face.set_pixel_sizes(0,13)
+        item["overlap"]={pair:overlap(face,pair) for pair in ("Il","I1","O0","B8","S5")}
+
+
 def metrics(face,font,weights,samples):
     info={}
-    face.set_pixel_sizes(0,200)
     font.scale=(12800,12800)
     for w in weights:
+        face.set_pixel_sizes(0,200)
         if face.has_multiple_masters:
             face.set_var_design_coords([w if ax.tag=="wght" else ax.default for ax in face.get_variation_info().axes])
             font.set_variations({"wght":w})
@@ -132,6 +175,7 @@ def metrics(face,font,weights,samples):
                     ink+=cache[gid]
                     advance+=pos.x_advance/64
             item["ink"][key]=round(100*ink/(advance*200),2)
+        diagnostics(item,face,font,samples)
         info[w]=item
     return info
 
@@ -154,6 +198,8 @@ def collect(slug,title,files,link):
         samples=[key for key,(_,lines,*_) in SAMPLES.items() if available(font,lines)]
         codes={ord(c) for key in samples for line in SAMPLES[key][1] for c in line}
         codes.update([32,48,72,120])
+        if slug=="codex":
+            codes.update(map(ord,PROBES))
         filename=slug+('' if variable else '-'+str(weights[0]))+'.woff2'
         web_subset(f,codes,slug,filename.split('.')[0],filename)
         record["files"].append({"file":filename,"weights":weights,"samples":samples,
@@ -164,6 +210,9 @@ def collect(slug,title,files,link):
                 sequences=" ".join(SAMPLES["joined"][1]).split()
                 record["joined"]=sum(sum(pos.x_advance>0 for glyph,pos in shape(font,text))==1 for text in sequences)
             cmap=set(original.getBestCmap())
+            record["probes"]="".join(c for c in PROBES if ord(c) in cmap)
+            record["missing"]={key:"".join(dict.fromkeys(c for c in "".join(lines) if ord(c) not in cmap))
+                               for key,(_,lines,*_) in SAMPLES.items() if key not in samples}
             record["version"]={"codex":"1.1.0-rc.2","previous":"1.0.9"}.get(slug,original["name"].getDebugName(5).split(';')[0].removeprefix('Version '))
             if slug=="jbmh":
                 record["version"]="20260222"
@@ -174,6 +223,22 @@ def collect(slug,title,files,link):
     return record
 
 
+def light_shade():
+    labels={"D+":"codex","JetBrains Mono 2.304":"jetbrains","IBM Plex Mono 2.3":"plex","Source Code Pro 1.026":"source"}
+    masks=json.loads((ROOT / "site/notes/measurements.json").read_text())
+    readings={}
+    for row in csv.DictReader(masks["csv"].splitlines()):
+        source=row["face"]
+        if source in labels and (row["mode"],row["ppem"],row["height_px"],row["shade"])==("normal","28","37","U+2591"):
+            strip=base64.b64decode(masks["strips"][source])
+            light=b"".join(strip[offset:offset+68] for offset in range(0,len(strip),272))
+            readings[labels[source]]={
+                "values":[round(float(row[k]),2) for k in ["top_pct","body_pct","bottom_pct"]],
+                "alpha":base64.b64encode(light).decode()
+            }
+    return readings
+
+
 if __name__=="__main__":
     fonts={slug:collect(slug,*params) for slug,*params in FONTS}
-    (OUT/"catalog.json").write_text(json.dumps({"samples":SAMPLES,"fonts":fonts},ensure_ascii=False,separators=(",",":"))+"\n")
+    (OUT/"catalog.json").write_text(json.dumps({"samples":SAMPLES,"fonts":fonts,"probes":PROBES,"lightShade":light_shade()},ensure_ascii=False,separators=(",",":"))+"\n")
