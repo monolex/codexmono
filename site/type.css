@@ -283,7 +283,8 @@ footer .brand{font-size:21px}
   .opening{gap:18px}
   h2{font-size:42px}
   .toolbar{grid-template-columns:1fr auto;gap:5px;padding-top:6px}
-  .toolbar .select,.toolbar .view{grid-column:auto}
+  .toolbar .select{grid-column:1;grid-row:1}
+  .toolbar .view{grid-column:2;grid-row:1}
   .toolbar .slider{display:grid;grid-template-columns:90px 1fr 4ch;grid-column:span 2;gap:14px}
   .toolbar .slider output{text-align:right}
   .tester textarea{padding:17px 14px;min-height:220px}

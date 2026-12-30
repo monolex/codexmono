@@ -62,6 +62,10 @@ toggle('invert','specimen','inverse')
 
 const editor = byId('text')
 const sample = byId('sample')
+if (window.matchMedia('(max-width: 600px)').matches) {
+  byId('size').defaultValue = 16
+  editor.defaultValue = '$ build --target all\n01 src/main.ts 128ms OK\n02 src/한글.ts 102ms 완료\n03 src/中文.ts  94ms 完成\n04 src/かな.ts 114ms 完了\n✓ 4 files'
+}
 const examplesText = {
   terminal: editor.defaultValue,
   code: 'function greet(name) {\n  const hello = ["Hello", "안녕하세요", "こんにちは"];\n  return hello.map(word => word + " " + name);\n}\n\ngreet("世界");',

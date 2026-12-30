@@ -20,7 +20,7 @@ Deploy the assembled directory from the intended main commit as a separate opera
 wrangler pages deploy build/output/site --project-name codexmono --branch main --commit-hash "$(git rev-parse HEAD)"
 ```
 
-The apex domain serves the site. The www alias redirects to the same path on the apex. Confirm the desktop ZIP contains the TTF listed in [CHECKSUMS.md](CHECKSUMS.md). The public site is independent of the private research project.
+The apex domain serves the site. The Cloudflare zone rule named CodexMono www to apex redirects the www alias and preserves the request path and query. Confirm the desktop ZIP contains the TTF listed in [CHECKSUMS.md](CHECKSUMS.md). The public site is independent of the private research project.
 
 ## Changing the specimen
 
