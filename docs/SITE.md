@@ -26,7 +26,9 @@ Only the three English log samples allow system emoji fallback. Their live rows 
 
 The opening comparison measures the starting column of each separator or right border against the advance of zero. It also measures capital H and six Hangul syllables at each weight and computes the overlap of five glyph pairs at 13 pixels per em. The ten character probes describe those exact code points.
 
-The [light shade figure](https://codexmono.com/compare#edges) uses [CoreText masks](../build/data/light-shade-3x2.json) of three columns by two lines. To capture them on a Mac build host, run `swift build/shade_pair.swift` with the TTF paths for CodexMono EA Hermes, JetBrains Mono, IBM Plex Mono and Source Code Pro in that order. Save the JSON output before regenerating the comparison catalog. Both passes draw six copies into a single 51 × 74 pixel surface at weight 400 and 28 pixels per em. Only the clipped pass limits each line to its own 37 rows. Coverage comes from the displayed pixels, with the join between zero-based rows 36 and 37.
+The [shade comparison](https://codexmono.com/compare#edges) starts with selectable browser text in the four matching web fonts. The size and weight controls apply to the live text. The shared clipping control also switches the recorded figure below. The live rows use a 1.32 em line height and the six weights common to all four builds, from 200 to 700.
+
+The enlarged figure uses [CoreText masks](../build/data/light-shade-3x2.json) of three columns by two lines. To capture them on a Mac build host, run `swift build/shade_pair.swift` with the TTF paths for CodexMono EA Hermes, JetBrains Mono, IBM Plex Mono and Source Code Pro in that order. Save the JSON output before regenerating the comparison catalog. Both passes draw six copies into a single 51 × 74 pixel surface at weight 400 and 28 pixels per em. Only the clipped pass limits each line to its own 37 rows. Coverage comes from the displayed pixels, with the join between zero-based rows 36 and 37.
 
 ## Character browser
 

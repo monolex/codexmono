@@ -9,8 +9,8 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/type.css?compare=1">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <link rel="stylesheet" href="/compare.css?proof=4">
-  <script src="/compare.js?proof=4" defer></script>
+  <link rel="stylesheet" href="/compare.css?proof=5">
+  <script src="/compare.js?proof=5" defer></script>
 </head>
 <body>
 <main class="wrap compare" id="main">
@@ -94,19 +94,29 @@
   <section class="observations" id="edges">
     <div class="heading">
       <h2>Where light shade stops short</h2>
-      <p>Follow the join between two lines of ░. JetBrains Mono leaves the bottom edge empty. IBM Plex Mono and Source Code Pro leave the top edge empty. CodexMono keeps ink at both ends.</p>
+      <p>Compare the three shades with the solid block, then look for a seam between the lines. Your browser draws the first set as selectable text in each font.</p>
     </div>
+    <div class="live-controls">
+      <h3>Live text</h3>
+      <label class="slider">Size<input type="range" id="shade-size" min="11" max="28" value="14"><output for="shade-size">14px</output></label>
+      <label class="slider">Weight<input type="range" id="shade-weight" min="200" max="700" step="100" value="400"><output for="shade-weight">400</output></label>
+      <div class="options">
+        <label><input type="checkbox" id="clip-shades" aria-controls="live-shades edge-samples" checked> Clip each line</label>
+        <button type="button" id="shade-dark" aria-pressed="true" aria-label="Dark background for live shades" title="Invert live text"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+      </div>
+    </div>
+    <div id="live-shades" class="dark clipped"></div>
+    <p class="shade-hint">Each block spans three columns and two lines. Change the weight and watch the letters in LOAD. Some fonts keep the blocks fixed. Clipping affects both views.</p>
     <figure>
       <div class="shade-sheet">
         <div class="shade-bar">
-          <strong>3 columns × 2 lines</strong>
+          <strong>Enlarged light shade · 14 pt, weight 400</strong>
           <span class="edge-key">Outer edges</span>
           <span class="join-key">Line join</span>
-          <label><input type="checkbox" id="clip-shades" checked> Clip each line</label>
         </div>
         <div id="edge-samples" aria-live="polite"></div>
       </div>
-      <figcaption>Six light shades drawn together in CoreText on an M3 Pro at 14 pt, weight 400 and 2×. Each cell is 17 × 37 pixels. Turn off clipping to let neighboring lines overlap. The two join readings measure the pixel rows immediately above and below the blue ticks.</figcaption>
+      <figcaption>CoreText drew the six light shades together on an M3 Pro at 2×. In this 17 × 37 pixel cell, JetBrains Mono leaves the bottom row empty. IBM Plex Mono and Source Code Pro leave the top row empty. CodexMono keeps ink at both ends. The blue ticks mark the join.</figcaption>
     </figure>
     <p class="footnote">Coverage is the mean opacity across all 51 pixels of a row. The body average excludes five pixel rows at each end of both lines. All four fonts use the same baseline and a 1.32 em line height. <a href="/notes/terminal-blocks#context">See the complete study.</a></p>
   </section>

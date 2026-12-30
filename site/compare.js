@@ -1,5 +1,6 @@
 const el = id => document.getElementById(id)
 const list = el('proofs')
+const shadeFaces = ['codex','jetbrains','plex','source']
 const slots = ['codex','','']
 const strips = []
 const loaded = new Map()
@@ -437,8 +438,83 @@ function evidence(data) {
     el('more-probes').textContent=expand?'Show fewer builds':'Show all '+Object.keys(fonts).length+' builds'
     if (!expand) el('gaps').scrollIntoView()
   }
-  el('clip-shades').onchange=()=>drawShades(data.lightShade)
+  liveShades()
+  el('clip-shades').onchange=()=>{
+    el('live-shades').classList.toggle('clipped',el('clip-shades').checked)
+    drawShades(data.lightShade)
+  }
   drawShades(data.lightShade)
+}
+
+function liveShades() {
+  const panel=el('live-shades')
+  const size=el('shade-size')
+  const weight=el('shade-weight')
+  const pairs=[document.createElement('div'),document.createElement('div')]
+  panel.append(...pairs)
+  const specimens=shadeFaces.map((key,i)=>{
+    const group=document.createElement('div')
+    const title=document.createElement('strong')
+    title.textContent=fonts[key].name
+    const text=document.createElement('div')
+    text.className='shade-text'
+    text.setAttribute('aria-label',fonts[key].name+' live block elements and progress bar')
+    text.style.visibility='hidden'
+    for (let row=0;row<2;row++) {
+      const line=document.createElement('span')
+      line.textContent='░░░ ▒▒▒ ▓▓▓ ███'
+      text.append(line)
+    }
+    const progress=document.createElement('span')
+    progress.textContent='LOAD [████░░░░]'
+    text.append(progress)
+    group.append(title,text)
+    pairs[Math.floor(i/2)].append(group)
+    return {key,text}
+  })
+  function changeSize() {
+    panel.style.setProperty('--shade-size',size.value+'px')
+    size.nextElementSibling.value=size.value+'px'
+    size.style.setProperty('--fill',100*(size.value-size.min)/(size.max-size.min)+'%')
+  }
+  async function setFace({key,text}) {
+    const target=Number(weight.value)
+    const file=fonts[key].files.find(item=>item.weights.includes(target))
+    try {
+      const family=await loadFont(file)
+      if (target!==Number(weight.value)) return
+      text.style.fontFamily=family
+      text.style.fontWeight=target
+      text.style.visibility='visible'
+      text.parentElement.querySelector('button')?.remove()
+    } catch {
+      if (target!==Number(weight.value)) return
+      text.style.visibility='hidden'
+      const retry=document.createElement('button')
+      retry.textContent='Reload '+fonts[key].name
+      retry.onclick=()=>{retry.remove();setFace({key,text})}
+      text.parentElement.querySelector('button')?.remove()
+      text.before(retry)
+    }
+  }
+  function changeWeight() {
+    weight.nextElementSibling.value=weight.value
+    weight.style.setProperty('--fill',100*(weight.value-weight.min)/(weight.max-weight.min)+'%')
+    specimens.forEach(setFace)
+  }
+  size.oninput=changeSize
+  weight.oninput=changeWeight
+  el('shade-dark').onclick=()=>{
+    el('shade-dark').setAttribute('aria-pressed',panel.classList.toggle('dark'))
+  }
+  changeSize()
+  const observer=new IntersectionObserver(entries=>{
+    if (entries.some(entry=>entry.isIntersecting)) {
+      observer.disconnect()
+      changeWeight()
+    }
+  },{rootMargin:'300px'})
+  observer.observe(panel)
 }
 
 function drawShades({width,height,masks}) {
@@ -446,7 +522,7 @@ function drawShades({width,height,masks}) {
   const join=height/2
   const samples=el('edge-samples')
   samples.replaceChildren()
-  for (const key of ['codex','jetbrains','plex','source']) {
+  for (const key of shadeFaces) {
     const group=document.createElement('div')
     const name=document.createElement('strong')
     name.textContent=fonts[key].name
