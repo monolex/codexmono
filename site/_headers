@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/fonts/*
+  Cache-Control: public, max-age=86400
+
+/downloads/*
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=86400

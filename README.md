@@ -1,5 +1,7 @@
 # CodexMono™
 
+[CodexMono.com](https://codexmono.com/) · [Type tester](https://codexmono.com/#tester) · [Design lab](https://codexmono.com/#lab) · [Field notes](https://codexmono.com/#notes) · [Download EA Hermes](https://codexmono.com/#download)
+
 **A Philosophy of True Monospace Excellence**
 
 Version 1.0.9. A Korean syllable that is written in its letters, such as a file name made on a Mac, is drawn as the syllable in every family with Hangul. Old Hangul is left to a font that can put it together. All 12 variants share one drawing of each common text symbol, and a presentation selector can change the cell advance without enlarging the symbol. The core holds 5,174 mapped characters. [Unicode contract](docs/UNICODE-CONTRACT.md) · [Reproducible build](docs/FONT-BUILD.md) · [Changes](docs/CHANGELOG.md).

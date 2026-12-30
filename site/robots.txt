@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://codexmono.com/sitemap.xml

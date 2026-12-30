@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodexMono — A variable font for multilingual code</title>
+  <meta name="description" content="Try CodexMono, a variable monospaced font for code and terminals. Explore Latin, Hangul, Han, kana and monochrome emoji on the same grid.">
+  <meta name="theme-color" content="#2544f4">
+  <link rel="canonical" href="https://codexmono.com/">
+  <meta property="og:title" content="CodexMono — A variable font for multilingual code">
+  <meta property="og:description" content="Type your own text, balance scripts and symbols, and see how a terminal block meets the next one.">
+  <meta property="og:url" content="https://codexmono.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://codexmono.com/specimen.png">
+  <meta property="og:image:alt" content="CodexMono glyphs aligned on a blue drafting grid">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/CodexMono-1.0.9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/type.css">
+  <script src="/type.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M7.5 2v20m9-20v20M2 7.5h20m-20 9h20"/></symbol>
+  <symbol id="contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></symbol>
+  <symbol id="restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<a class="skip" href="#tester">Skip to type tester</a>
+<header class="wrap mast">
+  <a class="brand" href="#top"><img src="/mark.svg" width="32" height="32" alt="">CodexMono</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#tester">Type tester</a>
+    <a href="#lab">Design lab</a>
+    <a href="#notes">Field notes</a>
+    <a href="https://github.com/monolex/codexmono">GitHub <svg class="icon"><use href="#up"/></svg></a>
+  </nav>
+  <a class="action" href="#download"><svg class="icon"><use href="#down"/></svg>Download</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Navigation"><span></span><span></span></button>
+</header>
+<main>
+  <section class="blueprint" id="specimen" aria-label="CodexMono interactive specimen">
+    <div class="wrap proof">
+      <div class="drawing">
+        <div class="typegrid" id="typegrid" aria-live="polite">
+          <span data-unit="600" data-code="U+0041">A</span><span data-unit="600" data-code="U+0061">a</span><span class="wide" data-unit="1200" data-code="U+D55C">한</span><span class="wide" data-unit="1200" data-code="U+5B57">字</span><span class="wide" data-unit="1200" data-code="U+3042">あ</span>
+        </div>
+        <div class="plan" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="proof-tools">
+        <div class="cycle">
+          <button aria-label="Previous specimen" id="previous"><svg class="icon"><use href="#prev"/></svg></button>
+          <span id="example">Mixed scripts</span>
+          <button aria-label="Next specimen" id="following"><svg class="icon"><use href="#next"/></svg></button>
+        </div>
+        <label class="slider">Weight<input type="range" id="proof-weight" min="100" max="800" value="400"><output for="proof-weight">400</output></label>
+        <div class="view">
+          <button aria-pressed="true" id="guides"><svg class="icon"><use href="#grid"/></svg>Guides</button>
+          <button aria-pressed="false" id="invert" aria-label="Invert specimen colors" title="Invert specimen colors"><svg class="icon"><use href="#contrast"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap opening">
+    <h1>One grid for <br>many scripts.</h1>
+    <div>
+      <p>CodexMono is a variable monospace for code and terminals. A Latin letter takes one cell. A Hangul syllable, Han character or full-width kana takes two.</p>
+      <a class="text-link" href="#lab">See how the scripts fit together <svg class="icon"><use href="#drop"/></svg></a>
+    </div>
+  </div>
+  <section class="wrap tester" id="tester">
+    <div class="heading">
+      <h2>Type tester</h2>
+      <p>Try the public font, CodexMono EA Hermes 1.0.9. Choose a sample or type over it. Your text stays in this tab.</p>
+    </div>
+    <div class="toolbar">
+      <label class="select"><select id="sample" aria-label="Text sample">
+        <option value="terminal">Terminal</option><option value="code">Code</option><option value="prose">Languages</option><option value="confusable">Similar shapes</option><option value="icons">Icons and blocks</option>
+      </select><svg class="icon"><use href="#drop"/></svg></label>
+      <label class="slider">Size<input type="range" id="size" min="11" max="64" value="24"><output for="size">24px</output></label>
+      <label class="slider">Weight<input type="range" id="type-weight" min="100" max="800" value="400"><output for="type-weight">400</output></label>
+      <label class="slider">Line height<input type="range" id="leading" min="1.1" max="2" value="1.5" step=".05"><output for="leading">1.50</output></label>
+      <div class="view">
+        <button id="night" aria-label="Dark background" aria-pressed="false" title="Dark background"><svg class="icon"><use href="#contrast"/></svg></button>
+        <button id="restart" aria-label="Reset type tester" title="Reset type tester"><svg class="icon"><use href="#restore"/></svg></button>
+      </div>
+    </div>
+    <textarea id="text" aria-label="Editable CodexMono sample" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">$ build --target all
+  01  src/main.ts    128 ms   OK
+  02  src/한글.ts    102 ms   완료
+  03  src/中文.ts     94 ms   完成
+  04  src/かな.ts    114 ms   完了
+✓ 4 files</textarea>
+    <div class="under"><span id="file-info" role="status">The browser may substitute a font for unsupported characters.</span><span>100–800 wght</span></div>
+  </section>
+  <section class="studio" id="lab">
+    <div class="wrap">
+      <div class="heading">
+        <h2>Design lab</h2>
+        <p>What makes a line look even? Start with identical settings, then try our optical adjustments. These are research settings for a future cut.</p>
+      </div>
+      <div class="lab-tools">
+        <div class="choices" role="group" aria-label="Design preset">
+          <button id="plain" aria-pressed="false">Equal settings</button>
+          <button id="optical" aria-pressed="true">Optical fit</button>
+        </div>
+        <label class="slider">Text weight<input id="axis" type="range" min="100" max="800" step="100" value="400"><output for="axis">400</output></label>
+        <div class="view">
+          <button id="lab-grid" aria-pressed="true"><svg class="icon"><use href="#grid"/></svg>Grid</button>
+          <button id="blur" aria-pressed="false"><span class="dot"></span>Blur</button>
+        </div>
+      </div>
+      <div id="optics">
+        <div id="glyphs" aria-label="Latin, Hangul, Han, kana and emoji on ten cells"></div>
+        <div class="reading">
+          <div id="line" aria-label="Mixed text at reading size"></div>
+          <label class="select"><select id="body-size" aria-label="Reading size"><option value="13">13 px</option><option value="16" selected>16 px</option><option value="24">24 px</option></select><svg class="icon"><use href="#drop"/></svg></label>
+        </div>
+      </div>
+      <div class="edit-head">
+        <p id="mode" role="status">Optical fit at 400</p>
+        <button id="restore-lab"><svg class="icon"><use href="#restore"/></svg>Reset</button>
+      </div>
+      <div class="dial-list" id="dials"></div>
+      <p class="hint">Size changes the outline uniformly around its center. Each letter keeps its place. Adjust a source weight to make a custom mix, or move the text weight to recall another of the eight settings.</p>
+      <details id="numbers">
+        <summary>All eight weight settings <svg class="icon"><use href="#drop"/></svg></summary>
+        <p>The first column is the weight you would select. The others are the source weights used to draw each script in the optical study. Equal settings use the same number everywhere, up to the limits of each font.</p>
+        <div class="table-scroll">
+          <table><thead><tr><th>Text</th><th>Latin</th><th>Hangul</th><th>Han</th><th>Kana</th><th>Emoji</th></tr></thead><tbody id="scale-table"></tbody></table>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="wrap notes" id="notes">
+    <div class="heading">
+      <h2>Field notes</h2>
+      <p>Why shrink one script and add weight to another? A closer look at the measurements and the choices they left open.</p>
+    </div>
+    <div class="stories">
+      <details>
+        <summary><span class="stamp size-stamp" aria-hidden="true">한<span>字</span></span><span>Why 94% for Hangul and 90% for Han?</span><svg class="icon"><use href="#drop"/></svg></summary>
+        <div class="story">
+          <p>Our first pass matched the height of a capital letter. At 83.6% the ends lined up, but the Korean looked small in a sentence. We tried larger settings next to digits, brackets and lowercase letters. We kept the proportions of each syllable and moved all 11,172 syllables together.</p>
+          <p>At 13 px and weight 400, Hangul at 94% averaged 10.40 pixels in height in our sample. At 90%, Simplified and Traditional Han averaged 10.61 and 10.63 pixels. Each percentage refers to a different source outline. The smaller number still produced slightly taller ink.</p>
+          <p>Kana often leaves more space inside a character. We compared 96% at weight 400 with 94% at 420. Their coverage was similar. We chose the latter alongside Hangul. Set the controls to those two pairs and switch on blur to compare the color of the line.</p>
+          <p>Our <a href="/data/weight-sizes.json" download>Hangul measurements (JSON)</a> include the 94% and 96% trials. The frame records the fifth percentile of the bottom edges and the 95th percentile of the tops. We centered the group using their midpoint.</p>
+          <a class="text-link" href="#lab">Try the sizes in the lab</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="stamp stroke-stamp" aria-hidden="true">H<b>H</b></span><span>What does weight 400 weigh?</span><svg class="icon"><use href="#drop"/></svg></summary>
+        <div class="story">
+          <p>We measured representative vertical strokes across 14 monospaced faces. At the same em size, JetBrains Mono 2.304 was 31.1% heavier at 300 and 5.9% heavier at 400 than the median of the other available faces. At 700 it was 10.0% lighter. Matching lowercase x-height reduced the 400 difference to 1.2%.</p>
+          <p>The difference changes direction as the weight increases. In our study, selecting 300 calls for Latin at 230 and Hangul at 380. At 700, the pair shifts to 720 and 705. We compared settings with their numbers hidden, checking both individual stems and whole lines.</p>
+          <p>We chose the light, regular and bold anchors from those comparisons. The other settings shape the transitions. The public 1.0.9 Latin outlines still use their original weights.</p>
+          <p>In the <a href="/data/weight-english.csv" download>14-font measurements (CSV)</a>, the stem column gives the median left stroke across H, E, F, n, h and m. We sampled each letter at 13 heights with hinting off at 1,000 pixels per em. The xnorm column sets each face’s x-height to 550 before comparison.</p>
+          <a class="text-link" href="#numbers">Inspect the eight settings</a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="stamp symbol-stamp" aria-hidden="true">1<span>📁</span></span><span>When does a symbol take two cells?</span><svg class="icon"><use href="#drop"/></svg></summary>
+        <div class="story">
+          <p>A digit occupies one cell. A keycap sequence can start with that very digit and occupy two. Assigning the whole range to an emoji font would also capture ordinary digits, # and *. Private-use icons and terminal-drawn Powerline separators need their own treatment.</p>
+          <p>For the lab we restricted the Noto Emoji axis to the pictographs. We compared 898 individual emoji, starting with their median ink coverage. At the lightest and heaviest text settings, we reach the source font’s limits of 300 and 700. At 700 text weight, we chose 640 over a closer numerical match to keep the globe’s fine lines open.</p>
+          <p>In a separate shaping study we checked 3,944 fully qualified Unicode 17 emoji sequences at all eight weights. The terminal still decides whether to use its own artwork or a different presentation.</p>
+          <p>Our <a href="/data/emoji-ink.json" download>emoji measurements (JSON)</a> record coverage as the percentage of ink in an advance width by one em. The first value at each weight is the median. The original reference lines paired Latin with Hangul at 96%.</p>
+          <a class="text-link" href="#tester" id="icons-link">Try symbols from the public font</a>
+        </div>
+      </details>
+      <a class="block-story" href="/notes/terminal-blocks">
+        <span class="stamp shade-stamp" aria-hidden="true">░▒▓█</span>
+        <span>How CodexMono draws terminal blocks</span><svg class="icon"><use href="#up"/></svg>
+      </a>
+    </div>
+  </section>
+  <section id="download">
+    <div class="wrap get">
+      <div>
+        <h2>Get CodexMono</h2>
+        <p>EA Hermes 1.0.9 includes Latin, Hangul, kana, Han, Nerd Font symbols and monochrome emoji. The variable font spans weights 100 to 800.</p>
+        <a class="action" href="/downloads/CodexMono-EA-Hermes-1.0.9.zip" download><svg class="icon"><use href="#down"/></svg>Download for desktop</a>
+        <a class="secondary" href="/fonts/CodexMono-EA-Hermes-1.0.9.woff2" download><svg class="icon"><use href="#down"/></svg>Web font</a>
+        <small>Desktop ZIP includes the TTF and licenses. The web font is a WOFF2 file.</small>
+      </div>
+      <div class="install">
+        <h3>Using the font</h3>
+        <p>Unzip the download, open the TTF and install it. Restart your editor or terminal and select <strong>CodexMono EA Hermes</strong>.</p>
+        <p>For other regional and symbol sets, explore the twelve builds in the repository.</p>
+        <div class="links">
+          <a href="https://github.com/monolex/codexmono/tree/main/fonts">All variants <svg class="icon"><use href="#up"/></svg></a>
+          <a href="https://github.com/monolex/codexmono/blob/main/docs/CHECKSUMS.md">Checksums <svg class="icon"><use href="#up"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div><a class="brand" href="#top"><img src="/mark.svg" width="28" height="28" alt="">CodexMono</a><a href="https://monolex.ai">A typeface by Monolex</a></div>
+  <div><a href="/credits">Font credits and licenses</a><a href="https://github.com/monolex/codexmono">GitHub <svg class="icon"><use href="#up"/></svg></a></div>
+</footer>
+</body>
+</html>

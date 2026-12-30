@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://codexmono.com/notes/terminal-blocks">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://codexmono.com/specimen.png">
+<meta name="description" content="Drawing three nested shades, matching their visible ends and measuring what happens when a terminal tiles them. A CodexMono research note with CoreText pixels.">
+<title>How CodexMono draws terminal blocks · CodexMono Research</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112641;--blue:#174ecb;--muted:#4c6179;--line:#ccd8e4;--night:#0c1d34;--mint:#8fe4cd;--gold:#ffd07f;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#f6f8fb;color:var(--ink);font:17px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:1112px;margin:auto;padding-inline:34px}
+header,nav,.brand,.controls,footer,.export{display:flex;align-items:center;gap:22px}
+header,footer,.export{justify-content:space-between}
+header{padding-block:23px;font-size:15px}
+.brand{gap:10px;font-size:18px;font-weight:700;letter-spacing:-.6px}
+.brand span{color:var(--blue);font-weight:500}
+nav a,.brand,footer a{text-decoration:none;color:inherit}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+:focus-visible,fieldset input:focus-visible+span{outline:3px solid #cc6d11;outline-offset:4px}
+.opening{border-top:1px solid var(--line);padding:34px 0 25px}
+h1,h2,h3,figure,p,dl,dd,pre,fieldset{margin:0}
+h1,h2,h3{line-height:1.09;letter-spacing:-.042em;text-wrap:balance}
+h1{font-size:clamp(39px,4.95vw,55px);letter-spacing:-.054em;font-weight:720}
+.opening p{margin-top:16px;max-width:870px;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#334a65;letter-spacing:-.016em}
+strong{font-weight:660}
+code,pre,.figure-no,.equation,td,dd,.value{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{font-size:.9em;overflow-wrap:anywhere}
+.lab{background:var(--night);color:white;border-radius:12px;padding:20px 30px 16px;font-size:15px;font-variant-numeric:tabular-nums}
+.controls{justify-content:space-between;gap:13px;flex-wrap:wrap;border-bottom:1px solid #405067;padding-bottom:18px}
+fieldset{border:0;padding:0;display:flex;align-items:center;gap:3px;min-width:0}
+legend{float:left;margin-right:7px;padding:0;color:#c4d1e4;font-size:14px}
+label{position:relative;cursor:pointer}
+label span{display:block;border-radius:5px;padding:5px 10px;line-height:1.6;color:#d5dfef;font-weight:550}
+label input{position:absolute;opacity:0}
+label:hover span{background:#283e59}
+label input:checked+span{background:#e4ecff;color:#0e284b}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:21px 0 16px}
+.triptych>div{min-width:0;text-align:center}
+.triptych h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.window{position:relative;width:fit-content;max-width:100%;margin:16px auto}
+.window:before,.window:after{content:"";position:absolute;background:var(--gold);left:-10px;width:6px;height:2px;box-shadow:var(--right,0px) 0 var(--gold)}
+.window:before{top:calc(33.3333% - 1px)}
+.window:after{top:calc(66.6667% - 1px)}
+canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}
+.triptych dl{width:100%;max-width:245px;margin:auto;font-size:14px}
+.triptych dl div{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+dt{color:#c0d1e7}
+dd{color:white;font-size:15px}
+.triptych dl div:nth-child(1) dd{color:var(--mint)}
+.triptych dl div:nth-child(3) dd{color:var(--gold)}
+.lab figcaption{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #405067;padding-top:13px;color:#c0d1e7;font-size:14px}
+.lab figcaption span:last-child{white-space:nowrap}
+.gold{color:var(--gold)}
+.mint{color:var(--mint)}
+.guide{display:grid;grid-template-columns:1fr 2fr;gap:32px;padding:20px 0 42px;align-items:baseline}
+.guide p{font-size:16px;margin:0}
+.guide p:first-child{color:var(--muted);font-size:14px}
+.figure-no{color:var(--blue);font-size:14px;letter-spacing:-.04em;font-weight:600}
+section{display:grid;grid-template-columns:228px minmax(0,1fr);gap:44px;border-top:1px solid var(--line);padding:50px 0 57px;scroll-margin-top:16px}
+h2{font-size:clamp(29px,3vw,37px);margin:12px 0 0}
+h3{font-size:23px;margin:0 0 12px;letter-spacing:-.03em}
+.triptych h3{margin:0}
+.copy>p,.copy>h3,.copy>ol,.copy>details{max-width:710px}
+.copy>*+*{margin-top:18px}
+.copy>h3,.copy>figure{margin-top:31px}
+.copy>h3:first-child,.copy>figure:first-child{margin-top:0}
+.copy p{letter-spacing:-.005em}
+.ink{background:white;border:1px solid var(--line);border-radius:8px;padding:20px}
+.strips{display:grid;grid-template-columns:70px minmax(0,544px);align-items:center;justify-content:center;gap:12px 16px;background:#10223a;color:#fff}
+.strips b{letter-spacing:-.025em}
+.strips .labels{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;color:#cedbee;font-size:14px}
+.strips canvas{width:100%}
+.copy figcaption,small,.note,.export,footer{font-size:14px;color:var(--muted);line-height:1.55}
+.copy figcaption{margin-top:11px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:11px 8px;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{font-weight:580}
+th:first-child{text-align:left;padding-left:0}
+tr>:last-child{padding-right:0}
+thead th{font-size:14px;color:var(--muted);font-weight:500}
+tr.selected{color:#1144b6}
+tr.selected>*{font-weight:650}
+caption{text-align:left;color:var(--ink);font-weight:660;margin-bottom:7px;font-size:16px}
+.scheme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:center;color:#344c66;font-size:14px}
+.scheme svg{width:100%;display:block;margin:0 0 10px}
+.scheme b{display:block;color:var(--ink);font-size:16px}
+pre,.equation{background:#eaf0f8;border-left:3px solid #2758ba;padding:18px 20px;color:#183955;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font-size:inherit}
+.copy .note{border-left:2px solid #879ab5;padding-left:16px}
+.copy li+li{margin-top:10px}
+ol{padding-left:23px}
+li::marker{color:var(--blue);font-weight:600}
+summary{cursor:pointer;font-weight:620;color:var(--blue);line-height:1.44}
+details[open]>summary{margin-bottom:14px}
+details p+p{margin-top:13px}
+.export{flex-wrap:wrap;gap:10px}
+.download{background:var(--blue);color:white;text-decoration:none;font-weight:600;padding:10px 15px;border-radius:6px}
+.hashes{display:grid;gap:4px;font-size:13px}
+.hashes dt{color:var(--ink);font-weight:600}
+.hashes dd{color:var(--muted);font-size:12px;overflow-wrap:anywhere;margin-bottom:5px}
+footer{border-top:1px solid var(--line);padding-block:24px 35px}
+@media(max-width:960px){
+  section{grid-template-columns:185px minmax(0,1fr);gap:30px}
+  .lab{padding:18px 22px}
+  .controls{gap:10px}
+  label span{padding:4px 7px}
+  .triptych{gap:26px}
+  .triptych dl{font-size:13px}
+  dd{font-size:14px}
+}
+@media(max-width:820px){
+  header,main,footer{padding-inline:24px}
+  nav{gap:14px}
+  section,.guide{grid-template-columns:minmax(0,1fr);gap:17px}
+  section{padding:34px 0 40px}
+  h2{margin:6px 0 0;font-size:32px}
+  .opening{padding:30px 0 22px}
+  .guide{padding-bottom:30px;gap:10px}
+  .controls fieldset:last-child{margin-right:auto}
+  .lab figcaption{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:640px){
+  header,main,footer{padding-inline:18px}
+  header{padding-block:16px}
+  nav a:not(:last-child){display:none}
+  .brand{gap:7px;font-size:16px}
+  h1{font-size:clamp(27px,9vw,39px)}
+  body{font-size:16px}
+  .lab{margin-inline:-8px;padding:16px 12px 14px;border-radius:8px}
+  .controls{display:grid;grid-template-columns:1fr;gap:7px;padding-bottom:13px}
+  .controls fieldset{width:100%}
+  legend{min-width:58px;font-size:13px;margin-right:3px}
+  label span{font-size:14px;padding:4px 9px}
+  .triptych{gap:14px;padding:16px 0 10px}
+  .triptych h3{font-size:14px}
+  .triptych dl div{display:block;line-height:1.4;margin-top:7px}
+  .triptych dt{font-size:12px}
+  .triptych dd{font-size:clamp(11px,3.3vw,14px)}
+  .window{margin:14px auto}
+  .window:before,.window:after{width:4px;left:-6px}
+  .lab figcaption{display:block;font-size:13px}
+  .lab figcaption span:last-child{display:block;margin-top:5px}
+  .ink{padding:14px 10px}
+  .strips{grid-template-columns:38px minmax(0,1fr);gap:10px;font-size:13px}
+  .strips .labels{font-size:12px}
+  .scheme{gap:10px;font-size:12px}
+  .scheme b{font-size:13px}
+  pre,.equation{font-size:13px;padding:13px}
+  th,td{padding:9px 3px;font-size:12px}
+  thead th{font-size:12px}
+  footer{font-size:12px;gap:12px}
+}
+@media print{
+  @page{margin:15mm}
+  body{font-size:10.5pt;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  header,main,footer{padding-inline:0}
+  nav,.download,footer a,fieldset label:has(input:not(:checked)){display:none}
+  section{display:block;padding:20px 0}
+  h1{font-size:34pt}
+  h2{font-size:19pt;margin-bottom:16px}
+  h3{font-size:15pt}
+  .lab{padding:15px 18px;margin:auto}
+  .controls{display:flex}
+  .controls fieldset{width:auto}
+  .triptych{gap:24px}
+  .triptych dl div{display:flex}
+  .opening{padding:15px 0}
+  .opening p{font-size:13pt}
+  .guide{padding:12px 0;gap:8px}
+  .guide p{font-size:10pt}
+  h2,h3,section>div:first-child,.figure-no,caption{break-after:avoid}
+  figure,table,pre,details,.equation{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="/#notes">
+    <img src="/mark.svg" width="28" height="28" alt="">
+    <b>CodexMono <span>Field notes</span></b>
+  </a>
+  <nav aria-label="Article"><a href="#geometry">Geometry</a><a href="#drawing">Pattern</a><a href="#renderer">Renderer</a><a href="#recipe">Reproduce</a></nav>
+</header>
+<main>
+<div class="opening">
+  <h1>How CodexMono draws terminal blocks</h1>
+  <p>Light shade looked short beside a solid block. Matching their heights revealed two more problems. At 14 pt on a 2× display, we found a gap of 0.2 pixels between cells and an overlap of 4.72 pixels between lines.</p>
+</div>
+<figure class="lab" aria-label="Three CoreText renderings of the D+ prototype">
+  <div class="controls" id="controls">
+    <fieldset><legend>Shade</legend>
+      <label><input type="radio" name="shade" value="0"><span>Light</span></label>
+      <label><input type="radio" name="shade" value="1" checked><span>Medium</span></label>
+      <label><input type="radio" name="shade" value="2"><span>Dark</span></label>
+    </fieldset>
+    <fieldset><legend>Size (pt)</legend>
+      <label><input type="radio" name="size" value="13"><span>13</span></label>
+      <label><input type="radio" name="size" value="14" checked><span>14</span></label>
+      <label><input type="radio" name="size" value="15"><span>15</span></label>
+      <label><input type="radio" name="size" value="16"><span>16</span></label>
+    </fieldset>
+    <fieldset><legend>Line (em)</legend>
+      <label><input type="radio" name="line" value="132" checked><span>1.32</span></label>
+      <label><input type="radio" name="line" value="135"><span>1.35</span></label>
+      <label><input type="radio" name="line" value="140"><span>1.40</span></label>
+    </fieldset>
+  </div>
+  <div class="triptych" id="panels">
+    <div><h3>Font only</h3><div class="window"><canvas aria-label="D+ centered in each cell"></canvas></div><dl></dl></div>
+    <div><h3>Fit width</h3><div class="window"><canvas aria-label="D+ scaled to the integer width"></canvas></div><dl></dl></div>
+    <div><h3>Fit + clip</h3><div class="window"><canvas aria-label="D+ fitted and clipped to each line"></canvas></div><dl></dl></div>
+  </div>
+  <figcaption><span>CoreText on M3 Pro at 2×. <b class="gold">Ticks</b> mark the two line breaks. <b class="mint">Side error</b> measures vertical seams.</span><span id="dimensions"></span></figcaption>
+</figure>
+<div class="guide">
+  <p><span class="figure-no">Fig. 1</span>　Three lines of the same D+ glyph. The two panels on the right use experimental renderer changes. D+ is a research font.</p>
+  <p id="reading" aria-live="polite">At 14 pt and 1.32 em the vertical stripes fade when the shade fits the cell. Clipping each line then removes the bright bands. Switch to 1.40 em to see the limit.</p>
+</div>
+<noscript>The text and measurement tables are available offline. Enable JavaScript to draw the embedded CoreText masks and select a different size.</noscript>
+<section id="geometry">
+  <div><span class="figure-no">01 / Geometry</span><h2>The missing row</h2></div>
+  <div class="copy">
+    <p>Start with <strong>░▒▓█</strong>. In Unicode these are <a href="https://www.unicode.org/charts/PDF/U2580.pdf">Block Elements</a>. We used the solid block (U+2588) as a ruler for light, medium and dark shade (U+2591–2593). Each character advances the cursor by exactly one cell.</p>
+    <figure>
+      <div class="ink strips" id="strip">
+        <span></span><div class="labels"><span>Light</span><span>Medium</span><span>Dark</span><span>Solid</span></div>
+        <b>RC.1</b><canvas aria-label="RC.1 light shade has a blank last pixel row"></canvas>
+        <b>D</b><canvas aria-label="D reaches both edges with faint end rows"></canvas>
+        <b>D+</b><canvas aria-label="D+ brings both end rows close to the middle density"></canvas>
+      </div>
+      <figcaption><span class="figure-no">Fig. 2</span>　The same 17 × 37 px cell, four repeats per shade, at 14 pt and 2×. Look at the lower left of each strip. The solid block stays unchanged.</figcaption>
+    </figure>
+    <p>CodexMono uses 1,000 units per em. Its nominal block spans 600 × 1,350 units, centered at y = 360 with positive y pointing up. The solid rectangle extends 25 units beyond each side and 70 beyond each end so adjacent solids can meet. Its ink spans 650 units while its advance remains 600.</p>
+    <p>In 1.1.0-rc.1, light shade filled 55 of 220 positions on a 10 × 22 grid. The total area was exactly 25% of the nominal block. Yet the leftmost column and bottom row were empty. Its bottom stopped 61 units inside the cell and the solid reached 70 beyond it. <strong>That put the two bottoms 131 units apart</strong>, or 3.67 device pixels at 28 pixels per em before clipping.</p>
+    <table>
+      <caption>Outline bounds in font units</caption>
+      <thead><tr><th>Design</th><th>Left … right</th><th>Bottom … top</th><th>Height</th></tr></thead>
+      <tbody>
+        <tr><th>RC.1 ░</th><td>60 … 600</td><td>−254 … 1035</td><td>1,289</td></tr>
+        <tr><th>RC.1 ▒▓</th><td>0 … 600</td><td>−315 … 1035</td><td>1,350</td></tr>
+        <tr class="selected"><th>D and D+ ░▒▓</th><td>0 … 600</td><td>−385 … 1105</td><td>1,490</td></tr>
+        <tr><th>All versions █</th><td>−25 … 625</td><td>−385 … 1105</td><td>1,490</td></tr>
+      </tbody>
+    </table>
+    <p>We extended the three shades to the solid’s top and bottom. Extending them sideways like the solid would pile up ink between letters. We kept the width at 600 and changed how the dots fill it.</p>
+  </div>
+</section>
+<section id="drawing">
+  <div><span class="figure-no">02 / Pattern</span><h2>One grid for all three shades</h2></div>
+  <div class="copy">
+    <p>We tried checkerboards, continuous diagonals and short diagonals that change phase. The initial sweep covered 256 settings, or 247 distinct sets of outlines. The design we called <strong>D</strong> divides the extended rectangle into 28 columns and 64 rows. Each row contains the same number of marked positions, including the first and last.</p>
+    <figure>
+      <div class="ink scheme" id="pattern"></div>
+      <figcaption><span class="figure-no">Fig. 3</span>　A 12 × 8 excerpt before edge adjustment. Each step keeps all earlier marks. Blue shows what the next threshold adds. These are design positions, independent of the screen’s pixel grid.</figcaption>
+    </figure>
+    <h3>Assign a rank to each position</h3>
+    <p>Count columns <var>i</var> from the left and rows <var>j</var> from the bottom, starting at zero. Begin with a four-step diagonal. Alternate its phase by two steps across neighboring 4 × 4 tiles. That interrupts long streaks in the light and dark shades. Medium keeps its checkerboard.</p>
+    <pre><code>phase = (i - j) % 4
+phase = (phase + 2 * ((i // 4 + j // 4) % 2)) % 4
+rank  = [0, 2, 1, 3][phase]
+paint = rank &lt; level</code></pre>
+    <p>Use floor division and a nonnegative remainder. Set <code>level</code> to 1, 2 or 3. Each group of four columns contains every rank once. Seven groups give 7, 14 or 21 marks per row. The 25%, 50% and 75% targets describe the grid before we adjust the edges.</p>
+    <h3>Turn marks into outlines</h3>
+    <p>Round each boundary once with <code>Q(t) = floor(t + 0.5)</code>. Sharing boundaries between neighbors avoids errors from accumulating rounded widths. Use <code>i = 0…28</code> and <code>j = 0…64</code> for the boundaries.</p>
+    <pre><code>X(i) = Q(600 × i / 28)
+Y(j) = Q(−385 + 1490 × j / 64)
+depth = min(j, 63 − j)</code></pre>
+    <p>For the 54 interior rows, merge consecutive marked positions into one rectangle per run. Within five rows of either end, draw each mark separately. Keep its full height, center it horizontally and adjust its width using the profile below.</p>
+    <pre><code>L, R = X(i), X(i + 1)
+widths = [55, 55, 20, 100, 100]
+gap = (R − L) × (100 − widths[depth]) / 200
+left, right = Q(L + gap), Q(R − gap)
+bottom, top = Y(j), Y(j + 1)</code></pre>
+    <p class="note">Apply these widths only at depths 0 through 4. With D+, the three glyphs contain 448, 896 and 614 contours. Their filled areas are 211,492, 422,984 and 634,476 square font units. These counts let another designer check the outlines before rendering.</p>
+  </div>
+</section>
+<section id="edges">
+  <div><span class="figure-no">03 / Edges</span><h2>Why equal heights still looked uneven</h2></div>
+  <div class="copy">
+    <p>Our first measure counted a row once it reached half the target coverage. D passed. In an uncropped 28 px/em rendering, all four characters measured 42 pixels tall. The faint ends were still visible next to white. We changed the question. <strong>How much ink survives in the first and last visible pixel rows?</strong></p>
+    <table>
+      <caption>Light shade in one 17 × 37 px cell at 14 pt, 2×</caption>
+      <thead><tr><th>Outline</th><th>First row</th><th>Body</th><th>Last row</th></tr></thead>
+      <tbody>
+        <tr><th>RC.1</th><td>49.41%</td><td>24.68%</td><td>0.00%</td></tr>
+        <tr><th>D</th><td>16.45%</td><td>24.67%</td><td>16.54%</td></tr>
+        <tr class="selected"><th>D+</th><td>24.68%</td><td>24.67%</td><td>24.71%</td></tr>
+      </tbody>
+    </table>
+    <p>At that size the outline extends 2.36 device pixels beyond each end of the cell. Each design row is about 0.65 pixels tall. The first visible pixel therefore samples marks several rows in from the tip. D narrowed those marks to reduce overlap, leaving about two thirds of the body’s coverage at each end.</p>
+    <figure>
+      <div class="ink" id="profiles">
+        <svg viewBox="0 0 640 198" role="img" aria-label="The outer five rows of D and D plus, aligned with the cell edge and the first visible pixel"></svg>
+      </div>
+      <figcaption><span class="figure-no">Fig. 4</span>　Width of a marked position at each depth, shown on a common scale. The gold band locates the first visible device pixel at 14 pt. Fractional widths precede the final rounding to font units.</figcaption>
+    </figure>
+    <p>For <strong>D+</strong> we narrowed the three outermost rows and restored the next two to full width. We applied the same profile at both ends. At 13 and 14 pt only the first and last pixel rows changed in a single line. At 15 pt two rows changed at each end.</p>
+    <h3>How we chose the five widths</h3>
+    <p>We compared D and a full-width control with 90 profiles of the form [a, a, b, c, d]. We required both visible ends to stay within 0.10 percentage points of the body for all three shades at 13, 14 and 15 pt on a 2× display. That tolerance was a design choice. Ten of 92 profiles qualified.</p>
+    <details><summary>Recreate the 90 profiles</summary><p>Take the Cartesian product in the order shown, with d changing fastest. Number the results p00 through p89. Each number gives a percentage of the original width.</p>
+      <pre>a ∈ {10, 30, 55}      b ∈ {20, 45, 65}
+c ∈ {45, 65, 80, 95, 100}      d ∈ {90, 100}</pre>
+    </details>
+    <p>For each survivor we averaged absolute seam errors across eight sizes, two pixel densities and three shades, separately at each line height. We chose the smallest of the ten worst averages. Profile <code>p69</code> won, with a maximum end error of 0.043 percentage points.</p>
+    <table>
+      <caption>Mean absolute seam error in the original five-line sweep</caption>
+      <thead><tr><th>Outside → inside (%)</th><th>1.32 em</th><th>1.35 em</th><th>1.40 em</th></tr></thead>
+      <tbody>
+        <tr><th>D　90 · 65 · 65 · 65 · 65</th><td>4.41 pp</td><td>3.51 pp</td><td>3.35 pp</td></tr>
+        <tr class="selected"><th>D+　55 · 55 · 20 · 100 · 100</th><td>8.85 pp</td><td>4.62 pp</td><td>6.00 pp</td></tr>
+      </tbody>
+    </table>
+    <p><strong>D still wins on this measure.</strong> A long field of stacked blocks and an isolated progress bar reward different shapes. We chose D+ for the ends of a single line. That choice made it important to understand what happens when a renderer paints the next line.</p>
+  </div>
+</section>
+<section id="renderer">
+  <div><span class="figure-no">04 / Renderer</span><h2>Two seams, two causes</h2></div>
+  <div class="copy">
+    <h3>Across the line, fit the actual cell</h3>
+    <p>At 14 pt on a 2× display, an em spans 28 pixels. A 600-unit advance becomes 16.8 pixels in a 17-pixel cell. Centering leaves 0.1 pixel on each side. Two adjacent edges therefore lose 0.2 pixel of coverage width. At 16 pt the sign reverses.</p>
+    <table>
+      <caption>Medium shade at 2×, line height 1.32 em</caption>
+      <thead><tr><th>Size</th><th>Width → cell</th><th>Side mean</th><th>+4 units per side</th><th>Fit width</th></tr></thead>
+      <tbody>
+        <tr><th>13 pt</th><td>15.6 → 16</td><td>40.04%</td><td>45.25%</td><td>50.09%</td></tr>
+        <tr class="selected"><th>14 pt</th><td>16.8 → 17</td><td>45.05%</td><td>50.14%</td><td>50.08%</td></tr>
+        <tr><th>15 pt</th><td>18.0 → 18</td><td>50.03%</td><td>52.88%</td><td>50.03%</td></tr>
+        <tr><th>16 pt</th><td>19.2 → 19</td><td>52.30%</td><td>55.59%</td><td>50.07%</td></tr>
+      </tbody>
+    </table>
+    <p>Adding four units to each side works nicely at 14 pt. The same change produces a bright line at 15 pt. Instead, for a cell of width <var>W</var> and <var>p</var> pixels per em, we drew the shade from the left cell edge at horizontal scale <strong>W / (0.6p)</strong>. That is 101.19% at 14 pt. We left the grid, letters, vertical scale and solid block alone.</p>
+    <p>Across 16 pixel sizes and three shades at 1.32 em, mean absolute side error fell from <strong>4.36 to 0.14 percentage points</strong>. The number averages the two sides first. For fitted light shade at 14 pt the individual sides were 24.12% and 25.84%. A good average can still hide a fine texture.</p>
+    <h3>Between lines, paint each pixel once</h3>
+    <p>At the same size the shade spans 1.49 × 28 = 41.72 pixels vertically. The lines are 37 pixels apart. That leaves a 4.72 pixel region where two outlines can contribute to the same pixel. For the same foreground on a transparent background, <a href="https://www.w3.org/TR/compositing-1/#porterduffcompositingoperators_srcover">source-over compositing</a> combines two alpha values as <code>a + b − ab</code>. Two half-covered samples make 75% at that pixel. The mean across the row depends on the actual pattern.</p>
+    <table>
+      <caption>Three lines of medium shade at 14 pt, 2×, 1.32 em</caption>
+      <thead><tr><th>Drawing method</th><th>Body</th><th>Peak at joins</th><th>Rise</th></tr></thead>
+      <tbody>
+        <tr><th>D+ centered</th><td>49.45%</td><td>62.47%</td><td>13.02 pp</td></tr>
+        <tr><th>Fit width</th><td>50.08%</td><td>63.11%</td><td>13.03 pp</td></tr>
+        <tr class="selected"><th>Fit + clip</th><td>50.08%</td><td>50.15%</td><td>0.07 pp</td></tr>
+      </tbody>
+    </table>
+    <p>We clipped each line to its own integer pixel interval. In all 40 pixel-size and line-height combinations, the resulting three-line mask matched three copies of the single-line mask byte for byte.</p>
+    <p><strong>Clipping also preserves weak ends.</strong> Increase line height to 1.40 em at 14 pt and the cell grows to 39 pixels. It exposes thinner marks. The two rows at the join fall to 26.55% and 26.11% against a 50.09% body. <a href="#controls">Try that setting in Fig. 1</a> before choosing a profile.</p>
+  </div>
+</section>
+<section id="overlap">
+  <div><span class="figure-no">05 / Overlap</span><h2>What a fixed pattern can guarantee</h2></div>
+  <div class="copy">
+    <p>Could pure black and white pixels solve the problem? Consider a separate experiment with opaque dots, transparent gaps, one foreground color and integer placement. Painting two masks is a set union. Suppose B has at least as many dots as A in the overlap.</p>
+    <div class="equation">|A ∪ B| = |B| + |A ∖ B|</div>
+    <p>The result stays at B’s coverage exactly when every dot in A is already in B. Two equally dense masks must coincide. With unequal coverage the union can never land strictly between the two inputs. Changing the three target percentages cannot change this rule.</p>
+    <figure>
+      <div class="ink scheme" id="binary"></div>
+      <figcaption><span class="figure-no">Fig. 5</span>　Each 8 × 4 overlap starts with 16 dark dots. Blue marks additional dots from the second pass. Moving a checkerboard by one row fills all 32 positions. Vertical stripes keep the same 16.</figcaption>
+    </figure>
+    <h3>Why vertical stripes are special</h3>
+    <p>Take a fixed binary mask of width <var>W</var> and height <var>H</var>. Count its occupied pixels <var>N</var> and its separate vertical runs <var>R</var>. Keep the horizontal origin fixed. A guarantee for every integer vertical shift must include a shift of one pixel, which overlaps <var>H − 1</var> rows.</p>
+    <p>Each run gains exactly one pixel in the union. The change in coverage over the entire combined rectangle is</p>
+    <div class="equation">(N + R) / [W(H + 1)] − N / (WH)<br>= (HR − N) / [WH(H + 1)] ≥ 0.</div>
+    <p>Every run is at most H pixels long. Equality requires each occupied column to run the full height. Conversely, if every row is identical, shifting vertically preserves the pattern. Nest the columns from light to dark and mixed shades also keep the denser input. The cost is visible striping, especially when an odd cell width breaks the rhythm.</p>
+    <details>
+      <summary>Does the same result hold inside the overlap alone?</summary>
+      <p>Yes, for H ≥ 2. Let F count fully occupied columns. In a full column, shifting one pixel leaves H − 1 dots in the overlap. In every other column pick an empty position. Map each dot above it to the adjacent pair immediately below that dot, and each dot below it to the pair immediately above. These pairs are distinct and all survive the union.</p>
+      <p>The overlap therefore contains at least N − F dots. Its increase over the original coverage is at least <code>(N − HF) / [WH(H − 1)]</code>. Any partly filled column makes that positive.</p>
+    </details>
+    <h3>Two ways to relax the requirement</h3>
+    <p><strong>Limit overlap.</strong> Repeat an identical row at both ends for three rows and nest the shades. We saw no excess in 768 cases with one to three overlapping rows. At four rows, 88 of 256 cases exceeded the denser input on at least one row.</p>
+    <p><strong>Give the renderer control of the pattern origin.</strong> Look up the rank at the same absolute screen coordinate for both draws. We recorded zero excess in 181,408 overlapping one-bit trials with straight and interrupted diagonals. Both draws need a shared pixel grid and rank function. Antialiased D+ outlines sit outside this proof.</p>
+  </div>
+</section>
+<section id="context">
+  <div><span class="figure-no">06 / Context</span><h2>How other fonts behave in this grid</h2></div>
+  <div class="copy">
+    <p>We drew six fonts at weight 400 in the same cells. All four characters were present in each font and advanced by 0.60 em. We used each font’s own outlines, with no width fitting or per-line clip. The grid and baseline came from CodexMono. Other applications may choose different metrics for these faces.</p>
+    <table>
+      <caption>Mean errors in percentage points, 13–15 pt at 2×</caption>
+      <thead><tr><th>Face</th><th>Ends</th><th>Sides</th><th>Line joins</th></tr></thead>
+      <tbody>
+        <tr><th>CodexMono RC.1</th><td>16.488</td><td>5.050</td><td>21.878</td></tr>
+        <tr><th>CodexMono D</th><td>15.683</td><td>5.041</td><td>14.073</td></tr>
+        <tr class="selected"><th>CodexMono D+</th><td>0.031</td><td>5.041</td><td>11.387</td></tr>
+        <tr><th>JetBrains Mono 2.304</th><td>19.020</td><td>5.057</td><td>19.723</td></tr>
+        <tr><th>IBM Plex Mono 2.3</th><td>20.114</td><td>7.526</td><td>20.589</td></tr>
+        <tr><th>Source Code Pro 1.026</th><td>36.744</td><td>6.817</td><td>29.438</td></tr>
+      </tbody>
+    </table>
+    <p>D+ holds its ends particularly well in the cells we tuned it for. Its side error is almost the same as JetBrains Mono’s. And the average hides reversals. At 14 pt on medium shade alone, JetBrains Mono’s line-join error is 1.21 points against 13.02 for unassisted D+.</p>
+    <figure>
+      <div class="ink strips" id="peers">
+        <span></span><div class="labels"><span>Light</span><span>Medium</span><span>Dark</span><span>Solid</span></div>
+        <b>D+</b><canvas aria-label="CodexMono D+ sample"></canvas>
+        <b>JB</b><canvas aria-label="JetBrains Mono sample"></canvas>
+        <b>IBM</b><canvas aria-label="IBM Plex Mono sample"></canvas>
+        <b>SCP</b><canvas aria-label="Source Code Pro sample"></canvas>
+      </div>
+      <figcaption><span class="figure-no">Fig. 6</span>　D+, JetBrains Mono, IBM Plex Mono and Source Code Pro at 14 pt. Each error compares a face with its own interior. The table says nothing about preferred texture, overall brightness or performance in a font’s native line box.</figcaption>
+    </figure>
+    <h3>Check which part of the terminal draws the block</h3>
+    <p>In our Ghostty 1.4.0 sessions on macOS and Linux, <code>ghostty +show-face --string='░▒▓█'</code> selected built-in drawings for all four characters. Its <a href="https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/font/sprite/draw/block.zig#L72-L81">block renderer</a> uses a full-cell rectangle with <a href="https://github.com/ghostty-org/ghostty/blob/v1.4.0/src/font/sprite/draw/common.zig#L42-L49">alpha values</a> of 64, 128, 192 and 255. Changing the font outline cannot affect that path.</p>
+    <p>We used the display profile when comparing a screenshot to a browser swatch. The captured device values 56, 117 and 184 mapped to sRGB 64, 128 and 192. The figures here instead show mask bytes directly as gray levels. Coverage, display luminance and perceived brightness are three different measurements.</p>
+  </div>
+</section>
+<section id="recipe">
+  <div><span class="figure-no">07 / Methods</span><h2>Reproduce the measurements</h2></div>
+  <div class="copy">
+    <p>We started with a research build of CodexMono EA Hermes, 1.1.0-rc.1. To reproduce the shapes independently, use a 1,000-unit em. Draw U+2588 as the rectangle in <a href="#geometry">section 01</a> and the shades using the <a href="#drawing">drawing recipe</a>. Keep a 600-unit advance and use the leftmost outline coordinate as the left side bearing. The fitted and clipped samples use the same D+ font file.</p>
+    <ol>
+      <li><strong>Set the cell.</strong> At <var>p</var> pixels per em, round to <code>W = Q(0.6p)</code> and <code>H = Q(lp)</code> for line height <var>l</var> in em. Use an upward y-axis. For line <var>r</var> put the baseline at <code>rH + H/2 − 0.36p</code>. The 13–15 pt cells at 2× and 1.32 em were measured on an M3 Pro. Other cells in Fig. 1 use the formula.</li>
+      <li><strong>Render.</strong> Draw eight copies of each of ░▒▓█ in that order on a transparent 8-bit Core Graphics alpha surface, 32 cells wide. Use CoreText at weight 400, antialiasing and subpixel positioning on, smoothing and subpixel quantization off. Capture one line and three lines separately.</li>
+      <li><strong>Position.</strong> For column <var>c</var>, put the glyph origin at <code>x = cW + (W − 0.6p)/2</code> to center its advance. For fitting use origin <code>cW</code> with x scale <code>W/(0.6p)</code> on shades alone. For clipping bound each draw to <code>[rH, (r+1)H)</code>. Keep the outer bitmap bounds fixed in all modes.</li>
+      <li><strong>Sample.</strong> For each shade use the middle six copies. Convert alpha to percent by dividing each byte by 2.55. Exclude five pixel rows at the top and five at the bottom. The body is the mean of all columns in the remaining rows. End error is the larger absolute difference between the body and either outermost row mean.</li>
+      <li><strong>Measure the sides.</strong> Within the same body rows, average the first and last columns of each cell together. Subtract the mean of the other columns. The signed result is the side error in Fig. 1. The comparison table uses its absolute value.</li>
+      <li><strong>Measure the joins.</strong> Average across each pixel row of the three-line image. Sample three rows on either side of both breaks, twelve in total. Compare with the body of the first line. Fig. 1 gives the range across the joins. The comparison table uses the largest absolute departure, then averages each metric over three sizes and three shades.</li>
+    </ol>
+    <p class="note">The earlier five-line selection sweep in section 03 compares the mean at a boundary with the mean across two interior lines. It uses the center three of seven repeats at 11, 12, 13, 14, 15, 16, 18 and 20 pt at 1× and 2×. The three-line method above captures peaks that the earlier average can smooth out.</p>
+    <div class="export"><a class="download" id="csv" download="block-measurements.csv">Download 405 measurements ↓</a><span>CSV · percentages and percentage points (pp)</span></div>
+    <p class="note">The CSV contains 360 D+ records across 40 distinct pixel-size and height pairs, three drawing methods and three shades. Five comparison faces add 45 records. Some line heights round to the same cell. The 1.32 em subset uses height Q(1.32p). All graphics and the CSV travel with this file.</p>
+    <details>
+      <summary>Font files and SHA-256 fingerprints</summary>
+      <dl class="hashes" id="hashes"></dl>
+    </details>
+    <p>The <a href="https://github.com/monolex/codexmono/tree/main/site/notes">figure data</a> includes the displayed CoreText masks as base64-encoded alpha bytes. In each stack the pixels run left to right and top to bottom, six cells wide and three lines high. The file also contains the CSV and the fingerprints of the six inputs.</p>
+    <p><strong>Design decision.</strong> Keep D+ for the single-line prototype. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height. The font and application releases are unchanged.</p>
+  </div>
+</section>
+</main>
+<footer><a href="/#notes">More from CodexMono</a><span>30 December 2026</span><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="masks">
+</script>
+<script>
+const el = id => document.getElementById(id)
+const data = JSON.parse(el('masks').textContent)
+const records = data.csv.trim().split('\n').slice(1).map(line => line.split(','))
+const percent = n => Number(n).toFixed(2) + '%'
+const setting = name => Number(document.querySelector('input[name="' + name + '"]:checked').value)
+
+function paint(canvas, bytes, width, height, visible) {
+  const raw = atob(bytes)
+  const start = (width - visible) / 2
+  canvas.width = visible
+  canvas.height = height
+  const ctx = canvas.getContext('2d')
+  const img = ctx.createImageData(visible, height)
+  for (let y=0; y<height; y++) {
+    for (let x=0; x<visible; x++) {
+      const v = raw.charCodeAt(y*width + start + x)
+      const i = 4*(y*visible + x)
+      img.data[i] = img.data[i+1] = img.data[i+2] = v
+      img.data[i+3] = 255
+    }
+  }
+  ctx.putImageData(img,0,0)
+}
+
+function display() {
+  const p = setting('size') * 2, tone = setting('shade'), pitch = setting('line')
+  const w = Math.round(0.6*p), h = Math.round(p*pitch/100)
+  const panels = el('panels').children
+  const room = panels[0].clientWidth - 10
+  const count = room >= 12*w ? 6 : room >= 8*w ? 4 : 2
+  const zoom = Math.min(2, Math.max(1, Math.floor(room/(count*w))))
+  const stats = ['normal','fit','clip'].map((mode, i) => {
+    const r = records.find(row => row[0]==='D+' && row[1]===mode && +row[2]===p && +row[4]===h && row[5]==='U+259'+(tone+1))
+    const panel = panels[i], box = panel.querySelector('.window')
+    const canvas = panel.querySelector('canvas')
+    paint(canvas, data.stacks[[p,h,mode].join('-')][tone], 6*w, h*3, count*w)
+    canvas.style.width = count*w*zoom + 'px'
+    box.style.setProperty('--right', box.offsetWidth + (window.innerWidth <= 640 ? 8 : 14) + 'px')
+    const delta = Number(r[12]).toFixed(2)
+    const sign = Number(delta)===0 ? '0.00' : delta.replace('-', '−')
+    const range = Number(r[14]).toFixed(2) + '–' + percent(r[15])
+    const values = [['Side error', sign + ' pp'], ['Body', percent(r[13])], ['At joins', range]]
+    panel.querySelector('dl').innerHTML = values.map(([k,v]) => '<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
+    return r
+  })
+  el('dimensions').textContent = w+' × '+h+' px per cell · '+zoom+'× view'
+  const diff = w - 0.6*p
+  const across = Math.abs(diff)<0.01 ? 'The shade already fits the cell width.' : 'The shade is '+Math.abs(diff).toFixed(1)+' px '+(diff>0?'narrower':'wider')+' than its cell.'
+  const tail = pitch===132 ? 'Try 1.40 em to see what the clip exposes.' : 'Compare the end rows at 1.32 em.'
+  el('reading').textContent = across+' The outlines overlap by '+(p*1.49-h).toFixed(2)+' px vertically. After fitting, clipping changes the largest departure at a join from '+Number(stats[1][16]).toFixed(2)+' to '+Number(stats[2][16]).toFixed(2)+' pp. '+tail
+}
+
+function tiles(container, titles, subheads, cols, rows, fill) {
+  titles.forEach((title, i) => {
+    let marks = ''
+    for (let j=0; j<rows; j++) {
+      for (let x=0; x<cols; x++) {
+        const ink = ['#e5ebf2','#102641','#3373ed'][fill(i,x,j)]
+        marks += '<rect x="'+x*10+'" y="'+(rows-1-j)*10+'" width="9.2" height="9.2" fill="'+ink+'"/>'
+      }
+    }
+    const part = document.createElement('div')
+    part.innerHTML = '<svg aria-hidden="true" viewBox="0 0 '+cols*10+' '+rows*10+'">'+marks+'</svg><b>'+title+'</b>'+subheads[i]
+    el(container).append(part)
+  })
+}
+
+function profiles() {
+  const start = 115, step = 90
+  const x = start + step*2.36*64/41.72, band = step*64/41.72
+  let paths = '<rect x="'+x+'" y="25" width="'+band+'" height="165" fill="#ffedc9"/><path d="M'+x+' 22v58m0 29v54" stroke="#c1811d" stroke-dasharray="3 3" stroke-width="2"/>'
+  paths += '<g fill="#435a75" font-size="15"><text x="4" y="16">Outside</text><text x="636" y="16" text-anchor="end">Inside</text><text x="'+(x+band/2)+'" y="16" text-anchor="middle">First pixel</text></g>'
+  const sizes = [[90,65,65,65,65],[55,55,20,100,100]]
+  sizes.forEach((values,i) => {
+    const y = 39 + 82*i, ink = i ? '#174ecb' : '#4c6179'
+    paths += '<text x="20" y="'+(y+24)+'" font-size="23" font-weight="600" fill="'+ink+'">'+(i?'D+':'D')+'</text>'
+    values.forEach((width,j) => {
+      const cx = start + step*(j+.5)
+      paths += '<rect x="'+(cx-36)+'" y="'+y+'" width="72" height="36" fill="none" stroke="#bccbdc"/>'
+      paths += '<rect x="'+(cx-.36*width)+'" y="'+y+'" width="'+(.72*width)+'" height="36" fill="'+ink+'"/>'
+      paths += '<text x="'+cx+'" y="'+(y+58)+'" text-anchor="middle" font-size="17" fill="'+ink+'">'+width+'%</text>'
+    })
+  })
+  el('profiles').querySelector('svg').innerHTML = paths
+}
+
+function strips(id, labels) {
+  const canvases = el(id).querySelectorAll('canvas')
+  labels.forEach((name, i) => paint(canvases[i],data.strips[name],272,37,272))
+}
+
+display()
+el('controls').addEventListener('change',display)
+window.addEventListener('resize',display)
+strips('strip',['RC.1','D','D+'])
+strips('peers',['D+','JetBrains Mono 2.304','IBM Plex Mono 2.3','Source Code Pro 1.026'])
+profiles()
+tiles('pattern',['Light','Medium','Dark'],['7 of 28 per row','14 of 28 per row','21 of 28 per row'],12,8,(i,x,y)=>{
+  const phase = (x-y+2*((Math.floor(x/4)+Math.floor(y/4))%2)+8)%4
+  const rank = [0,2,1,3][phase]
+  return rank<i ? 1 : rank===i ? 2 : 0
+})
+tiles('binary',['Aligned','Shifted','Stripes'],['16 / 32','32 / 32','16 / 32'],8,4,(i,x,y)=>{
+  if (i===2) return x%2
+  return (x+y)%2 ? 1 : i===1 ? 2 : 0
+})
+el('csv').href = URL.createObjectURL(new Blob([data.csv],{type:'text/csv;charset=utf-8'}))
+for (const [name,hash] of Object.entries(data.hashes)) {
+  const title = document.createElement('dt'), value = document.createElement('dd')
+  title.textContent = name
+  value.textContent = hash
+  el('hashes').append(title,value)
+}
+</script>
+</body>
+</html>
