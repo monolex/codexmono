@@ -1,8 +1,8 @@
 # CodexMono™ Complete Attribution
 
-**Version 1.1.0-rc.2** | 2026-12-30
+**Version 1.1.0-rc.3** | 2026-12-31
 
-CodexMono draws U+2591 through U+2593 on a 28 × 64 grid. The D+ design and measurements are documented in [How CodexMono draws terminal blocks](https://codexmono.com/notes/terminal-blocks).
+CodexMono draws U+2591 through U+2593 as nested diagonal bands. [How CodexMono draws terminal blocks](https://codexmono.com/notes/terminal-blocks#diagonals) documents the design and the earlier D+ measurements.
 
 The candidate uses the existing JetBrains Mono layer, Pretendard Variable 1.3.9, regional Noto Sans SC, TC, KR and JP outlines, the Noto Sans Mono and Symbols 2 sources and the variable Noto Emoji 3.005 source. The seven extra math signs use Noto Sans Math 3.000, Copyright 2022 Google LLC. See `licenses/NotoSansMath-NOTICE.txt` and the SIL Open Font License in the licenses directory. The original Noto Emoji source identifies Copyright 2013 Google LLC. The baseline and additional source hashes are in `build/sources.json` and `build/letters.json`.
 
@@ -391,7 +391,7 @@ All Chinese characters were carefully:
 - CodexMono Traditional Hermes
 
 #### Modifications
-Hermes 1.1.0-rc.2 samples Noto Emoji 3.005 at eight weights, scales both dimensions by 1,200/2,600 and centers the artwork at 365. Standard text forms, Nerd overlaps and presentation selectors keep separate mappings. The original shaped sequence selects the monochrome outline for each supported combination.
+Hermes 1.1.0-rc.3 samples Noto Emoji 3.005 at eight weights, scales both dimensions by 1,200/2,600 and centers the artwork at 365. Standard text forms, Nerd overlaps and presentation selectors keep separate mappings. The original shaped sequence selects the monochrome outline for each supported combination.
 
 #### License File
 `licenses/NotoEmoji-LICENSE.txt`
@@ -690,4 +690,4 @@ CodexMono = SMPC × Brick × Protocol
 
 ---
 
-Candidate 1.1.0-rc.2 · 2026-12-30
+Candidate 1.1.0-rc.3 · 2026-12-31

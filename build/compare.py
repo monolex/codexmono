@@ -226,7 +226,7 @@ def collect(slug,title,files,link):
             record["probes"]="".join(c for c in PROBES if ord(c) in cmap)
             record["missing"]={key:"".join(dict.fromkeys(c for c in "".join(lines) if ord(c) not in cmap))
                                for key,(_,lines,*_) in SAMPLES.items() if key not in samples}
-            record["version"]={"codex":"1.1.0-rc.2","previous":"1.0.9"}.get(slug,original["name"].getDebugName(5).split(';')[0].removeprefix('Version '))
+            record["version"]={"codex":"1.1.0-rc.3","previous":"1.0.9"}.get(slug,original["name"].getDebugName(5).split(';')[0].removeprefix('Version '))
             if slug=="jbmh":
                 record["version"]="20260222"
             record["copyright"]=original["name"].getDebugName(0)

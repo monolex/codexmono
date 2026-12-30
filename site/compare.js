@@ -54,7 +54,7 @@ function loadFont(file) {
   if (!loaded.has(name)) {
     const axis = file.weights
     const weight = axis.length===1 ? String(axis[0]) : axis[0]+' '+axis.at(-1)
-    const face = new FontFace(name,'url(/specimens/'+file.file+'?proof=3)',{weight})
+    const face = new FontFace(name,'url(/specimens/'+file.file+'?proof=4)',{weight})
     loaded.set(name,face.load().then(font=>{
       document.fonts.add(font)
       return name
@@ -630,7 +630,7 @@ function sources() {
 }
 
 async function start() {
-  const data=await fetch('/specimens/catalog.json?proof=5').then(r=>r.json())
+  const data=await fetch('/specimens/catalog.json?proof=6').then(r=>r.json())
   logs=data.logs
   samples=data.samples
   fonts=data.fonts

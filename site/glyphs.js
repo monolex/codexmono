@@ -1,5 +1,5 @@
 const el = id => document.getElementById(id)
-const root = '/characters/rc2/'
+const root = '/characters/rc3/'
 const book = document.querySelector('.book')
 const groups = {
   latin: ['Latin & digits','Compare the curves of O and 0, then follow the alphabet through accented letters and phonetic forms.'],

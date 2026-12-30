@@ -8,6 +8,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.1.0-rc.3] - 2026-12-31
+
+The 28 × 64 grid in RC.2 left so little space between marks that Mac font smoothing made medium and dark shade look almost solid. RC.3 uses two continuous diagonal bands per cell. The 300-unit repeat gives each tone room to grow without closing the gaps. The bands narrow only outside the nominal block. [See the outlines and measurements](https://codexmono.com/notes/terminal-blocks#diagonals).
+
+Across twelve TTFs, just U+2591, U+2592 and U+2593 changed shape. All 408,309 glyphs kept their advances at each of eight weights. On an M3 Pro, CoreText reproduced the expected advances and glyph choices for 854,696 shaping samples across the family, with no fallback in those samples.
+
+At 14 pt and 2×, the largest increase in medium shade near an unclipped join fell from 13.02 to 3.55 percentage points. The design still allows overhang. The result depends on line spacing, smoothing and whether the terminal draws its own blocks.
+
 ## [1.1.0-rc.2] - 2026-12-30
 
 Light, medium and dark shade now share the vertical bounds of the full block in all 12 variants. The old light shade stopped 131 units above the bottom of the solid block. The [D+ design](https://codexmono.com/notes/terminal-blocks) uses a 28 × 64 grid with 7, 14 and 21 positions in every row. The five outer rows at either end use widths of 55%, 55%, 20%, 100% and 100%, counting inward.

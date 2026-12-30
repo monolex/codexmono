@@ -4,7 +4,7 @@
 
 **A Philosophy of True Monospace Excellence**
 
-Version 1.1.0-rc.2. All 12 variants now include the [D+ terminal shades](https://codexmono.com/notes/terminal-blocks). One weight axis controls separate Latin, Hangul, Han, kana and Hermes emoji curves. Each cell is 600 units. All 12 variants share 1,312 text symbols. The core maps 5,182 characters. Modern Hangul composes in every variant that includes it. Old Hangul remains available to a fallback font.
+Version 1.1.0-rc.3. All 12 variants use [two diagonal bands per cell](https://codexmono.com/notes/terminal-blocks#diagonals) for light, medium and dark shade. One weight axis controls separate Latin, Hangul, Han, kana and Hermes emoji curves. Each cell is 600 units. All 12 variants share 1,312 text symbols. The core maps 5,182 characters. Modern Hangul composes in every variant that includes it. Old Hangul remains available to a fallback font.
 
 [Candidate notes](docs/CHANGELOG.md) · [Width and presentation rules](docs/UNICODE-CONTRACT.md) · [Build inputs and steps](docs/FONT-BUILD.md) · [File hashes](docs/CHECKSUMS.md)
 

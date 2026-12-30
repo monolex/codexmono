@@ -10,6 +10,8 @@
 <title>How CodexMono draws terminal blocks · CodexMono Research</title>
 <link rel="stylesheet" href="/nav.css?compare=1">
 <style>
+@font-face{font-family:Shade2;src:url(data:font/woff2;base64,@RC2@) format("woff2");font-weight:100 800}
+@font-face{font-family:Shade3;src:url(data:font/woff2;base64,@RC3@) format("woff2");font-weight:100 800}
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#112641;--blue:#174ecb;--muted:#4c6179;--line:#ccd8e4;--night:#0c1d34;--mint:#8fe4cd;--gold:#ffd07f;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 body{margin:0;background:#f6f8fb;color:var(--ink);font:17px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -28,6 +30,15 @@ h1,h2,h3,figure,p,dl,dd,pre,fieldset{margin:0}
 h1,h2,h3{line-height:1.09;letter-spacing:-.042em;text-wrap:balance}
 h1{font-size:clamp(39px,4.95vw,55px);letter-spacing:-.054em;font-weight:720}
 .opening p{margin-top:16px;max-width:870px;font-size:clamp(18px,1.8vw,22px);line-height:1.45;color:#334a65;letter-spacing:-.016em}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;background:#111b32;color:white;border-radius:10px;padding:20px;text-align:center}
+.versions div{font:400 clamp(20px,2vw,28px)/1.32 Shade3;white-space:pre;letter-spacing:0;font-synthesis:none;-webkit-font-smoothing:auto}
+.versions div:first-child{font-family:Shade2}
+.versions span{display:block;height:1.32em;overflow:clip}
+.versions b{display:block;font:600 16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin-bottom:14px}
+.versions span:nth-child(5){margin-top:.7em}
+.versions+figcaption{font-size:14px;margin:12px 0 24px;color:var(--muted)}
+#diagonals{padding-block:28px}
+.history{font-size:23px;margin:32px 0 15px}
 strong{font-weight:660}
 code,pre,.figure-no,.equation,td,dd,.value{font-family:var(--mono);font-variant-numeric:tabular-nums}
 code{font-size:.9em;overflow-wrap:anywhere}
@@ -187,8 +198,35 @@ footer{border-top:1px solid var(--line);padding-block:24px 35px}
 <main id="main">
 <div class="opening">
   <h1>How CodexMono draws terminal blocks</h1>
-  <p>Light shade looked short beside a solid block. Matching their heights revealed two more problems. At 14 pt on a 2× display, we found a gap of 0.2 pixels between cells and an overlap of 4.72 pixels between lines.</p>
+  <p>Can you see four steps from light shade to a solid block? On a Mac, font smoothing filled the narrow gaps in our second release candidate. We redrew three glyphs to keep the tones distinct.</p>
 </div>
+<figure>
+  <div class="versions">
+    <div><b>RC.2 · Fine grid</b><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░▒▒▓▓█▓▓▒▒░░░</span><span>███▓▓▒▒░▒▒▓▓███</span><span>░░░▒▒▓▓█▓▓▒▒░░░</span></div>
+    <div><b>RC.3 · Diagonal bands</b><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░ ▒▒▒ ▓▓▓ ███</span><span>░░░▒▒▓▓█▓▓▒▒░░░</span><span>███▓▓▒▒░▒▒▓▓███</span><span>░░░▒▒▓▓█▓▓▒▒░░░</span></div>
+  </div>
+  <figcaption>Live text in the two EA Hermes fonts at weight 400. Both use white ink, the browser’s default smoothing and the same 15 columns. Each line clips at 1.32 em. <a href="/compare#edges">Change the size, background and clipping.</a></figcaption>
+</figure>
+<section id="diagonals">
+  <div><span class="figure-no">1.1.0-rc.3</span><h2>Leaving room for the gaps</h2></div>
+  <div class="copy">
+    <p>At 14 CSS pixels on a 2× screen, the old grid put 28 marks or gaps into 16.8 pixels. Each occupied just 0.6 pixels across. With Chrome’s default smoothing on an M3 Pro, medium and dark shade looked almost solid.</p>
+    <table>
+      <caption>Chrome on an M3 Pro at 28 CSS pixels, 2×, white on dark blue</caption>
+      <thead><tr><th>Font and smoothing</th><th>Light</th><th>Medium</th><th>Dark</th><th>Solid</th></tr></thead>
+      <tbody>
+        <tr><th>RC.2 default</th><td>55%</td><td>96%</td><td>98%</td><td>100%</td></tr>
+        <tr class="selected"><th>RC.3 default</th><td>27%</td><td>52%</td><td>77%</td><td>100%</td></tr>
+        <tr><th>RC.3 grayscale</th><td>20%</td><td>45%</td><td>70%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">These readings place the average screenshot RGB value between the background (0%) and solid ink (100%). The CoreText experiments below measure alpha. Your browser may draw a different result.</p>
+    <p>Each 600-unit cell now carries two diagonal bands. On a 300-unit repeat they measure 60, 135 and 210 units across. Each shade covers the one before it. The outlines give up about five percentage points of fill under grayscale antialiasing to leave room for smoothing. All twelve fonts keep the same advances and the height of the solid block.</p>
+    <p>Each band moves 614 units sideways in 1,350 units of height. At a 1.32 em line spacing that is almost exactly two repeats. The band enters the next cell at the height where it left the previous one. Beyond the nominal top and bottom, the last 70 units taper inward by 27 units on either side.</p>
+    <p>We stacked three lines in CoreText at 14 pt and 2× without clipping. For medium shade the peak at a join rose 3.55 percentage points above the body, down from 13.02 in RC.2. No mixed pair exceeded the darker body at that size. Across 40 cell sizes the largest excess was 3.60 points for different tones and 11.88 for equal tones. A terminal that draws its own blocks can bypass the outlines entirely.</p>
+  </div>
+</section>
+<h2 class="history">The earlier D+ grid study · RC.2</h2>
 <figure class="lab" aria-label="Three CoreText renderings of the D+ prototype">
   <div class="controls" id="controls">
     <fieldset><legend>Shade</legend>
@@ -425,12 +463,12 @@ c ∈ {45, 65, 80, 95, 100}      d ∈ {90, 100}</pre>
       <dl class="hashes" id="hashes"></dl>
     </details>
     <p>The <a href="https://github.com/monolex/codexmono/tree/main/site/notes">figure data</a> includes the displayed CoreText masks as base64-encoded alpha bytes. In each stack the pixels run left to right and top to bottom, six cells wide and three lines high. The file also contains the CSV and the fingerprints of the six inputs.</p>
-    <p><strong>Design decision.</strong> All twelve builds of <a href="https://codexmono.com/#download">CodexMono 1.1.0-rc.2</a> use the D+ outlines. This article preserves the original experiments. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height.</p>
+    <p>RC.2 used the D+ grid in all twelve builds. The figures in this study preserve that experiment. The <a href="#diagonals">current release candidate</a> uses diagonal bands. When drawing the grid yourself, fit each shade to the actual width, assign every pixel row to one line and inspect the ends again at the intended line height.</p>
     <p><a href="/compare#shades">Compare the released shades with other fonts</a>, <a href="/glyphs#terminal/2591">inspect light shade in the character set</a> or <a href="/#specimen/shades">try the three-line specimen</a>.</p>
   </div>
 </section>
 </main>
-<footer><a href="/#notes">More from CodexMono</a><span>30 December 2026</span><a href="#top">Back to top ↑</a></footer>
+<footer><a href="/#notes">More from CodexMono</a><span>31 December 2026</span><a href="#top">Back to top ↑</a></footer>
 <script type="application/json" id="masks">
 </script>
 <script>

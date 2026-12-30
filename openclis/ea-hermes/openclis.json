@@ -1,7 +1,7 @@
 {
   "name": "codexmono-ea-hermes",
   "kind": "dataset",
-  "version": "1.1.0-rc.2",
+  "version": "1.1.0-rc.3",
   "repo": "monolex/codexmono",
   "source": "openclis",
   "owner": "@openclis",
@@ -12,7 +12,7 @@
     "file": "codexmono-ea-hermes.tar.gz",
     "format": "tar.gz",
     "entrypoint": "font",
-    "data_version": "1.1.0-rc.2",
+    "data_version": "1.1.0-rc.3",
     "schema_version": "codexmono.ea-hermes.v1",
     "files": {
       "font": {

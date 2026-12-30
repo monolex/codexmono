@@ -168,7 +168,6 @@ const comparisons = {
   'grid-shades':'shades', prose:'mixed',confusable:'shapes',icons:'icons'
 }
 function updateSample() {
-  editor.classList.toggle('has-shades',/[░▒▓]/.test(editor.value))
   byId('compare-proof').href='/compare#'+(comparisons[sample.value] || 'code')
 }
 const gridSamples = document.createElement('optgroup')

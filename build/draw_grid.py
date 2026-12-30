@@ -43,27 +43,23 @@ def braille(cp):
 
 def shade(level, bottom, top):
     points, ends = [], []
-    edges = (55, 55, 20, 100, 100)
-    columns = [otRound(CELL * i / 28) for i in range(29)]
-    rows = [otRound(bottom + (top - bottom) * j / 64) for j in range(65)]
-    for j in range(64):
-        depth = min(j, 63 - j)
-        spans = []
-        for i in range(28):
-            phase = (i - j + 2 * ((i // 4 + j // 4) % 2)) % 4
-            if (0, 2, 1, 3)[phase] >= level:
-                continue
-            left, right = columns[i:i + 2]
-            if depth < len(edges):
-                gap = (right - left) * (100 - edges[depth]) / 200
-                spans.append((otRound(left + gap), otRound(right - gap)))
-            elif spans and spans[-1][1] == left:
-                spans[-1] = (spans[-1][0], right)
-            else:
-                spans.append((left, right))
-        for left, right in spans:
-            points.extend(((left, rows[j]), (left, rows[j + 1]), (right, rows[j + 1]), (right, rows[j])))
-            ends.append(len(points) - 1)
+    pitch = CELL // 2
+    width = (60, 135, 210)[level - 1]
+    lean, reach, inset = 7, 12, 27
+
+    def crossing(x):
+        return FOOT + otRound((CELL - x + lean) * (HEAD - FOOT) / (CELL + 2 * lean))
+
+    for origin in (0, pitch):
+        left = origin + (pitch - width) // 2
+        right = left + width
+        high, low = crossing(left), crossing(right)
+        points.extend(((left - reach + inset, bottom), (left - lean, FOOT),
+                       (CELL, high), (CELL, low), (right - lean, FOOT), (right - reach - inset, bottom)))
+        ends.append(len(points) - 1)
+        points.extend(((0, high), (left + lean, HEAD), (left + reach + inset, top),
+                       (right + reach - inset, top), (right + lean, HEAD), (0, low)))
+        ends.append(len(points) - 1)
     return points, [1] * len(points), ends
 
 

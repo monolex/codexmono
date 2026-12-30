@@ -1,6 +1,6 @@
 /**
  * CodexMono - Professional monospace Variable Font for multilingual development
- * @version 1.1.0-rc.2
+ * @version 1.1.0-rc.3
  * @license OFL-1.1
  * @author NIIA of Monolex.ai
  */
@@ -12,7 +12,7 @@ module.exports = {
       ttf: './fonts/ttf/CodexMono.ttf',
       woff2: './fonts/woff2/CodexMono.woff2',
       characters: 5182,
-      size: '1.95 MiB',
+      size: '1.93 MiB',
       description: 'Latin, Greek, Cyrillic, math, Braille, terminal graphics and text/emoji presentation variants.'
     },
     kr: {
@@ -20,7 +20,7 @@ module.exports = {
       ttf: './fonts/ttf/CodexMono-KR.ttf',
       woff2: './fonts/woff2/CodexMono-KR.woff2',
       characters: 16680,
-      size: '14.58 MiB',
+      size: '14.56 MiB',
       description: 'Korean Hangul and Japanese Kana coverage.'
     },
     traditional: {
@@ -28,7 +28,7 @@ module.exports = {
       ttf: './fonts/ttf/CodexMono-Traditional.ttf',
       woff2: './fonts/woff2/CodexMono-Traditional.woff2',
       characters: 36602,
-      size: '30.34 MiB',
+      size: '30.32 MiB',
       description: 'Traditional Chinese coverage with CodexMono monospace rules.'
     },
     ea: {
@@ -36,7 +36,7 @@ module.exports = {
       ttf: './fonts/ttf/CodexMono-EA.ttf',
       woff2: './fonts/woff2/CodexMono-EA.woff2',
       characters: 39316,
-      size: '31.97 MiB',
+      size: '31.95 MiB',
       description: 'Complete East Asia coverage for Korean, Japanese, and Simplified Chinese.'
     },
     nerd: {
@@ -44,7 +44,7 @@ module.exports = {
       ttf: './fonts/nerd/ttf/CodexMono-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-Nerd.woff2',
       characters: 15785,
-      size: '4.05 MiB',
+      size: '4.03 MiB',
       description: 'Compatibility-layer build with terminal-symbol coverage on top of CodexMono.'
     },
     krNerd: {
@@ -52,7 +52,7 @@ module.exports = {
       ttf: './fonts/nerd/ttf/CodexMono-KR-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-KR-Nerd.woff2',
       characters: 27283,
-      size: '16.68 MiB',
+      size: '16.66 MiB',
       description: 'KR compatibility-layer build with terminal-symbol coverage.'
     },
     eaNerd: {
@@ -60,7 +60,7 @@ module.exports = {
       ttf: './fonts/nerd/ttf/CodexMono-EA-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-EA-Nerd.woff2',
       characters: 49919,
-      size: '34.07 MiB',
+      size: '34.06 MiB',
       description: 'EA compatibility-layer build with terminal-symbol coverage.'
     },
     traditionalNerd: {
@@ -68,7 +68,7 @@ module.exports = {
       ttf: './fonts/nerd/ttf/CodexMono-Traditional-Nerd.ttf',
       woff2: './fonts/nerd/woff2/CodexMono-Traditional-Nerd.woff2',
       characters: 47205,
-      size: '32.44 MiB',
+      size: '32.42 MiB',
       description: 'Traditional compatibility-layer build with terminal-symbol coverage.'
     },
     hermes: {
@@ -76,7 +76,7 @@ module.exports = {
       ttf: './fonts/hermes/ttf/CodexMono-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-Hermes.woff2',
       characters: 17171,
-      size: '8.95 MiB',
+      size: '8.93 MiB',
       description: 'Integrated messenger family built on the Nerd compatibility layer, plus emoji and broader Unicode support.'
     },
     krHermes: {
@@ -84,7 +84,7 @@ module.exports = {
       ttf: './fonts/hermes/ttf/CodexMono-KR-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-KR-Hermes.woff2',
       characters: 28669,
-      size: '21.62 MiB',
+      size: '21.61 MiB',
       description: 'KR integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     },
     eaHermes: {
@@ -92,7 +92,7 @@ module.exports = {
       ttf: './fonts/hermes/ttf/CodexMono-EA-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-EA-Hermes.woff2',
       characters: 51282,
-      size: '39.01 MiB',
+      size: '38.99 MiB',
       description: 'EA integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     },
     traditionalHermes: {
@@ -100,12 +100,12 @@ module.exports = {
       ttf: './fonts/hermes/ttf/CodexMono-Traditional-Hermes.ttf',
       woff2: './fonts/hermes/woff2/CodexMono-Traditional-Hermes.woff2',
       characters: 48557,
-      size: '37.37 MiB',
+      size: '37.35 MiB',
       description: 'Traditional integrated messenger-family build with compatibility symbols, emoji, and broader Unicode support.'
     }
   },
   css: './css/codexmono.css',
-  version: '1.1.0-rc.2',
+  version: '1.1.0-rc.3',
   license: 'OFL-1.1',
   repository: 'https://github.com/monolex/codexmono',
   homepage: 'https://codexmono.com/'

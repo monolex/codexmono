@@ -66,7 +66,7 @@
 .verdict.drift{color:#9b3600}
 .dark .verdict.drift{color:#ffce80}
 .clipped .run span{overflow:clip}
-.run[data-sample=shades],#edges:has(#shade-aa:checked) .shade-text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#edges:has(#shade-aa:checked) .shade-text{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ruled .run{background:linear-gradient(to right,var(--cols) 1px,transparent 1px) left top/var(--cell) 100%,linear-gradient(to bottom,var(--cols) 1px,transparent 1px) left top/100% 1.32em;box-shadow:1px 1px var(--cols)}
 .strip dl{margin:0;display:grid;gap:3px;line-height:1.6}
 .strip dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:5px;white-space:nowrap}

@@ -192,9 +192,9 @@ def stamp_version(font):
     font["head"].fontRevision = 1.100
     for record in font["name"].names:
         if record.nameID == 5:
-            record.string = "Version 1.100; CodexMono 1.1.0-rc.2".encode(record.getEncoding())
+            record.string = "Version 1.100; CodexMono 1.1.0-rc.3".encode(record.getEncoding())
         elif record.nameID == 3:
-            record.string = ("1.100-rc.2;MONO;"+font["name"].getDebugName(6)).encode(record.getEncoding())
+            record.string = ("1.100-rc.3;MONO;"+font["name"].getDebugName(6)).encode(record.getEncoding())
 
 
 def main():

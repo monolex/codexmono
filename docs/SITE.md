@@ -1,6 +1,6 @@
 # CodexMono.com
 
-The [public site](https://codexmono.com/) lives in [site](../site). The initial specimen, the type tester and both downloads use EA Hermes 1.1.0-rc.2. The design lab uses separate variable subsets so the source weights can also be adjusted individually.
+The [public site](https://codexmono.com/) lives in [site](../site). The initial specimen, the type tester and both downloads use EA Hermes 1.1.0-rc.3. The design lab uses separate variable subsets so the source weights can also be adjusted individually.
 
 ## Updating the site
 
@@ -30,9 +30,9 @@ The [shade comparison](https://codexmono.com/compare#edges) starts with 15 colum
 
 The size and weight controls apply to the live text. The shared clipping control also switches the recorded figure below. The live rows use a 1.32 em line height and the six weights common to all four builds, from 200 to 700.
 
-On macOS the shade specimens request grayscale antialiasing. Clear **Grayscale AA** to restore the browser default in all four live columns. Neither mode sets a different color or opacity for individual blocks. The downloaded fonts carry no browser settings.
+The live specimens start with browser defaults. On macOS, **Grayscale AA** requests grayscale antialiasing in all four live columns. Neither mode sets a different color or opacity for individual blocks. The downloaded fonts carry no browser settings.
 
-At 28 CSS pixels and weight 400 on an M3 Pro at 2×, Chrome drew the middle two CodexMono tiles at about 96% and 98% of the way from the dark background to white with default smoothing. Grayscale antialiasing gave about 50% and 75%. These readings compare mean screenshot RGB values inside the tiles with the background and solid block. The CoreText figure measures alpha separately.
+At 28 CSS pixels and weight 400 on an M3 Pro at 2×, Chrome drew the middle two RC.2 tiles at about 96% and 98% of the way from the dark background to white with default smoothing. RC.3 reads about 52% and 77% in the same conditions, or 45% and 70% with grayscale antialiasing. These readings compare mean screenshot RGB values inside the tiles with the background and solid block. The CoreText figure measures alpha separately.
 
 The enlarged figure uses [CoreText masks](../build/data/light-shade-3x2.json) of three columns by two lines. To capture them on a Mac build host, run `swift build/shade_pair.swift` with the TTF paths for CodexMono EA Hermes, JetBrains Mono, IBM Plex Mono and Source Code Pro in that order. Save the JSON output before regenerating the comparison catalog. Both passes draw six copies into a single 51 × 74 pixel surface at weight 400 and 28 pixels per em. Only the clipped pass limits each line to its own 37 rows. Coverage comes from the displayed pixels, with the join between zero-based rows 36 and 37.
 
@@ -55,6 +55,8 @@ The apex domain serves the site. The Cloudflare zone rule named CodexMono www to
 ## Changing the specimen
 
 The small WOFF2 files in [site/fonts](../site/fonts) are variable subsets. CodexMono powers the first specimen and the initial editor. The editor loads the complete font on focus. The five other files supply JetBrains Mono 2.304, Pretendard 1.3.9, Noto Sans SC, Noto Sans JP and Noto Emoji 3.005 for the lab. Keep the subset family names distinct and the source notices in the [credits](../site/credits.html). When adding examples, include all of their characters in the corresponding subset.
+
+The terminal blocks article opens with a comparison of RC.2 and RC.3. Keep both matching specimen subsets in the repository. Assembly embeds the space and four block characters from each as small WOFF2 files, so the comparison works offline. The D+ figures and CSV document the earlier RC.2 experiments.
 
 The opening specimen and the tester share 16 sets of three rows, including all 26 Latin capitals. Each row spans 17 cells in the font. The browser shapes whole grapheme clusters, including selectors, keycaps and joined emoji. The top labels derive from rendered advances. The bottom labels identify individual code points or give a sequence length. The full sequence is available on hover.
 
