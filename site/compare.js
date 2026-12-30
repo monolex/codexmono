@@ -4,14 +4,20 @@ const slots = ['codex','','']
 const strips = []
 const loaded = new Map()
 const initialSize = innerWidth<=380 ? 15 : innerWidth<=730 ? 17 : 22
-let samples, fonts, sample, coverage = false
+let samples, fonts, sample, logs, coverage = false
+const logLabels = {
+  logs:['ASCII','Rocket','Coder'],
+  owner:['ASCII','Flag','Thumb'],
+  check:['ASCII','Keycap','Alert']
+}
+const isLog = () => Object.hasOwn(logLabels,sample)
 
 function loadFont(file) {
   const name = 'Specimen-'+file.file.replace('.woff2','')
   if (!loaded.has(name)) {
     const axis = file.weights
     const weight = axis.length===1 ? String(axis[0]) : axis[0]+' '+axis.at(-1)
-    const face = new FontFace(name,'url(/specimens/'+file.file+'?proof=2)',{weight})
+    const face = new FontFace(name,'url(/specimens/'+file.file+'?proof=3)',{weight})
     loaded.set(name,face.load().then(font=>{
       document.fonts.add(font)
       return name
@@ -45,6 +51,10 @@ const pct = n=>n.toFixed(1)+'%'
 const difference = values=>Math.max(...values)-Math.min(...values)
 const column = n=>'Col '+Number((n+1).toFixed(2))
 function numbers({face,metrics,size}) {
+  if (isLog()) return Object.fromEntries(logLabels[sample].map((key,i)=>{
+    const value=metrics[sample][i]
+    return [key,value===null ? 'Fallback' : column(value)]
+  }))
   if (sample==='columns') {
     const [plain,arrows,circled]=metrics.columns
     return {'After --':column(plain),'After →→':column(arrows),'After ①②':column(circled)}
@@ -69,10 +79,10 @@ function numbers({face,metrics,size}) {
 function specimenLine(text,row,positions) {
   const line=document.createElement('span')
   if (positions) {
-    const index=sample==='columns' ? text.indexOf('|') : text.length-1
+    const index=sample==='frames' ? text.length-1 : text.indexOf('|')
     const mark=document.createElement('mark')
     mark.textContent=text[index]
-    mark.classList.toggle('moved',positions[row]!==positions[0])
+    mark.classList.toggle('moved',!isLog() && positions[row]!==positions[0])
     line.append(text.slice(0,index),mark,text.slice(index+1))
   } else line.textContent=text
   return line
@@ -81,6 +91,13 @@ function specimenLine(text,row,positions) {
 function finding() {
   const selected=slots.map(setting)
   const names=selected.map(row=>row.face.name)
+  if (isLog()) {
+    return {
+      logs:'Replace OK with a rocket or a joined emoji. The status still has two cells. Does the bar before PASS stay in column 12?',
+      owner:'A flag combines two regional indicators. A thumbs-up can include a skin tone. Both should fit in the space occupied by US.',
+      check:'The keycap and the emoji version of a warning sign should each occupy the same two cells as #1. Follow the bar before DONE.'
+    }[sample]
+  }
   if (sample==='columns' || sample==='frames') {
     const moved=selected.filter(row=>difference(row.metrics[sample])>0)
     const labels=moved.map(row=>row.face.name).join(' and ')
@@ -96,7 +113,61 @@ function finding() {
   if (sample==='uppercase') return 'All 26 capitals, from A to Z. Check the crossbar of I, the tail of Q and the diagonals of M and W at your reading size.'
   if (sample==='joined') return 'The same nine emoji sequences can become nine pictures or split into pairs. Count the visible parts beside each other.'
   if (sample==='shades') return 'A shade can contain enough ink yet leave a blank row. See the recorded first and last rows below the live samples.'
-  return 'Compare the same three lines in 28 builds across 17 samples. Switch faces using the two names below. Only builds with the required characters can be selected.'
+  return 'Compare the same three lines in 28 builds across 20 samples. Switch faces using the two names below. English log samples also show browser fallback.'
+}
+
+function logPositions(strip,run) {
+  const bars=Array.from(run.querySelectorAll('mark'))
+  const starts=bars.map(bar=>bar.getBoundingClientRect().left)
+  const deltas=starts.map(x=>Number((x-starts[0]).toFixed(2)))
+  run.style.setProperty('--reference',starts[0]-run.getBoundingClientRect().left+'px')
+  const labels=strip.querySelectorAll('dd')
+  deltas.forEach((shift,i)=>{
+    bars[i].classList.toggle('moved',shift!==0)
+    labels[i].textContent=i===0 ? 'Reference' : (shift>0?'+':'')+shift.toFixed(2)+' px'
+  })
+  const verdict=strip.querySelector('.verdict')
+  const largest=Math.max(...deltas.map(Math.abs))
+  verdict.classList.toggle('drift',largest>0)
+  verdict.textContent=largest ? 'Up to '+largest.toFixed(2)+' px off' : 'Aligned'
+}
+
+function logResults() {
+  const index=Object.keys(logs.samples).indexOf(sample)
+  const headings=logLabels[sample]
+  for(const [id,label] of [['mac-labels','Typeface'],['terminal-labels','Width mode']]) {
+    el(id).replaceChildren(...[label,...headings].map(name=>{
+      const th=document.createElement('th')
+      th.scope='col'
+      th.textContent=name
+      return th
+    }))
+  }
+  function row(table,name,values,unit) {
+    const r=table.insertRow()
+    const th=document.createElement('th')
+    th.scope='row'
+    th.textContent=name
+    r.append(th)
+    for (const n of values) {
+      const cell=r.insertCell()
+      cell.textContent=unit==='pt' ? n.toFixed(1) : n
+      if (n!==values[0]) cell.className='changed'
+    }
+  }
+  const mac=el('mac-values'),terminal=el('terminal-values')
+  mac.replaceChildren()
+  terminal.replaceChildren()
+  for(const [key,measures] of Object.entries(logs.coreText.offsetsPt)) {
+    row(mac,fonts[key].name,measures[index],'pt')
+  }
+  row(terminal,'Unicode (default)',logs.ghostty.unicode[index])
+  row(terminal,'Legacy',logs.ghostty.legacy[index])
+  el('terminal-observation').textContent={
+    logs:'The joined technologist occupied four cells in legacy mode. The separator moved two cells to the right.',
+    owner:'Legacy mode put both emoji rows two columns to the right of the US row.',
+    check:'Legacy mode counted both the keycap and the alert as one cell. The separator moved one column to the left.'
+  }[sample]
 }
 
 function selectFaces() {
@@ -144,7 +215,7 @@ async function draw(index) {
     const pair=document.createElement('div')
     const dt=document.createElement('dt'),dd=document.createElement('dd')
     dt.textContent=term
-    dd.textContent=value
+    dd.textContent=isLog() ? '…' : value
     pair.append(dt,dd)
     dl.append(pair)
   }
@@ -163,7 +234,7 @@ async function draw(index) {
   }
   const reading=strip.querySelector('.verdict')
   reading.textContent=''
-  if (positions) {
+  if (positions && !isLog()) {
     const gaps=difference(positions)
     reading.classList.toggle('drift',gaps>0)
     reading.textContent=gaps ? Number(gaps.toFixed(2))+'-cell shift' : 'Aligned'
@@ -171,9 +242,10 @@ async function draw(index) {
   try {
     const name=await loadFont(file)
     if (strip.dataset.file!==file.file) return
-    run.style.fontFamily=name
+    run.style.fontFamily=isLog() ? name+', monospace' : name
     run.dataset.file=file.file
     run.style.visibility='visible'
+    if (isLog()) logPositions(strip,run)
     strip.querySelector('.retry')?.remove()
   } catch {
     if (strip.dataset.file!==file.file || strip.querySelector('.retry')) return
@@ -213,7 +285,8 @@ function note() {
     const count=available.filter(key=>difference(setting(key).metrics[sample])>0).length
     summary=count+' of the '+available.length+' builds with all the required characters shift the '+(sample==='columns'?'separator':'right edge')+'. '
   }
-  el('explain').textContent=summary+text[sample]+(missing.length ? ' Nearest available weights are shown for '+missing.join(' and ')+'.':'')
+  const explanation=isLog() ? 'The blue guide starts at the ASCII bar. Orange marks a shift on this device. Values are CSS pixels relative to the first line in each font. Different systems can choose different emoji.' : summary+text[sample]
+  el('explain').textContent=explanation+(missing.length ? ' Nearest available weights are shown for '+missing.join(' and ')+'.':'')
 }
 
 function table() {
@@ -221,7 +294,8 @@ function table() {
   const matching=keys.filter(supports)
   const others=keys.filter(key=>!supports(key))
   const label=samples[sample][0]
-  el('totals').textContent=coverage ? 'Each row counts the characters mapped in a complete font. Regional builds are listed separately. Highlighted rows match the specimens above.' :
+  el('totals').textContent=coverage ? 'Each row counts the characters mapped in a complete font. Regional builds are listed separately. Highlighted rows match the specimens above.' : isLog() ?
+    'The table reports native separator columns. Fallback means the source file lacks the requested emoji or its presentation. The live rows above also measure what your browser supplies.' :
     matching.length+' of '+keys.length+' builds contain every character in “'+label+'”. The current rows are highlighted.'+(matching.length>3?' Choose Compare to replace the third specimen.':'')
   el('caption').textContent=coverage ? 'Mapped code points in the complete regular files' : label+' at '+el('size').value+' px and weight '+el('weight').value+(el('match').checked?' with matched x-height':'')
   const headings=coverage ? ['Font','Mapped','Hangul','Han','Kana','Boxes','Icon slots'] : ['Font','Weight','Size',...Object.keys(numbers(setting('codex'))),'Specimen']
@@ -269,7 +343,7 @@ function table() {
   el('values').replaceChildren(...rows)
   el('table-note').textContent=coverage ?
     'Hangul counts U+AC00–D7A3, Han U+4E00–9FFF, kana U+3040–30FF, and boxes U+2500–259F. Icon slots count overlaps with 10,610 Nerd Fonts private-use positions. A match is not proof of matching artwork.' :
-    'An asterisk marks the closest available weight. A dash means the measurement does not apply. Missing characters are never supplied by another font.'
+    'An asterisk marks the closest available weight. A dash means the measurement does not apply. Only the three live log samples allow system emoji fallback.'
 }
 
 function update() {
@@ -305,7 +379,13 @@ function choose(id,first,second) {
   el('grid-option').hidden=pictures
   el('clip-option').hidden=!blocks
   if (el('match-option').hidden) el('match').checked=false
+  el('log-options').hidden=el('log-readings').hidden=!isLog()
+  if (isLog()) logResults()
   for(const link of document.querySelectorAll('.shortcuts a')) {
+    if (link.hash==='#'+sample || (isLog() && link.id==='logs-link')) link.setAttribute('aria-current','true')
+    else link.removeAttribute('aria-current')
+  }
+  for (const link of el('log-options').querySelectorAll('a')) {
     if (link.hash==='#'+sample) link.setAttribute('aria-current','true')
     else link.removeAttribute('aria-current')
   }
@@ -415,7 +495,8 @@ function sources() {
 }
 
 async function start() {
-  const data=await fetch('/specimens/catalog.json?proof=2').then(r=>r.json())
+  const data=await fetch('/specimens/catalog.json?proof=3').then(r=>r.json())
+  logs=data.logs
   samples=data.samples
   fonts=data.fonts
   for (const [key,[label]] of Object.entries(samples)) el('passage').add(new Option(label,key))
@@ -470,7 +551,7 @@ async function start() {
   sources()
   window.addEventListener('hashchange',route)
   if (location.hash && !Object.hasOwn(samples,location.hash.slice(1).split('/')[0])) {
-    choose('columns')
+    choose(location.hash==='#log-readings'?'logs':'columns')
     if (location.hash==='#sources') el('sources').open=true
     document.getElementById(location.hash.slice(1))?.scrollIntoView()
   } else route()

@@ -9,8 +9,8 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/type.css?compare=1">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <link rel="stylesheet" href="/compare.css?proof=2">
-  <script src="/compare.js?proof=2" defer></script>
+  <link rel="stylesheet" href="/compare.css?proof=3">
+  <script src="/compare.js?proof=3" defer></script>
 </head>
 <body>
 <main class="wrap compare" id="main">
@@ -19,7 +19,7 @@
     <p id="finding">Follow the vertical bar. Two arrows or circled numbers can move everything that follows them.</p>
   </div>
   <div class="shortcuts cases" aria-label="Examples of typeface differences">
-    <a href="#columns">Column drift</a><a href="#frames">Broken borders</a><a href="#uppercase">Uppercase A–Z</a><a href="#capitals">Hangul &amp; capitals</a><a href="#shapes">I, l &amp; 1</a><a href="#edges">Shade edges</a><a href="#gaps">Missing glyphs</a>
+    <a href="#logs" id="logs-link">Emoji in logs</a><a href="#columns">Column drift</a><a href="#frames">Broken borders</a><a href="#uppercase">Uppercase A–Z</a><a href="#capitals">Hangul &amp; capitals</a><a href="#shapes">I, l &amp; 1</a><a href="#edges">Shade edges</a><a href="#gaps">Missing glyphs</a>
   </div>
   <div class="comparison-bar">
     <label class="select">
@@ -35,6 +35,14 @@
       <button type="button" id="dark" aria-label="Dark background" title="Dark background" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
       <button type="button" id="reset" aria-label="Reset comparison" title="Reset comparison"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button>
     </div>
+  </div>
+  <div class="log-options" id="log-options" hidden>
+    <div class="choices" aria-label="English log sample">
+      <a href="#logs">Build</a>
+      <a href="#owner">Flag &amp; skin tone</a>
+      <a href="#check">Keycap &amp; alert</a>
+    </div>
+    <span>System emoji allowed · <a href="#log-readings">See macOS and Ghostty results ↓</a></span>
   </div>
   <div id="proofs" aria-label="Font specimens"></div>
   <template id="strip">
@@ -53,6 +61,32 @@
     <p id="explain" role="status">Loading the comparison…</p>
     <a class="text-link" href="#measurements">See all measurements ↓</a>
   </div>
+  <section id="log-readings" hidden>
+    <h2>Who sets the width?</h2>
+    <p>Each bracket holds two cells. The separator belongs in column 12. A browser places it after the rendered text. A terminal can assign the column before drawing any glyphs.</p>
+    <div class="log-evidence">
+      <div>
+        <h3>macOS · CoreText</h3>
+        <table>
+          <caption>Separator position from the left, in points</caption>
+          <thead><tr id="mac-labels"></tr></thead>
+          <tbody id="mac-values"></tbody>
+        </table>
+        <p>At 14 pt and weight 400 on an M3 Pro, two Latin cells span 16.8 pt. In the last three fonts, CoreText used Apple Color Emoji at 19 pt. That extra 2.2 pt shifts the rest of the line. CodexMono drew the same inputs in its own two cells.</p>
+      </div>
+      <div>
+        <h3>Linux · Ghostty 1.4.0</h3>
+        <table>
+          <caption>Cursor column immediately before the separator</caption>
+          <thead><tr id="terminal-labels"></tr></thead>
+          <tbody id="terminal-values"></tbody>
+        </table>
+        <p id="terminal-observation"></p>
+        <p>Ghostty gave the same readings with JetBrains Mono and CodexMono EA Hermes. The difference here comes from the <a href="https://ghostty.org/docs/config/reference#grapheme-width-method">grapheme width setting</a>.</p>
+      </div>
+    </div>
+    <p class="footnote">These recorded results stay fixed when you change the live browser controls. <a href="/data/emoji-logs.json" download>Download all nine input lines and measurements</a>.</p>
+  </section>
   <noscript>This comparison needs JavaScript to load the chosen typefaces. <a href="/data/weight-english.csv">Download the earlier Latin study</a>.</noscript>
   <div class="shortcuts" aria-label="Other comparisons">
     <a href="#code">Code</a><a href="#mixed">Mixed scripts</a><a href="#korean">Korean</a><a href="#chinese">Chinese</a><a href="#japanese">Japanese</a><a href="#shades">Shades</a><a href="#joined">Joined emoji</a>
@@ -108,6 +142,8 @@
     <h2>How to read the numbers</h2>
     <div class="method-text">
       <h3>Column positions</h3>
+      <p>In the three English log samples, every row is designed for 17 cells. The live comparison allows the browser to supply missing emoji. It measures the left edge of each vertical bar in CSS pixels relative to the first line in that face. A different browser or operating system may supply a different font. The native table below the samples uses the source outlines alone.</p>
+      <p>For the recorded log measurements, CoreText reported the offset at the separator’s string index. In Ghostty we wrote the line up to the separator and requested the cursor position with CSI 6 n. Column numbers start at one.</p>
       <p>We shape every line at the selected weight with HarfBuzz. The advance before the marked character is divided by the advance of zero in the same face. Column numbers start at one. The sample assumes a one-cell policy for arrows, circled digits and box drawing. A two-cell policy is a valid regional convention, but it changes layouts written for single-cell symbols. These are native font advances. A terminal may reposition the glyphs.</p>
       <h3>Capitals and lookalikes</h3>
       <p>Cap height measures the outline of uppercase H. We average the ink heights of 한, 글, 서, 울, 코 and 드 at the same weight and divide by cap height. A value of 123% means the Korean sample is 23% taller than H.</p>

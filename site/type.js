@@ -25,6 +25,11 @@ const grid = byId('typegrid')
 const picker = byId('example')
 const examples = {
   'Mixed scripts': Array.from(grid.children,row=>row.textContent),
+  'Build log': [
+    'BUILD [OK] | PASS',
+    'BUILD [🚀] | PASS',
+    'BUILD [👩‍💻] | PASS'
+  ],
   'Uppercase': [
     'A B C D E F G H I',
     'J K L M N O P Q R',
@@ -154,6 +159,7 @@ toggle('invert','specimen','inverse')
 const editor = byId('text')
 const sample = byId('sample')
 const comparisons = {
+  'grid-build-log':'logs',
   'grid-uppercase':'uppercase', terminal:'columns',
   'grid-mixed-scripts':'mixed', 'grid-emoji':'emoji', 'grid-text-emoji':'emoji',
   'grid-joined-emoji':'joined', 'grid-nerd-icons':'icons', 'grid-symbols':'symbols',

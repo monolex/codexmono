@@ -19,7 +19,7 @@
   <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/type.css?specimen=4">
   <link rel="stylesheet" href="/nav.css?compare=1">
-  <script src="/type.js?specimen=4" defer></script>
+  <script src="/type.js?specimen=5" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -68,6 +68,7 @@
     <div>
       <p>CodexMono is a variable monospace for code and terminals. Each cell is 600 units wide. Four Latin letters line up with two Hangul syllables, two Han characters or two emoji.</p>
       <div class="intro-links">
+        <a class="text-link" href="/compare#logs">See how emoji move a build log <svg class="icon"><use href="#next"/></svg></a>
         <a class="text-link" href="/compare#columns">See where columns shift <svg class="icon"><use href="#next"/></svg></a>
         <a class="text-link" href="#characters">Explore the character set <svg class="icon"><use href="#drop"/></svg></a>
         <a class="text-link" id="edit-proof" href="#tester/mixed-scripts">Edit these three lines <svg class="icon"><use href="#drop"/></svg></a>
@@ -225,7 +226,7 @@
           <p>For the lab we restricted the Noto Emoji axis to the pictographs. We compared 898 individual emoji, starting with their median ink coverage. At the lightest and heaviest text settings, we reach the source font’s limits of 300 and 700. At 700 text weight, we chose 640 over a closer numerical match to keep the globe’s fine lines open.</p>
           <p>In a separate shaping study we checked 3,944 fully qualified Unicode 17 emoji sequences at all eight weights. The terminal still decides whether to use its own artwork or a different presentation.</p>
           <p>Our <a href="/data/emoji-ink.json" download>emoji measurements (JSON)</a> record coverage as the percentage of ink in an advance width by one em. The first value at each weight is the median. The original reference lines paired Latin with Hangul at 96%.</p>
-          <a class="text-link" href="#specimen/text-emoji">Compare text and emoji on the grid</a>
+          <div class="intro-links"><a class="text-link" href="/compare#logs">Compare emoji in English logs</a><a class="text-link" href="#specimen/text-emoji">Compare text and emoji on the grid</a></div>
         </div>
       </details>
       <a class="block-story" href="/notes/terminal-blocks">

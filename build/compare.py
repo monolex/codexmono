@@ -15,8 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = Path(sys.argv[1])
 OUT = ROOT / "site" / "compare"
 OUT.mkdir(exist_ok=True)
+READINGS = json.loads((ROOT / "site/data/emoji-logs.json").read_text())
+LOGS = READINGS["samples"]
 SAMPLES = {
     "columns": ("Column drift", ["RUN [--] | OK", "RUN [→→] | OK", "RUN [①②] | OK"], "d2", "sarasa-k"),
+    **LOGS,
     "uppercase": ("Uppercase A–Z", ["A B C D E F G H I", "J K L M N O P Q R", "S T U V W X Y Z &"], "jetbrains", "fira"),
     "capitals": ("Capitals & Hangul", ["H 한글 H  HANGUL", "H 서울 H  SEOUL", "H 코드 H  CODE"], "d2", "nanum"),
     "code": ("Code", ["const id = 0x1F + 42;", "const n = map[id] ?? 0;", "if (n !== 0) log(n);"], "jetbrains", "fira"),
@@ -91,6 +94,7 @@ def available(font,lines):
 
 def web_subset(face,codes,slug,number,filename):
     selection=hb.SubsetInput()
+    selection.flags |= hb.SubsetFlags.NOTDEF_OUTLINE
     selection.unicode_set.update(codes)
     selection.name_id_set.update(range(0,26))
     data=hb.subset(face,selection).blob.data
@@ -138,12 +142,23 @@ def diagnostics(item,face,font,samples):
         item["cap"]=round(height("H")/12800,5)
     if "capitals" in samples:
         item["hangulRatio"]=round(100*sum(height(c) for c in "한글서울코드")/(6*height("H")),1)
+    zero=font.get_glyph_h_advance(font.get_nominal_glyph(ord("0")))
     for key in ("columns","frames"):
         if key in samples:
-            zero=font.get_glyph_h_advance(font.get_nominal_glyph(ord("0")))
             rows=SAMPLES[key][1]
             positions=[cells(line.split("|")[0] if key=="columns" else line[:-1]) for line in rows]
             item[key]=[round(value,3) for value in positions]
+    for key in LOGS:
+        if key in samples:
+            positions=[]
+            for row in SAMPLES[key][1]:
+                prefix=row.split("|")[0]
+                token=prefix.split("[")[1].split("]")[0]
+                covered=available(font,[prefix])
+                if token.endswith("\ufe0f"):
+                    covered=covered and font.get_variation_glyph(ord(token[0]),0xfe0f) is not None
+                positions.append(round(cells(prefix),3) if covered else None)
+            item[key]=positions
     if "shapes" in samples:
         face.set_pixel_sizes(0,13)
         item["overlap"]={pair:overlap(face,pair) for pair in ("Il","I1","O0","B8","S5")}
@@ -163,7 +178,7 @@ def metrics(face,font,weights,samples):
         item={"x":round(font.get_glyph_extents(x).height/-12800,5) if x else 0,
               "cell":round(font.get_glyph_h_advance(zero)/12800,5) if zero and x else 0,"ink":{}}
         for key in samples:
-            if key in ("shades","frames","braille","icons","joined","emoji"):
+            if key in LOGS or key in ("shades","frames","braille","icons","joined","emoji"):
                 continue
             ink=advance=0
             for line in SAMPLES[key][1]:
@@ -195,7 +210,7 @@ def collect(slug,title,files,link):
             weights=[w for w in WEIGHTS if axis.minValue<=w<=axis.maxValue]
         else:
             weights=[original["OS/2"].usWeightClass]
-        samples=[key for key,(_,lines,*_) in SAMPLES.items() if available(font,lines)]
+        samples=[key for key,(_,lines,*_) in SAMPLES.items() if available(font,lines[:1] if key in LOGS else lines)]
         codes={ord(c) for key in samples for line in SAMPLES[key][1] for c in line}
         codes.update([32,48,72,120])
         if slug=="codex":
@@ -241,4 +256,5 @@ def light_shade():
 
 if __name__=="__main__":
     fonts={slug:collect(slug,*params) for slug,*params in FONTS}
-    (OUT/"catalog.json").write_text(json.dumps({"samples":SAMPLES,"fonts":fonts,"probes":PROBES,"lightShade":light_shade()},ensure_ascii=False,separators=(",",":"))+"\n")
+    catalog={"samples":SAMPLES,"fonts":fonts,"probes":PROBES,"lightShade":light_shade(),"logs":READINGS}
+    (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,separators=(",",":"))+"\n")

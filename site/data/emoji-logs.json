@@ -1,0 +1,28 @@
+{
+  "samples": {
+    "logs": ["Build log", ["BUILD [OK] | PASS", "BUILD [🚀] | PASS", "BUILD [👩‍💻] | PASS"], "jetbrains", "inconsolata"],
+    "owner": ["Flag & skin tone", ["OWNER [US] | MAIN", "OWNER [🇺🇸] | MAIN", "OWNER [👍🏽] | MAIN"], "fira", "cascadia"],
+    "check": ["Keycap & alert", ["CHECK [#1] | DONE", "CHECK [1️⃣] | DONE", "CHECK [⚠️] | DONE"], "jetbrains", "plex"]
+  },
+  "coreText": {
+    "device": "M3 Pro",
+    "sizePt": 14,
+    "weight": 400,
+    "offset": "Position of the vertical bar in points from the start of the line",
+    "offsetsPt": {
+      "codex": [[92.4,92.4,92.4],[92.4,92.4,92.4],[92.4,92.4,92.4]],
+      "jetbrains": [[92.4,94.6,94.6],[92.4,94.6,94.6],[92.4,94.6,94.6]],
+      "plex": [[92.4,94.6,94.6],[92.4,94.6,94.6],[92.4,94.6,94.6]],
+      "source": [[92.4,94.6,94.6],[92.4,94.6,94.6],[92.4,94.6,94.6]]
+    },
+    "substitution": "CoreText selected Apple Color Emoji for the two emoji rows in each sample with JetBrains Mono, IBM Plex Mono and Source Code Pro."
+  },
+  "ghostty": {
+    "version": "1.4.0",
+    "platform": "Linux",
+    "fontFamilies": ["CodexMono EA Hermes","JetBrains Mono"],
+    "method": "One-based cursor position reported by CSI 6 n after the prefix ending in a space, immediately before the vertical bar. The two fonts returned identical positions.",
+    "unicode": [[12,12,12],[12,12,12],[12,12,12]],
+    "legacy": [[12,12,14],[12,14,14],[12,11,11]]
+  }
+}
