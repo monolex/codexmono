@@ -13,8 +13,10 @@
 .book-heading h1{max-width:100%;font-size:clamp(38px,4.5vw,70px)}
 .book-heading p{width:45%;max-width:610px;line-height:1.45;color:#454e63;text-wrap:pretty}
 .choose-set,.page-label{display:inline-flex;position:relative;align-items:center;max-width:100%}
-.choose-set select,.page-label select{appearance:none;padding-right:1em;font-weight:inherit;letter-spacing:inherit;max-width:100%;line-height:1.2}
-.choose-set select{font-size:inherit;padding-block:3px;field-sizing:content}
+.choose-set{padding:3px 1em 3px 0;line-height:1.2}
+.choose-set select{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.choose-set:focus-within{outline:3px solid #ea8405;outline-offset:4px}
+.page-label select{appearance:none;font-weight:inherit;max-width:100%;line-height:1.2}
 .choose-set option,.page-label option{font:400 16px/1.5 Text,sans-serif;letter-spacing:normal}
 .choose-set .icon,.page-label .icon{position:absolute;pointer-events:none;right:0;color:var(--blue);width:.7em;height:.7em;stroke-width:2}
 .choose-set:hover{color:var(--blue)}
@@ -44,6 +46,8 @@
 .characters a{display:flex;align-items:center;justify-content:center;aspect-ratio:1.12;background:white;color:var(--ink);font:var(--weight) min(4.8cqw,46px)/1 var(--page-font);white-space:pre;overflow:clip;outline-offset:-3px}
 .characters a:hover{background:var(--pale);text-decoration:none;color:var(--blue)}
 .characters a[aria-current]{background:var(--blue);color:#fff}
+.terminal-cell{display:block;flex:none;overflow:clip;width:.6em;height:1.32em;fill:currentColor}
+.enlarged span:has(.terminal-cell){box-sizing:content-box}
 .characters a.blank,.enlarged span.blank{font:450 clamp(10px,1.45cqw,16px)/1.2 var(--mono);white-space:normal}
 .enlarged span.blank{font-size:12cqw;width:auto;box-shadow:none;border:none;background:none}
 #spread[aria-busy=true] .characters{opacity:.45;min-height:240px;pointer-events:none}

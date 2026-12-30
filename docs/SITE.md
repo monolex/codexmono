@@ -20,6 +20,8 @@ This creates a static tree at `build/output/site`. It includes the [shared navig
 
 The [browser](../site/glyphs.js) reads a range index and loads one variable WOFF2 and its labels for each group of 96 entries. Spaces are included for standalone shaping. A link such as [/glyphs#hangul/D55C](https://codexmono.com/glyphs#hangul/D55C) identifies a character independently of page size. Multi-code-point entries join hexadecimal values with hyphens.
 
+The overview counts come from the same groups that supply the character pages. The code point total excludes multi-code-point emoji sequences. The glyph browser places U+2500–U+259F in a 600 × 1,320 unit viewport with a baseline at 1,020. The live variable font draws the text. The viewport keeps the overlap outside the visible cell, including in the enlarged view.
+
 Deploy the assembled directory from the intended main commit as a separate operation.
 
 ```sh

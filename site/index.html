@@ -17,7 +17,7 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/CodexMono-1.1.0-rc.2.woff2?grid=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/type.css?sets=1">
+  <link rel="stylesheet" href="/type.css?sets=2">
   <link rel="stylesheet" href="/nav.css?sets=1">
   <script src="/type.js?sets=1" defer></script>
 </head>
@@ -73,31 +73,31 @@
     <div class="heading">
       <h2>Character set</h2>
       <div>
-        <p>EA Hermes maps 51,282 Unicode code points. Start with a few characters here, then open a set to see every drawing, adjust its weight or look up a code point.</p>
+        <p>EA Hermes maps <strong>{{points}} Unicode code points</strong>. Another <strong>{{sequences}} emoji sequences</strong> combine two or more of them. Choose a set to browse its characters and try different weights.</p>
         <a class="text-link" href="#family">Compare the 12 variants <svg class="icon"><use href="#drop"/></svg></a>
       </div>
     </div>
     <div class="samples">
-      <a href="/glyphs#latin"><span>Latin &amp; digits</span><b>AaGg01</b></a>
-      <a href="/glyphs#hangul"><span>Korean · Hangul</span><b lang="ko">한글서울</b></a>
-      <a href="/glyphs#han"><span>Chinese · Han</span><b lang="zh">中文漢字</b></a>
-      <a href="/glyphs#kana"><span>Japanese · Kana</span><b lang="ja">かなカナ</b></a>
-      <a href="/glyphs#greek"><span>Greek</span><b lang="el">ΑαΒβΩω</b></a>
-      <a href="/glyphs#cyrillic"><span>Cyrillic</span><b>ЖжДдЯя</b></a>
-      <a href="/glyphs#math"><span>Math &amp; arrows</span><b>∑√∞≠→</b></a>
-      <a href="/glyphs#terminal"><span>Terminal graphics</span><b>─┼─░▒▓█</b></a>
-      <a href="/glyphs#icons"><span>Nerd icons</span><b>   </b></a>
-      <a href="/glyphs#braille"><span>Braille</span><b>⠋⠙⠹⠸⠼⠴</b></a>
-      <a href="/glyphs#emoji"><span>Emoji</span><b>📁🌍🚀</b></a>
-      <a href="/glyphs#sequences"><span>Emoji sequences</span><b>👩‍💻🐈‍⬛❤️‍🔥</b></a>
+      <a href="/glyphs#latin"><span>Latin &amp; digits <small>{{latin}} characters</small></span><b>AaGg01</b></a>
+      <a href="/glyphs#hangul"><span>Korean · Hangul <small>{{hangul}} syllables</small></span><b lang="ko">한글서울</b></a>
+      <a href="/glyphs#han"><span>Chinese · Han <small>{{han}} ideographs</small></span><b lang="zh">中文漢字</b></a>
+      <a href="/glyphs#kana"><span>Japanese · Kana <small>{{kana}} characters</small></span><b lang="ja">かなカナ</b></a>
+      <a href="/glyphs#greek"><span>Greek <small>{{greek}} characters</small></span><b lang="el">ΑαΒβΩω</b></a>
+      <a href="/glyphs#cyrillic"><span>Cyrillic <small>{{cyrillic}} characters</small></span><b>ЖжДдЯя</b></a>
+      <a href="/glyphs#math"><span>Math &amp; arrows <small>{{math}} symbols</small></span><b>∑√∞≠→</b></a>
+      <a href="/glyphs#terminal"><span>Terminal graphics <small>{{terminal}} characters</small></span><b class="terminal-run">─┼─░▒▓<span>█</span></b></a>
+      <a href="/glyphs#icons"><span>Nerd icons <small>{{icons}} icons</small></span><b>   </b></a>
+      <a href="/glyphs#braille"><span>Braille <small>{{braille}} patterns</small></span><b>⠋⠙⠹⠸⠼⠴</b></a>
+      <a href="/glyphs#emoji"><span>Emoji <small>{{emoji}} single code points</small></span><b>📁🌍🚀</b></a>
+      <a href="/glyphs#sequences"><span>Emoji sequences <small>{{sequences}} sequences</small></span><b>👩‍💻🐈‍⬛❤️‍🔥</b></a>
     </div>
     <div class="all-sets">
-      <a href="/glyphs" class="action">Browse all 17 sets <svg class="icon"><use href="#next"/></svg></a>
-      <a class="text-link" href="/glyphs#jamo">Hangul jamo</a>
-      <a class="text-link" href="/glyphs#east-asian">East Asian forms</a>
-      <a class="text-link" href="/glyphs#symbols">Punctuation &amp; symbols</a>
-      <a class="text-link" href="/glyphs#marks">Marks &amp; controls</a>
-      <a class="text-link" href="/glyphs#private">Private use</a>
+      <a href="/glyphs" class="action">Browse all {{groups}} sets <svg class="icon"><use href="#next"/></svg></a>
+      <a class="text-link" href="/glyphs#jamo">Hangul jamo <small>{{jamo}} characters</small></a>
+      <a class="text-link" href="/glyphs#east-asian">East Asian forms <small>{{east-asian}} characters</small></a>
+      <a class="text-link" href="/glyphs#symbols">Punctuation &amp; symbols <small>{{symbols}} characters</small></a>
+      <a class="text-link" href="/glyphs#marks">Marks &amp; controls <small>{{marks}} characters</small></a>
+      <a class="text-link" href="/glyphs#private">Private use <small>{{private}} characters</small></a>
     </div>
     <details id="family">
       <summary>Which CodexMono should I use? <svg class="icon"><use href="#drop"/></svg></summary>

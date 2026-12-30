@@ -112,7 +112,18 @@ def export(font_path, output):
             write(base.with_suffix(".json"), part)
         print(key, len(items), flush=True)
     write(output / "index.json", {"pageSize": PAGE, "sets": index})
+    return {key: len(items) for key, items in groups.items()}
+
+
+def render_counts(page, counts):
+    html = page.read_text()
+    total = sum(counts.values()) - counts["sequences"]
+    for key, value in {**counts, "points": total, "groups": len(counts)}.items():
+        html = html.replace("{{" + key + "}}", f"{value:,}")
+    page.write_text(html)
 
 
 if __name__ == "__main__":
-    export(Path(sys.argv[1]), Path(sys.argv[2]))
+    counts = export(Path(sys.argv[1]), Path(sys.argv[2]))
+    for page in sys.argv[3:]:
+        render_counts(Path(page), counts)

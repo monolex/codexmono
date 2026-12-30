@@ -92,6 +92,18 @@ function setPaging(key,page,last) {
 
 const invisible = text => /^[\p{Cc}\p{Cf}\p{Z}\u034F\u2800\uFE00-\uFE0F\uEC03]$/u.test(text)
 function drawing(key,text) {
+  if (/^[\u2500-\u259F]$/u.test(text)) {
+    const ns='http://www.w3.org/2000/svg'
+    const cell=document.createElementNS(ns,'svg')
+    cell.setAttribute('viewBox','0 0 600 1320')
+    cell.classList.add('terminal-cell')
+    const glyph=document.createElementNS(ns,'text')
+    glyph.setAttribute('y','1020')
+    glyph.setAttribute('font-size','1000')
+    glyph.textContent=text
+    cell.append(glyph)
+    return cell
+  }
   if (invisible(text)) return hex(text)
   return key==='marks' && /^\p{M}$/u.test(text) ? '◌'+text : text
 }
@@ -103,7 +115,7 @@ function fillTiles(key,part) {
     tile.setAttribute('aria-label',tile.title)
     tile.tabIndex=-1
     tile.classList.toggle('blank',invisible(text))
-    tile.textContent=drawing(key,text)
+    tile.append(drawing(key,text))
     return tile
   }))
 }
@@ -121,7 +133,7 @@ function selectTile(index) {
   tile.setAttribute('aria-current','true')
   const large=el('large')
   large.classList.toggle('blank',invisible(text))
-  large.textContent=drawing(current.key,text)
+  large.replaceChildren(drawing(current.key,text))
   large.dataset.cells=width/600
   large.style.width=invisible(text) ? '' : Math.max(width/1000,.6)+'em'
   el('label').textContent=displayName(name)
@@ -160,6 +172,7 @@ async function display() {
       book.style.setProperty('--page-font',font.family)
       current={key,page,part,font}
       el('group').value=key
+      el('set-name').textContent=groups[key][0]
       el('description').textContent=counts[key].toLocaleString('en-US')+(key==='sequences'?' sequences. ':' characters. ')+groups[key][1]
       setPaging(key,page,Math.ceil(counts[key]/pageSize))
       el('interval').textContent=key==='sequences' ? '' : label(part[0][0])+' – '+label(part.at(-1)[0])
@@ -224,7 +237,7 @@ async function start() {
   pageSize=index.pageSize
   for (const [key,[name]] of Object.entries(groups)) {
     counts[key]=key==='sequences' ? sets[key].length : sets[key].reduce((n,[a,b])=>n+b-a+1,0)
-    el('group').add(new Option(name,key))
+    el('group').add(new Option(name+' · '+counts[key].toLocaleString('en-US'),key))
   }
   el('group').onchange=()=>{location.hash=el('group').value}
   el('page').onchange=()=>{location.hash=pageLink(current.key,Number(el('page').value))}
