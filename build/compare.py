@@ -1,5 +1,3 @@
-import base64
-import csv
 import hashlib
 import io
 import json
@@ -238,23 +236,8 @@ def collect(slug,title,files,link):
     return record
 
 
-def light_shade():
-    labels={"D+":"codex","JetBrains Mono 2.304":"jetbrains","IBM Plex Mono 2.3":"plex","Source Code Pro 1.026":"source"}
-    masks=json.loads((ROOT / "site/notes/measurements.json").read_text())
-    readings={}
-    for row in csv.DictReader(masks["csv"].splitlines()):
-        source=row["face"]
-        if source in labels and (row["mode"],row["ppem"],row["height_px"],row["shade"])==("normal","28","37","U+2591"):
-            strip=base64.b64decode(masks["strips"][source])
-            light=b"".join(strip[offset:offset+68] for offset in range(0,len(strip),272))
-            readings[labels[source]]={
-                "values":[round(float(row[k]),2) for k in ["top_pct","body_pct","bottom_pct"]],
-                "alpha":base64.b64encode(light).decode()
-            }
-    return readings
-
-
 if __name__=="__main__":
     fonts={slug:collect(slug,*params) for slug,*params in FONTS}
-    catalog={"samples":SAMPLES,"fonts":fonts,"probes":PROBES,"lightShade":light_shade(),"logs":READINGS}
+    sheet=json.loads((ROOT / "build/data/light-shade-3x2.json").read_text())
+    catalog={"samples":SAMPLES,"fonts":fonts,"probes":PROBES,"lightShade":sheet,"logs":READINGS}
     (OUT/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,separators=(",",":"))+"\n")

@@ -437,36 +437,51 @@ function evidence(data) {
     el('more-probes').textContent=expand?'Show fewer builds':'Show all '+Object.keys(fonts).length+' builds'
     if (!expand) el('gaps').scrollIntoView()
   }
+  el('clip-shades').onchange=()=>drawShades(data.lightShade)
+  drawShades(data.lightShade)
+}
+
+function drawShades({width,height,masks}) {
+  const mode=el('clip-shades').checked ? 'clipped' : 'natural'
+  const join=height/2
+  const samples=el('edge-samples')
+  samples.replaceChildren()
   for (const key of ['codex','jetbrains','plex','source']) {
-    const record=data.lightShade[key]
     const group=document.createElement('div')
     const name=document.createElement('strong')
     name.textContent=fonts[key].name
     const canvas=document.createElement('canvas')
-    canvas.width=68
-    canvas.height=37
-    canvas.setAttribute('aria-label',name.textContent+' light shade')
+    canvas.width=width
+    canvas.height=height
+    canvas.setAttribute('aria-label',name.textContent+' light shade, three columns by two lines')
     const context=canvas.getContext('2d')
-    const raw=atob(record.alpha)
-    const mask=context.createImageData(68,37)
+    const raw=atob(masks[key][mode])
+    const mask=context.createImageData(width,height)
+    const sums=new Float64Array(height)
     for(let i=0;i<raw.length;i++) {
       const v=raw.charCodeAt(i)
       mask.data.set([v,v,v,255],4*i)
+      sums[Math.floor(i/width)]+=v
     }
     context.putImageData(mask,0,0)
     const frame=document.createElement('div')
     frame.className='mask'
-    frame.append(canvas)
+    frame.append(canvas,document.createElement('i'))
     group.append(name,frame)
-    for (const [i,term] of ['First row','Body','Last row'].entries()) {
+    const means=sums.map(sum=>100*sum/(255*width))
+    const inside=means.filter((_,i)=>i%join>=5 && i%join<join-5)
+    const body=inside.reduce((a,b)=>a+b,0)/inside.length
+    const values=[['Top edge',means[0]],['Body',body],['Above join',means[join-1]],['Below join',means[join]],['Bottom edge',means[height-1]]]
+    for (const [term,percent] of values) {
       const line=document.createElement('div')
       const value=document.createElement('b')
-      value.textContent=record.values[i].toFixed(2)+'%'
-      value.classList.toggle('empty',record.values[i]===0)
+      value.textContent=percent.toFixed(2)+'%'
+      value.classList.toggle('empty',percent===0)
+      if (term.endsWith('join')) line.className='at-join'
       line.append(term,value)
       group.append(line)
     }
-    el('edge-samples').append(group)
+    samples.append(group)
   }
 }
 function route() {
@@ -495,7 +510,7 @@ function sources() {
 }
 
 async function start() {
-  const data=await fetch('/specimens/catalog.json?proof=3').then(r=>r.json())
+  const data=await fetch('/specimens/catalog.json?proof=4').then(r=>r.json())
   logs=data.logs
   samples=data.samples
   fonts=data.fonts

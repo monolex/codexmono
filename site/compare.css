@@ -80,16 +80,33 @@
 .observations figure{margin:0}
 .observations figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
 .observations a{color:var(--deep);text-decoration:underline;text-underline-offset:3px}
-#edge-samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;background:#111b32;color:white;padding:30px 4%;border-radius:10px}
-#edge-samples strong{display:block;text-align:center;font-size:18px;letter-spacing:-.02em;font-weight:570}
-#edge-samples>div>div:not(.mask){display:flex;justify-content:space-between;gap:4px;font-size:15px;color:#ccd5ed;max-width:192px;margin:4px auto}
+.shade-sheet{--edge-tick:#ffcb78;--join-tick:#82d5ff;background:#111b32;color:white;padding:0 3% 23px;border-radius:10px}
+.shade-bar{display:flex;gap:8px 22px;align-items:center;flex-wrap:wrap;font-size:15px;border-bottom:1px solid #3c4a63;padding:14px 0}
+.shade-bar strong{font-size:17px;margin-right:auto}
+.shade-bar label,.shade-bar span{display:flex;gap:8px;align-items:center}
+.shade-bar span{color:#ccd5ed}
+.shade-bar span:before{content:"";width:13px;height:3px;background:var(--edge-tick)}
+.shade-bar .join-key:before{background:var(--join-tick)}
+.shade-bar label{cursor:pointer;padding:5px 0}
+.shade-bar input{width:17px;height:17px;accent-color:var(--join-tick);margin:0}
+#edge-samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:20px}
+#edge-samples>div{container-type:inline-size}
+#edge-samples strong{display:block;text-align:center;font-size:clamp(16px,1.45vw,19px);letter-spacing:-.02em;font-weight:570}
+#edge-samples>div>div:not(.mask){display:flex;justify-content:space-between;gap:4px;font-size:15px;color:#ccd5ed;max-width:204px;margin:3px auto}
+#edge-samples>div>div.at-join:not(.mask){color:var(--join-tick)}
 #edge-samples b{color:white;font-weight:560;font-variant-numeric:tabular-nums}
-#edge-samples b.empty{color:#ffcb78}
-.mask{width:min(90%,204px);margin:24px auto;position:relative}
+#edge-samples b.empty{color:var(--edge-tick)}
+.mask{width:102px;margin:17px auto 19px;position:relative}
+@container (min-width:177px){.mask{width:153px}}
+@container (min-width:228px){.mask{width:204px}}
 .mask canvas{image-rendering:pixelated;width:100%;display:block;height:auto}
-.mask:before,.mask:after{content:"";position:absolute;left:-8px;right:-8px;height:2px;border-inline:6px solid #ffcb78}
+.mask:before,.mask:after{content:"";position:absolute;left:-10px;right:-10px;height:2px;border-inline:7px solid var(--edge-tick)}
 .mask:after{bottom:0}
 .mask:before{top:0}
+.mask i{position:absolute;inset:0 -10px;padding-inline:10px;background:linear-gradient(var(--join-tick) 0 0) left center/7px 2px no-repeat,linear-gradient(var(--join-tick) 0 0) right center/7px 2px no-repeat;pointer-events:none}
+.mask i:before,.mask i:after{content:"";display:block;position:relative;width:33.333333%;margin:auto;height:5px;border-inline:1px solid #9aa9c6}
+.mask i:before{top:-8px}
+.mask i:after{top:calc(100% - 2px)}
 .compare .presence td,.compare .presence th:not(:first-child){text-align:center}
 .compare .presence .probe{font:400 23px/1.3 var(--probe-font,Codex);font-variant-emoji:text}
 .presence .absent{background:#fff3e5;color:#8d3c00}
@@ -142,9 +159,13 @@
   .compare .cases{font-size:15px;gap:9px 15px;margin:0 0 16px}
   .compare #finding{font-size:16px}
   .observations{padding-top:44px}
-  #edge-samples{gap:24px 18px;padding:20px 4%}
-  #edge-samples strong{font-size:15px;min-height:43px;display:grid;place-items:center}
-  #edge-samples>div>div:not(.mask){font-size:13px}
+  .shade-bar{display:grid;grid-template-columns:auto auto;font-size:13px;gap:8px 10px}
+  .shade-bar strong{font-size:14px}
+  .shade-bar label{grid-row:1;grid-column:2}
+  .shade-bar label,.shade-bar .join-key{justify-self:end}
+  #edge-samples{gap:24px 18px;margin-top:10px}
+  #edge-samples strong{font-size:15px;line-height:1.4;min-height:2.8em;display:grid;place-items:center}
+  #edge-samples>div>div:not(.mask){font-size:clamp(12px,3.3vw,14px)}
   .mask{margin:14px auto}
   .compare .presence .probe{font-size:19px}
   .verdict:not(:empty){font-size:13px;margin-top:0}

@@ -24,7 +24,9 @@ The [generator](../build/compare.py) reads coverage from each full regular font,
 
 Only the three English log samples allow system emoji fallback. Their live rows measure the bar’s offset relative to the first line in the same browser. The native table marks unavailable emoji presentations separately. The [nine input lines and recorded results](../site/data/emoji-logs.json) also drive the macOS and terminal tables. On macOS, CoreText provided the bar offset at the UTF-16 string index and the font for each run. In Ghostty 1.4.0 on Linux the cursor position query followed the prefix, before the vertical bar. All nine lines assign two cells to the bracketed field and 17 to the whole row.
 
-The opening comparison measures the starting column of each separator or right border against the advance of zero. It also measures capital H and six Hangul syllables at each weight, computes the overlap of five glyph pairs at 13 pixels per em and extracts the light-shade strips from the original CoreText captures. The ten character probes describe those exact code points. They are not a coverage percentage for Unicode.
+The opening comparison measures the starting column of each separator or right border against the advance of zero. It also measures capital H and six Hangul syllables at each weight and computes the overlap of five glyph pairs at 13 pixels per em. The ten character probes describe those exact code points.
+
+The [light shade figure](https://codexmono.com/compare#edges) uses [CoreText masks](../build/data/light-shade-3x2.json) of three columns by two lines. To capture them on a Mac build host, run `swift build/shade_pair.swift` with the TTF paths for CodexMono EA Hermes, JetBrains Mono, IBM Plex Mono and Source Code Pro in that order. Save the JSON output before regenerating the comparison catalog. Both passes draw six copies into a single 51 × 74 pixel surface at weight 400 and 28 pixels per em. Only the clipped pass limits each line to its own 37 rows. Coverage comes from the displayed pixels, with the join between zero-based rows 36 and 37.
 
 ## Character browser
 
