@@ -1,0 +1,16 @@
+<div class="site-head" role="banner">
+  <a href="#main" class="skip-content">Skip to content</a>
+  <div class="mast">
+    <a class="wordmark" href="/#top"><img src="/mark.svg" width="32" height="32" alt="">CodexMono</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Navigation"><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="/#characters">Character set</a>
+      <a href="/#tester">Type tester</a>
+      <a href="/#lab">Design lab</a>
+      <a href="/#notes">Field notes</a>
+      <a href="https://github.com/monolex/codexmono">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <a class="get-font" href="/#download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-6-6 6 6 6-6M4 20h16"/></svg>Download</a>
+  </div>
+</div>
+<script src="/nav.js?sets=1" defer></script>

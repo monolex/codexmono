@@ -6,13 +6,19 @@ The [public site](https://codexmono.com/) lives in [site](../site). The initial 
 
 Edit the specimen and notes in [index.html](../site/index.html), the controls in [type.js](../site/type.js) and the layout in [type.css](../site/type.css). The terminal blocks article has an [HTML template](../site/notes/terminal-blocks.html.in) and [CoreText data](../site/notes/measurements.json). Assembly embeds the data so the article also works as a downloaded HTML file.
 
-Run the following from a clean checkout on a build host with a POSIX shell, zip and sed.
+Run the following from a clean checkout on a build host with a POSIX shell, zip, sed and Python with the packages in [requirements.txt](../build/requirements.txt).
 
 ```sh
 sh build/site.sh
 ```
 
-This creates a static tree at `build/output/site`. It packages the existing public TTF with notices and copies the existing WOFF2 for the editable sample. It does not generate or publish a font. For visual review serve that directory as the web root. Pages resolves the extensionless article and credits URLs.
+This creates a static tree at `build/output/site`. It includes the [shared navigation](../site/mast.html.in) on every page, packages the existing public TTF with notices, copies the full WOFF2 for the editable sample and generates browser subsets. For visual review serve that directory as the web root. Pages resolves the extensionless article, character browser and credits URLs.
+
+## Character browser
+
+[glyphs.py](../build/glyphs.py) groups all 51,282 EA Hermes code points and adds 2,760 multi-code-point emoji sequences. It uses Unicode 17 and the private-use entries in Nerd Fonts 3.5.1 for names. The two name files in `build/data` are derived from the fully qualified rows in Unicode emoji-test.txt and the char values in Nerd Fonts glyphnames.json. The notices are linked on the credits page.
+
+The [browser](../site/glyphs.js) reads a range index and loads one variable WOFF2 and its labels for each group of 96 entries. Spaces are included for standalone shaping. A link such as [/glyphs#hangul/D55C](https://codexmono.com/glyphs#hangul/D55C) identifies a character independently of page size. Multi-code-point entries join hexadecimal values with hyphens.
 
 Deploy the assembled directory from the intended main commit as a separate operation.
 

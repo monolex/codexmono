@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Character set · CodexMono</title>
+  <meta name="description" content="Browse the CodexMono EA Hermes character set. Look up a character, inspect its cell width and change its weight.">
+  <link rel="canonical" href="https://codexmono.com/glyphs">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/type.css?sets=1">
+  <link rel="stylesheet" href="/nav.css?sets=1">
+  <link rel="stylesheet" href="/glyphs.css?sets=1">
+  <script src="/glyphs.js?sets=1" defer></script>
+</head>
+<body>
+<main class="wrap book" id="main">
+  <div class="book-top">
+    <a href="/#characters">← Character set</a>
+    <form id="lookup" role="search">
+      <label for="query">Find a character</label>
+      <div class="search-field">
+        <input type="text" id="query" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="한 or U+4E00" aria-describedby="message">
+        <button type="submit" aria-label="Find character"><svg class="icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+      </div>
+    </form>
+  </div>
+  <p role="status" id="message"></p>
+  <div class="book-heading">
+    <h1><label class="choose-set"><select id="group" aria-label="Character set"></select><svg class="icon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label></h1>
+    <p id="description"></p>
+  </div>
+  <noscript>Enable JavaScript to browse the variable font a page at a time. The <a href="/#characters">character set overview</a> shows samples without it.</noscript>
+  <div class="book-bar" id="tools">
+    <div class="paging">
+      <a id="previous" aria-label="Previous page"><svg class="icon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></a>
+      <label class="page-label"><select id="page" aria-label="Choose page"></select><svg class="icon" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></label>
+      <a id="next" aria-label="Next page"><svg class="icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <span id="interval"></span>
+    </div>
+    <label class="slider">Weight<input id="weight" type="range" min="100" max="800" value="400"><output id="value" for="weight">400</output></label>
+  </div>
+  <div id="spread" aria-busy="true">
+    <aside class="inspector" aria-label="Selected character">
+      <div class="enlarged"><span id="large" aria-hidden="true"></span></div>
+      <div class="properties" aria-live="polite">
+        <h2 id="label">Loading characters…</h2>
+        <div id="unicode"></div>
+        <div id="width"></div>
+        <div class="glyph-actions">
+          <button id="copy" type="button">Copy character</button>
+          <a id="try">Try in text</a>
+        </div>
+      </div>
+    </aside>
+    <div class="characters" id="tiles" aria-label="Characters on this page"></div>
+  </div>
+  <div class="book-bottom">
+    <a id="back-page">← Previous page</a>
+    <button type="button" id="to-tools">Page controls ↑</button>
+    <a id="forward-page">Next page →</a>
+  </div>
+  <p class="book-info">These shapes come from <a href="/#download">CodexMono EA Hermes 1.1.0-rc.2</a>. One terminal cell measures 600 font units. The browser loads only the selected page of the font. <a href="/#family">Compare all twelve variants.</a></p>
+</main>
+</body>
+</html>

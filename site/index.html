@@ -17,8 +17,9 @@
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/CodexMono-1.1.0-rc.2.woff2?grid=3" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/type.css?v=1.1.0-rc.2-grid">
-  <script src="/type.js?v=1.1.0-rc.2-grid" defer></script>
+  <link rel="stylesheet" href="/type.css?sets=1">
+  <link rel="stylesheet" href="/nav.css?sets=1">
+  <script src="/type.js?sets=1" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,19 +32,7 @@
   <symbol id="restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
   <symbol id="drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
-<a class="skip" href="#tester">Skip to type tester</a>
-<header class="wrap mast">
-  <a class="brand" href="#top"><img src="/mark.svg" width="32" height="32" alt="">CodexMono</a>
-  <nav id="menu" aria-label="Main">
-    <a href="#tester">Type tester</a>
-    <a href="#lab">Design lab</a>
-    <a href="#notes">Field notes</a>
-    <a href="https://github.com/monolex/codexmono">GitHub <svg class="icon"><use href="#up"/></svg></a>
-  </nav>
-  <a class="action" href="#download"><svg class="icon"><use href="#down"/></svg>Download</a>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Navigation"><span></span><span></span></button>
-</header>
-<main>
+<main id="main">
   <section class="blueprint" id="specimen" aria-label="CodexMono interactive specimen">
     <div class="wrap proof">
       <div class="drawing">
@@ -74,9 +63,60 @@
     <h1>One grid for <br>many scripts.</h1>
     <div>
       <p>CodexMono is a variable monospace for code and terminals. Each cell is 600 units wide. Four Latin letters line up with two Hangul syllables, two Han characters or two emoji.</p>
-      <a class="text-link" href="#lab">See how the scripts fit together <svg class="icon"><use href="#drop"/></svg></a>
+      <div class="intro-links">
+        <a class="text-link" href="#characters">Explore the character set <svg class="icon"><use href="#drop"/></svg></a>
+        <a class="text-link" id="edit-proof" href="#tester/mixed-scripts">Edit these three lines <svg class="icon"><use href="#drop"/></svg></a>
+      </div>
     </div>
   </div>
+  <section class="wrap repertoire" id="characters">
+    <div class="heading">
+      <h2>Character set</h2>
+      <div>
+        <p>EA Hermes maps 51,282 Unicode code points. Start with a few characters here, then open a set to see every drawing, adjust its weight or look up a code point.</p>
+        <a class="text-link" href="#family">Compare the 12 variants <svg class="icon"><use href="#drop"/></svg></a>
+      </div>
+    </div>
+    <div class="samples">
+      <a href="/glyphs#latin"><span>Latin &amp; digits</span><b>AaGg01</b></a>
+      <a href="/glyphs#hangul"><span>Korean · Hangul</span><b lang="ko">한글서울</b></a>
+      <a href="/glyphs#han"><span>Chinese · Han</span><b lang="zh">中文漢字</b></a>
+      <a href="/glyphs#kana"><span>Japanese · Kana</span><b lang="ja">かなカナ</b></a>
+      <a href="/glyphs#greek"><span>Greek</span><b lang="el">ΑαΒβΩω</b></a>
+      <a href="/glyphs#cyrillic"><span>Cyrillic</span><b>ЖжДдЯя</b></a>
+      <a href="/glyphs#math"><span>Math &amp; arrows</span><b>∑√∞≠→</b></a>
+      <a href="/glyphs#terminal"><span>Terminal graphics</span><b>─┼─░▒▓█</b></a>
+      <a href="/glyphs#icons"><span>Nerd icons</span><b>   </b></a>
+      <a href="/glyphs#braille"><span>Braille</span><b>⠋⠙⠹⠸⠼⠴</b></a>
+      <a href="/glyphs#emoji"><span>Emoji</span><b>📁🌍🚀</b></a>
+      <a href="/glyphs#sequences"><span>Emoji sequences</span><b>👩‍💻🐈‍⬛❤️‍🔥</b></a>
+    </div>
+    <div class="all-sets">
+      <a href="/glyphs" class="action">Browse all 17 sets <svg class="icon"><use href="#next"/></svg></a>
+      <a class="text-link" href="/glyphs#jamo">Hangul jamo</a>
+      <a class="text-link" href="/glyphs#east-asian">East Asian forms</a>
+      <a class="text-link" href="/glyphs#symbols">Punctuation &amp; symbols</a>
+      <a class="text-link" href="/glyphs#marks">Marks &amp; controls</a>
+      <a class="text-link" href="/glyphs#private">Private use</a>
+    </div>
+    <details id="family">
+      <summary>Which CodexMono should I use? <svg class="icon"><use href="#drop"/></svg></summary>
+      <p>Pick a writing system, then choose the symbols you need. Nerd adds developer icons. Hermes includes the icons and adds monochrome emoji. Each entry below counts the code points mapped by that build. All twelve use the same 100–800 weight axis.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Coverage</th><th>Text</th><th>Nerd</th><th>Hermes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Core <small>Latin, Greek, Cyrillic and terminal graphics</small></th><td>5,182</td><td>15,785</td><td>17,171</td></tr>
+            <tr><th scope="row">KR <small>Core plus Hangul and kana</small></th><td>16,680</td><td>27,283</td><td>28,669</td></tr>
+            <tr><th scope="row">EA <small>Hangul, kana and Han with Simplified Chinese forms</small></th><td>39,316</td><td>49,919</td><td><a href="#download">51,282</a></td></tr>
+            <tr><th scope="row">Traditional <small>Hangul, kana and Han with Traditional Chinese forms</small></th><td>36,602</td><td>47,205</td><td>48,557</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The specimen uses EA Hermes. For Japanese text, the kana come from Noto Sans JP while the Han forms follow your regional build.</p>
+      <div class="intro-links"><a class="text-link" href="#download">Get EA Hermes</a><a class="text-link" href="https://github.com/monolex/codexmono/tree/main/fonts">All font files <svg class="icon"><use href="#up"/></svg></a></div>
+    </details>
+  </section>
   <section class="wrap tester" id="tester">
     <div class="heading">
       <h2>Type tester</h2>
@@ -119,18 +159,20 @@
           <button id="blur" aria-pressed="false"><span class="dot"></span>Blur</button>
         </div>
       </div>
-      <div id="optics">
-        <div id="glyphs" aria-label="Three rows of Latin, Hangul, Han, kana and emoji on a twenty-cell grid"></div>
-        <div class="reading">
-          <div id="line" aria-label="Mixed text at reading size"></div>
-          <label class="select"><select id="body-size" aria-label="Reading size"><option value="13">13 px</option><option value="16" selected>16 px</option><option value="24">24 px</option></select><svg class="icon"><use href="#drop"/></svg></label>
+      <div>
+        <div id="optics">
+          <div id="glyphs" aria-label="Three rows of Latin, Hangul, Han, kana and emoji on a twenty-cell grid"></div>
+          <div class="reading">
+            <div id="line" aria-label="Mixed text at reading size"></div>
+            <label class="select"><select id="body-size" aria-label="Reading size"><option value="13">13 px</option><option value="16" selected>16 px</option><option value="24">24 px</option></select><svg class="icon"><use href="#drop"/></svg></label>
+          </div>
         </div>
+        <div class="edit-head">
+          <p id="mode" role="status">Optical fit at 400</p>
+          <button id="restore-lab"><svg class="icon"><use href="#restore"/></svg>Reset</button>
+        </div>
+        <div class="dial-list" id="dials"></div>
       </div>
-      <div class="edit-head">
-        <p id="mode" role="status">Optical fit at 400</p>
-        <button id="restore-lab"><svg class="icon"><use href="#restore"/></svg>Reset</button>
-      </div>
-      <div class="dial-list" id="dials"></div>
       <p class="hint">Size changes the outline uniformly around its center. Each letter keeps its place. Adjust a source weight to make a custom mix, or move the text weight to recall another of the eight settings.</p>
       <details id="numbers">
         <summary>All eight weight settings <svg class="icon"><use href="#drop"/></svg></summary>
@@ -147,7 +189,7 @@
       <p>Why shrink one script and add weight to another? A closer look at the measurements and the choices they left open.</p>
     </div>
     <div class="stories">
-      <details>
+      <details id="optical-size">
         <summary><span class="stamp size-stamp" aria-hidden="true">한<span>字</span></span><span>Why 94% for Hangul and 90% for Han?</span><svg class="icon"><use href="#drop"/></svg></summary>
         <div class="story">
           <p>Our first pass matched the height of a capital letter. At 83.6% the ends lined up, but the Korean looked small in a sentence. We tried larger settings next to digits, brackets and lowercase letters. We kept the proportions of each syllable and moved all 11,172 syllables together.</p>
@@ -157,7 +199,7 @@
           <a class="text-link" href="#lab">Try the sizes in the lab</a>
         </div>
       </details>
-      <details>
+      <details id="weight-study">
         <summary><span class="stamp stroke-stamp" aria-hidden="true">H<b>H</b></span><span>What does weight 400 weigh?</span><svg class="icon"><use href="#drop"/></svg></summary>
         <div class="story">
           <p>We measured representative vertical strokes across 14 monospaced faces. At the same em size, JetBrains Mono 2.304 was 31.1% heavier at 300 and 5.9% heavier at 400 than the median of the other available faces. At 700 it was 10.0% lighter. Matching lowercase x-height reduced the 400 difference to 1.2%.</p>
@@ -167,14 +209,14 @@
           <a class="text-link" href="#numbers">Inspect the eight settings</a>
         </div>
       </details>
-      <details>
+      <details id="emoji-width">
         <summary><span class="stamp symbol-stamp" aria-hidden="true">⚙<span>⚙️</span></span><span>When does a symbol take two cells?</span><svg class="icon"><use href="#drop"/></svg></summary>
         <div class="story">
           <p>In EA Hermes the gear alone occupies one cell. Append the emoji presentation selector U+FE0F and the same gear occupies two. A digit can also become a two-cell keycap. A joined sequence such as the woman technologist combines three code points in two cells. Private-use icons and terminal-drawn Powerline separators need their own treatment.</p>
           <p>For the lab we restricted the Noto Emoji axis to the pictographs. We compared 898 individual emoji, starting with their median ink coverage. At the lightest and heaviest text settings, we reach the source font’s limits of 300 and 700. At 700 text weight, we chose 640 over a closer numerical match to keep the globe’s fine lines open.</p>
           <p>In a separate shaping study we checked 3,944 fully qualified Unicode 17 emoji sequences at all eight weights. The terminal still decides whether to use its own artwork or a different presentation.</p>
           <p>Our <a href="/data/emoji-ink.json" download>emoji measurements (JSON)</a> record coverage as the percentage of ink in an advance width by one em. The first value at each weight is the median. The original reference lines paired Latin with Hangul at 96%.</p>
-          <a class="text-link" href="#specimen" id="icons-link">Compare text and emoji on the grid</a>
+          <a class="text-link" href="#specimen/text-emoji">Compare text and emoji on the grid</a>
         </div>
       </details>
       <a class="block-story" href="/notes/terminal-blocks">
@@ -197,7 +239,7 @@
         <p>Unzip the download, open the TTF and install it. Restart your editor or terminal and select <strong>CodexMono EA Hermes</strong>.</p>
         <p>For other regional and symbol sets, explore the twelve builds in the repository.</p>
         <div class="links">
-          <a href="https://github.com/monolex/codexmono/tree/main/fonts">All variants <svg class="icon"><use href="#up"/></svg></a>
+          <a href="#family">Compare variants <svg class="icon"><use href="#drop"/></svg></a>
           <a href="https://github.com/monolex/codexmono/blob/main/docs/CHECKSUMS.md">Checksums <svg class="icon"><use href="#up"/></svg></a>
         </div>
       </div>

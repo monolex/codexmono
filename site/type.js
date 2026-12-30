@@ -21,20 +21,6 @@ function range(id, update, format=String) {
   render()
 }
 
-const menu = document.querySelector('.menu-toggle')
-function showMenu(open) {
-  menu.setAttribute('aria-expanded',open)
-  byId('menu').classList.toggle('open',open)
-}
-menu.onclick = () => showMenu(menu.getAttribute('aria-expanded')!=='true')
-document.addEventListener('click',e => { if (!menu.contains(e.target)) showMenu(false) })
-document.addEventListener('keydown',e => {
-  if (e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {
-    showMenu(false)
-    menu.focus()
-  }
-})
-
 const grid = byId('typegrid')
 const picker = byId('example')
 const examples = {
@@ -106,7 +92,13 @@ const examples = {
   ]
 }
 const clusters = new Intl.Segmenter('en',{granularity:'grapheme'})
+const slug = label => label.toLowerCase().replace(/[^a-z]+/g,'-')
+const gridLabels = Object.keys(examples)
+function editLink() {
+  byId('edit-proof').href = '#tester/grid-'+slug(picker.value)+'/'+byId('proof-weight').value
+}
 function showGrid() {
+  editLink()
   grid.replaceChildren(...examples[picker.value].map(line=>{
     const row = document.createElement('div')
     for (const {segment} of clusters.segment(line)) {
@@ -136,14 +128,20 @@ function showGrid() {
 }
 function cycle(delta) {
   picker.selectedIndex = (picker.selectedIndex + delta + picker.length) % picker.length
-  showGrid()
+  picker.onchange()
 }
-for (const label of Object.keys(examples)) picker.add(new Option(label))
-picker.onchange = showGrid
+for (const label of gridLabels) picker.add(new Option(label))
+picker.onchange = () => {
+  showGrid()
+  history.pushState(null,'','#specimen/'+slug(picker.value))
+}
 showGrid()
 byId('previous').onclick = () => cycle(-1)
 byId('following').onclick = () => cycle(1)
-range('proof-weight', v => byId('typegrid').style.fontWeight = v)
+range('proof-weight',v=>{
+  grid.style.fontWeight=v
+  editLink()
+})
 toggle('guides','specimen','clean',true)
 toggle('invert','specimen','inverse')
 
@@ -151,7 +149,7 @@ const editor = byId('text')
 const sample = byId('sample')
 const gridSamples = document.createElement('optgroup')
 gridSamples.label = 'Three-line grids'
-for (const label of Object.keys(examples)) gridSamples.append(new Option(label))
+for (const label of gridLabels) gridSamples.append(new Option(label,'grid-'+slug(label)))
 sample.append(gridSamples)
 if (window.matchMedia('(max-width: 600px)').matches) {
   byId('size').defaultValue = 16
@@ -164,12 +162,22 @@ const examplesText = {
   confusable: 'I l 1 | i !   O 0 o   B 8   S 5   Z 2\n() [] {} <>   / \\ _   ; :   , .   \' "\n0123456789    +-*/=    -> => != ===\n\nconst width = 0x1F + 0b1010;',
   icons: ' main      src     ✓ OK\n\n📁  🚀  🌍  💻\n\n░░░░▒▒▒▒▓▓▓▓████\n└── src/main.ts'
 }
-function chooseSample() {
-  editor.value = examplesText[sample.value] ?? examples[sample.value].join('\n')
+for (const label of gridLabels) examplesText['grid-'+slug(label)] = examples[label].join('\n')
+editor.oninput = () => {
+  if (!sample.querySelector('[value="draft"]')) sample.add(new Option('Your text','draft'))
+  if (sample.value!=='draft') history.replaceState(null,'','#tester/draft')
+  sample.value='draft'
+  examplesText.draft=editor.value
+}
+function chooseSample(name) {
+  sample.value = name
+  editor.value = examplesText[name]
   editor.scrollTop = editor.scrollLeft = 0
 }
-sample.onchange = chooseSample
-byId('icons-link').onclick = () => { picker.value='Text & emoji'; showGrid() }
+sample.onchange = () => {
+  chooseSample(sample.value)
+  history.pushState(null,'','#tester/'+(sample.value==='letter' ? sample.dataset.letter : sample.value))
+}
 range('size',v => editor.style.fontSize=v+'px',v => v+'px')
 range('type-weight',v => editor.style.fontWeight=v)
 range('leading',v => editor.style.lineHeight=v,v => v.toFixed(2))
@@ -180,8 +188,8 @@ byId('restart').onclick = () => {
     input.oninput()
   }
   if (pressed(byId('night'))) byId('night').click()
-  sample.selectedIndex=0
-  chooseSample()
+  chooseSample('terminal')
+  history.replaceState(null,'','#tester/terminal')
 }
 async function useFullFont() {
   const info = byId('file-info')
@@ -320,8 +328,47 @@ byId('restore-lab').onclick = () => {
   choice='optical'
   axis.oninput()
 }
-const revealNumbers = () => {
-  if (location.hash==='#numbers') byId('numbers').open=true
+function letterSample(code) {
+  const text = String.fromCodePoint(...code.split('-').map(point=>parseInt(point,16)))
+  if (!sample.querySelector('[value="letter"]')) sample.add(new Option('Selected glyph','letter'))
+  sample.dataset.letter='u-'+code
+  examplesText.letter=['Aa','한','字'].map(pair=>pair+'  '+text+'  '+pair+'  '+text+'  '+pair).join('\n')
+  chooseSample('letter')
+  useFullFont()
 }
-revealNumbers()
-window.addEventListener('hashchange',revealNumbers)
+
+function route(event) {
+  const [section,choice,weight] = location.hash.slice(1).split('/')
+  if (event?.oldURL?.includes('#specimen/') && !choice && (!section || section==='top')) {
+    picker.selectedIndex=0
+    showGrid()
+  }
+  const target = byId(section)
+  if (!target) return
+  if (target.tagName==='DETAILS') target.open=true
+  if (section==='specimen') {
+    picker.value = gridLabels.find(label=>slug(label)===choice) || gridLabels[0]
+    showGrid()
+  }
+  if (section==='tester' && choice) {
+    if (weight) {
+      byId('type-weight').value=weight
+      byId('type-weight').oninput()
+    }
+    if (/^u-[0-9a-f]{1,6}(-[0-9a-f]{1,6})*$/i.test(choice) &&
+        choice.slice(2).split('-').every(p=>parseInt(p,16)<=0x10ffff)) {
+      letterSample(choice.slice(2))
+    } else if (Object.hasOwn(examplesText,choice)) chooseSample(choice)
+  } else if (section==='tester' && event?.oldURL?.includes('#tester/')) {
+    chooseSample('terminal')
+  }
+  if (choice || target.tagName==='DETAILS') {
+    target.scrollIntoView({block:'start'})
+  }
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]')
+  if (link && link.hash===location.hash) route()
+})
+window.addEventListener('hashchange',route)
+window.addEventListener('pageshow',event=>{ if (!event.persisted) route() })
