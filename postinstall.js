@@ -5,6 +5,21 @@
  */
 
 const packageJson = require('./package.json');
+const fs = require('fs');
+const path = require('path');
+
+function unpackFonts() {
+    const bytes = fs.readFileSync(path.join(__dirname, 'fonts/ttf.bin'));
+    const files = require('./fonts/ttf.json');
+    for (const { ttf } of Object.values(require('./index.js').fonts)) {
+        const target = path.join(__dirname, ttf);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.writeFileSync(target, Buffer.concat(files[ttf].map(([a, b]) => bytes.subarray(a, b))));
+    }
+}
+
+if (fs.existsSync(path.join(__dirname, 'fonts/ttf.bin'))) unpackFonts();
+
 const headerWidth = 78;
 const separator = '─'.repeat(84);
 const footer = '                   CodexMono by Monolex.AI    https://monolex.ai';

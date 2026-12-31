@@ -295,6 +295,12 @@ Hermes uses the monochrome Noto Emoji 3.005 variable outlines. A body weight of 
 
 ### Quick Install via npm (Recommended)
 
+For the release candidate, run `npm install -g @monolex/codexmono@next`.
+All 12 WOFF2 files are available immediately. The install script reconstructs
+the 12 TTF files from shared data in the package without a network request.
+If install scripts were disabled, run `npm rebuild -g @monolex/codexmono --ignore-scripts=false`
+for a global install or omit `-g` for a local install.
+
 ```bash
 # Install globally
 npm install -g @monolex/codexmono
